@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bridge Brain Gym</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0a1628">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{--navy:#0a1628;--gold:#c8aa5a;--cream:#f0e8d0;--felt:#14532d;--red:#c0262d;}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--navy);color:#fff;font-size:18px;}
+.wrap{max-width:760px;margin:0 auto;padding:10px 10px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 10px}
+h1{font-family:Georgia,'Playfair Display',serif;color:var(--gold);font-size:24px;margin:0}
+.sub{color:#dbe4ee;font-size:15px}
+.btn{background:var(--gold);color:var(--navy);border:0;border-radius:10px;font-weight:800;font-size:18px;padding:13px 22px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--gold);border:2px solid var(--gold);font-size:15px;padding:8px 14px}
+/* board */
+.boardbox{background:#13233d;border-radius:12px;padding:8px}
+.boardtop{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#dbe4ee;margin:0 4px 6px}
+.boardtop b{color:var(--gold)}
+.boardtop span:last-child{white-space:nowrap}
+.board svg{width:100%;height:auto;display:block;border-radius:10px}
+#boat{transition:transform .28s ease-in-out}
+#boat.climb{transition:transform .9s ease-in-out}
+#boat.slide{transition:transform .8s cubic-bezier(.5,0,.3,1.3)}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
+.waves{animation:waves 6s linear infinite}
+@keyframes waves{from{transform:translateX(0)}to{transform:translateX(-80px)}}
+#serp{transition:opacity .25s}
+.burst{animation:burst 1s ease-out forwards}
+@keyframes burst{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
+.levels{display:grid;gap:12px}
+.lvl{background:#fff;color:var(--navy);border:0;border-radius:12px;padding:16px;text-align:left;cursor:pointer}
+.lvl b{font-size:20px;display:block;margin-bottom:4px}
+.lvl span{font-size:16px;color:#333}
+.lvl small{display:block;color:#7a5a00;font-weight:700;margin-top:6px;font-size:14px}
+/* old grid */.sq{aspect-ratio:1/1;border-radius:6px;background:#1f3354;display:flex;align-items:center;justify-content:center;font-size:11px;color:#8fa3bf;position:relative}
+.sq.lad{background:#2c4a2f;color:#cfe8c0}
+.sq.top{background:#4a3f1c;color:var(--gold)}
+.sq.port{background:var(--gold);color:var(--navy);font-weight:800}
+.sq .tok{position:absolute;font-size:20px;line-height:1}
+/* parrot */
+.parrot{display:flex;align-items:flex-start;gap:8px;margin:10px 0}
+.parrot .p{font-size:40px;line-height:1}
+.bubble{background:var(--cream);color:var(--navy);border-radius:14px;padding:9px 13px;font-size:16px;font-weight:600;position:relative;min-height:40px;flex:1}
+.bubble:before{content:"";position:absolute;left:-8px;top:14px;border:8px solid transparent;border-right-color:var(--cream);border-left:0}
+.shake{animation:shake .5s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* table */
+.table{background:var(--felt);border-radius:14px;padding:10px;display:grid;grid-template-columns:1fr 1.2fr 1fr;grid-template-rows:auto auto auto;gap:6px;align-items:center;justify-items:center;margin-top:6px}
+.seat{text-align:center;min-height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.seat .nm{font-size:13px;color:#cfe8c0;font-weight:700;letter-spacing:.5px;margin-bottom:3px}
+.seat .nm.you{color:var(--gold)}
+.N{grid-column:2;grid-row:1}.W{grid-column:1;grid-row:2}.E{grid-column:3;grid-row:2}.S{grid-column:2;grid-row:3}
+.centre{grid-column:2;grid-row:2;width:100%;min-height:130px;position:relative}
+.back{width:46px;height:64px;border-radius:6px;background:repeating-linear-gradient(45deg,#7a1f2b 0 6px,#8f2936 6px 12px);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;box-shadow:2px 2px 0 #0004}
+.hand{background:#fff;color:#111;border-radius:8px;padding:4px 8px;font-size:16px;font-weight:700;text-align:left;line-height:1.35;min-width:104px;box-shadow:2px 2px 0 #0004}
+.hand .ln{white-space:nowrap}
+.red{color:var(--red)}
+.card{width:42px;height:58px;background:#fff;color:#111;border-radius:6px;font-weight:800;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;position:absolute;box-shadow:2px 2px 0 #0005;animation:pop .25s}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.c-N{left:50%;top:0;margin-left:-21px}.c-S{left:50%;bottom:0;margin-left:-21px}.c-W{left:4px;top:50%;margin-top:-29px}.c-E{right:4px;top:50%;margin-top:-29px}
+.tricks{font-size:13px;color:#cfe8c0;text-align:center;margin-top:4px}
+/* auction */
+.auction{background:#fff;color:#111;border-radius:10px;margin-top:8px;padding:6px 8px}
+.auction table{width:100%;border-collapse:collapse;text-align:center;font-size:17px;font-weight:700}
+.auction th{font-size:13px;color:#555;font-weight:700;padding:2px}
+.auction th.you{color:#9a7a1f}
+.auction td{padding:3px;height:28px}
+.auction td.new{background:#fff3c4;border-radius:6px}
+/* panel */
+.panel{background:#13233d;border-radius:12px;padding:14px;margin-top:10px}
+.qtext{font-size:19px;font-weight:700;line-height:1.4;margin-bottom:12px}
+.say{font-size:18px;line-height:1.5;color:#e8eef6;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:#fff;color:var(--navy);border:3px solid transparent;border-radius:10px;padding:13px 14px;font-size:17px;font-weight:700;margin:0 0 9px;cursor:pointer}
+.opt.right{background:#d6f5d0;border-color:#2e7d32}
+.opt.wrong{background:#fbd5d5;border-color:#c62828}
+.opt:disabled{cursor:default}
+.why{background:var(--cream);color:var(--navy);border-radius:10px;padding:11px 13px;font-size:17px;line-height:1.5;margin:4px 0 12px}
+.why b{color:#7a5a00}
+.row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
+.qcount{font-size:14px;color:#8fa3bf;margin-bottom:6px}
+.intro p{line-height:1.55;color:#e8eef6}
+.intro li{margin:6px 0;line-height:1.45;color:#e8eef6}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><h1>Bridge Brain Gym</h1><div class="sub" id="dealTitle"></div></div>
+    <button class="btn ghost" id="restartBtn" onclick="chooseLevel()">Start again</button>
+  </header>
+
+  <div class="boardbox">
+    <div class="boardtop"><span>Rope Ladders &amp; Sea Serpents</span><span>Square <b id="pos">1</b> of 30 · Best <b id="best">–</b></span></div>
+    <div class="board" id="board"></div>
+  </div>
+
+  <div class="parrot"><div class="p" id="parrot">🦜</div><div class="bubble" id="bubble"></div></div>
+
+  <div class="table" id="table">
+    <div class="seat N" id="seatN"></div>
+    <div class="seat W" id="seatW"></div>
+    <div class="centre" id="centre"></div>
+    <div class="seat E" id="seatE"></div>
+    <div class="seat S" id="seatS"></div>
+  </div>
+  <div class="tricks" id="tricks"></div>
+
+  <div class="auction" id="auction"></div>
+
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+/* ============ THE DEAL (written by hand so every question has a point) ============ */
+const DEAL={
+  title:'Voyage 1: West opens 1♣',
+  dealer:'W',
+  hands:{N:'974.A863.K862.98',E:'52.T975.AQT97.43',S:'AQJT86.K4.53.A72',W:'K3.QJ2.J4.KQJT65'},
+  script:[
+    {say:'Four hands are dealt, all face down. You are <b>South</b>. West is the dealer.<br><br>Watch the bidding, and after each round tell Captain Trumps what it means. Right answers climb the board. Wrong ones meet a sea serpent!'},
+    {bids:[['W','1♣'],['N','Pass'],['E','1♦']],say:'West opens <b>1♣</b>, North passes and East responds <b>1♦</b>.'},
+    {hard:{q:'Playing Acol (weak no-trump), West opened 1♣. Which hand can West NOT have?',opts:['12–14 points with six clubs','A balanced 12–14 points','A balanced 15–16 points','17 points with five clubs and four hearts'],a:1,why:'In Acol a balanced <b>12–14 opens 1NT</b>, so 1♣ denies it. 1♣ shows an unbalanced hand, or a balanced hand of 15+ that will rebid in no-trumps.'},q:'West opened 1♣. What does that show?',opts:['A weak hand, under 10 points','An opening hand: about 12–19 points, with clubs','A very strong hand, 20 points or more','It asks partner to bid clubs'],a:1,
+     why:'An opening one-bid shows <b>about 12–19 points</b>. 1♣ usually means clubs are West\'s longest suit, or West has a balanced hand too strong for 1NT.'},
+    {hard:{q:'Partner passed over 1♣. Which hand could North NOT hold?',opts:['7 points and no five-card suit','11 points, 4-4-3-2 shape','13 points with five good hearts','3 points'],a:2,why:'With <b>13 points and a good five-card suit</b> North would overcall 1♥. All the others are good reasons to pass.'},q:'North (your partner) passed. What does that tell you?',opts:['North has no points at all','North has an opening hand but is waiting','North had no good suit to bid and probably not an opening hand','North has lots of clubs'],a:2,
+     why:'Partner had <b>nothing worth saying</b>: no good five-card suit to overcall and not enough for a double. North could still hold up to 10 or 11 points.'},
+    {hard:{q:'East responded 1♦, not 1♥. Which of these is TRUE?',opts:['East cannot have four hearts','East has at most 9 points','East could still have four hearts','East must have five diamonds'],a:2,why:'With four diamonds and four hearts you respond <b>up the line, 1♦ first</b>, hoping to find a heart fit later. East does in fact hold four hearts here.'},q:'East responded 1♦. What does East have?',opts:['At least 6 points and 4 or more diamonds','At least 12 points','Exactly 3 diamonds','Fewer than 6 points'],a:0,
+     why:'A one-level response in a new suit shows <b>6 points or more and at least 4 cards</b> in the suit. It could be a weak hand or a strong one.'},
+    {bids:[['S','1♠']],say:'Now it is your turn. The computer bids for you: <b>1♠</b>.<br>Before you look at your cards, tell the Captain what your bid means.'},
+    {hard:{q:'What is the MOST important thing your 1♠ overcall promises?',opts:['An opening hand, 12+ points','A good-quality suit that partner can safely lead','Exactly five spades','A stopper in clubs'],a:1,why:'A one-level overcall can be lighter than an opening, but it promises a <b>good suit</b>: it competes for the contract and tells partner what to lead.'},q:'You (South) bid 1♠ over their opening. What are you telling partner?',opts:['Exactly 4 spades and 12+ points','A strong hand, 20+ points','A good suit of 5 or more spades, about 8–16 points','Please choose a suit, partner'],a:2,
+     why:'That is an <b>overcall</b>: a good <b>five-card or longer suit</b> and roughly <b>8–16 points</b>. It also tells partner what to lead if we end up defending.'},
+    {bids:[['W','2♣'],['N','2♠'],['E','Pass']],say:'West rebids <b>2♣</b>, North raises you to <b>2♠</b> and East passes.'},
+    {hard:{q:'West rebid 2♣. How many clubs does West most likely hold?',opts:['3','4','5','6'],a:3,why:'Rebidding a suit with nothing else to show usually means <b>six</b>. With a balanced hand and five clubs West might have rebid in no-trumps or passed.'},q:'West rebid 2♣. What does that add?',opts:['West has a strong hand and wants game','West has a minimum opening hand with long clubs, probably 6','West has 4 spades','West does not like clubs any more'],a:1,
+     why:'Rebidding your own suit at the lowest level shows a <b>minimum opener (about 12–14)</b> with a <b>long suit</b>, usually six cards.'},
+    {hard:{q:'Partner raised to 2♠. At least how many spades do you hold together?',opts:['7','8','9','10'],a:1,why:'Your overcall promised <b>5+</b>, partner\'s raise <b>3+</b>: at least <b>8</b>, a good trump fit. (You actually have 9.)'},q:'North raised you to 2♠. What does North have?',opts:['A strong hand, 13+ points','A singleton spade','At least 3 spades and about 6–9 points','Nothing: it is a warning bid'],a:2,
+     why:'A simple raise of partner\'s suit shows <b>support (3+ cards when partner overcalled)</b> and about <b>6–9 points</b>.'},
+    {bids:[['S','4♠']],say:'Your turn again. The computer bids <b>4♠</b> for you.'},
+    {hard:{q:'Why jump straight to 4♠ rather than bid 3♠?',opts:['3♠ would only invite; with six good spades and 14 points you can bid game','3♠ would ask for aces','4♠ is weaker than 3♠','To stop partner leading a club'],a:0,why:'3♠ would be an <b>invitation</b>. Partner\'s raise shows 6–9, so 14 points plus a good six-card suit is <b>enough for game</b>: just bid it.'},q:'You jumped to 4♠. What does that say?',opts:['I am asking partner for aces','I think we have enough for game, so please stop here','I am weak and want to stop low','I have exactly 4 spades'],a:1,
+     why:'Bidding game directly says <b>"We have enough for game, partner, so stop here."</b> It is a sign-off, not a question.'},
+    {bids:[['W','Pass'],['N','Pass'],['E','Pass']],say:'Everyone passes. The contract is <b>4♠ by South</b>. You need 10 tricks.'},
+    {hard:{q:'You hold 14 points and dummy 7. West\'s 2♣ showed a minimum, 12–14. What is the MOST East can hold?',opts:['4','7','10','13'],a:1,why:'40 − 14 − 7 = 19 for East-West. West has at least 12, so East has <b>at most 7</b>. Declarers who do this sum find kings much more often!'},q:'There are 40 points in the pack. Suppose West has 13, East 6 and North 7. How many does South have?',opts:['10','12','14','16'],a:2,
+     why:'13 + 6 + 7 = 26. 40 − 26 = <b>14</b>. Adding up what the bidding has told you is one of the best habits in bridge.'},
+    {show:['S'],say:'Now turn over <b>your own hand</b>. Were you right? Six good spades and 14 points: just what your bids promised.'},
+    {play:[['W','CK']],say:'West leads the <b>♣K</b>.'},
+    {hard:{q:'West leads the ♣K. Which club holding is most likely?',opts:['K x, a doubleton','K Q J x x x','K x x x','A singleton king'],a:1,why:'The king lead is top of a sequence, and West bid clubs twice: <b>K-Q-J and six of them</b> fits perfectly.'},q:'West leads the ♣K. What does that lead usually show?',opts:['West has the ♣Q as well, the top of a sequence','A singleton king','West wants a club ruff','West has no other suit to lead'],a:0,
+     why:'Leading a king usually means <b>the queen as well (K-Q-J…)</b>, the top of a sequence. It is a safe lead that cannot give a trick away.'},
+    {show:['N'],say:'Dummy (North) goes down. You can now see your hand and dummy. East and West stay hidden.'},
+    {play:[['N','C8'],['E','C3'],['S','CA']],trick:'S',say:'Dummy plays low, East plays low, and you win with the <b>♣A</b>.'},
+    {play:[['S','H4'],['W','H2'],['N','HA'],['E','H5']],trick:'N',say:'You play a heart to dummy\'s <b>♥A</b>, so you are in dummy ready to lead a spade.'},
+    {hard:{q:'You plan to finesse the ♠Q. Who holds the ♠K, and how sure can you be?',opts:['West: about 50%, the same as always','West: very likely, because East has shown at most about 7 points','East: very likely, because East is short in clubs','You can\'t tell until you try'],a:1,why:'East-West have 19 points and West has at least 12. East has already shown diamonds, so the <b>♠K is very likely with West</b>.'},q:'You want to lead a spade from dummy and play the queen (a finesse). It wins if the ♠K is on your left. Who probably holds the ♠K?',opts:['East','West','You cannot tell'],a:1,
+     why:'West <b>opened the bidding</b> and East showed only about 6 points. The missing high cards are much more likely to be with <b>West</b>.'},
+    {hard:{q:'East-West have four trumps including the king. How often do four cards split 2-2?',opts:['About 20%','About 40%','About 50%','About 68%'],a:1,why:'Four missing cards split <b>2-2 about 40%</b>, 3-1 about 50% and 4-0 about 10%. An odd number of cards tends to split evenly; an even number tends <i>not</i> to.'},q:'With no bidding to help, how often does a simple finesse like this work?',opts:['About 25%','About 50%','About 75%','Always'],a:1,
+     why:'The king is equally likely to be with either opponent, so <b>about 50%</b>. The bidding has made it much better than that here!'},
+    {play:[['N','S4'],['E','S2'],['S','SQ'],['W','S3']],trick:'S',say:'Spade from dummy, East plays low, you play the <b>♠Q</b>… and it <b>wins</b>! The finesse worked.'},
+    {hard:{q:'Two of the opponents\' trumps have gone. Which two are still out?',opts:['♠K and ♠5','♠K and ♠9','♠K and ♠7','♠5 and ♠3'],a:0,why:'Played so far: ♠4, ♠2, ♠Q and ♠3. You hold ♠A J 10 8 6 and dummy ♠9 7, so <b>♠K and ♠5</b> are the two still out.'},q:'East and West started with 4 trumps between them. Two have just been played. How many are still out?',opts:['None','1','2','3'],a:2,
+     why:'They started with <b>4</b>. East played the ♠2 and West the ♠3, so <b>2 are still out</b>: the ♠K and one more.'},
+    {play:[['S','SA'],['W','SK'],['N','S7'],['E','S5']],trick:'S',say:'You cash the <b>♠A</b>, and down comes West\'s <b>♠K</b>!'},
+    {hard:{q:'Trumps are drawn. How many trumps do you and dummy have left between you?',opts:['3','4','5','6'],a:2,why:'You have ♠J 10 8 6 (4) and dummy ♠9 (1): <b>5</b>. One of dummy\'s is about to ruff a club.'},q:'How many trumps do East and West have left now?',opts:['None','1','2'],a:0,
+     why:'Four trumps were out. ♠2, ♠3, ♠K and ♠5 have all gone, so <b>none are left</b>. Your trumps are now all winners.'},
+    {play:[['S','C7'],['W','CQ'],['N','C9'],['E','C4']],trick:'W',say:'You give up a club. West wins with the <b>♣Q</b>.'},
+    {play:[['W','HQ'],['N','H3'],['E','H7'],['S','HK']],trick:'S',say:'West switches to the <b>♥Q</b>. You win with the <b>♥K</b>.'},
+    {play:[['S','C2'],['W','CJ'],['N','S9'],['E','D7']],trick:'N',say:'You lead your last club and <b>ruff it in dummy</b> with the ♠9. That is your tenth trick!'},
+    {say:'You claim the rest: you have <b>10 tricks</b>, and 4♠ makes!<br><br>The played cards are now face down, just like at the club. Time for a <b>memory test</b>. No peeking!'},
+    {hard:{q:'Memory test: which hearts are still out with East and West?',opts:['♥10 and ♥9','♥J, ♥10 and ♥9','♥10, ♥9 and ♥2','♥J and ♥9'],a:1,why:'Hearts played: ♥4, ♥2, ♥A, ♥5, then ♥Q, ♥3, ♥7, ♥K. So <b>♥J, ♥10 and ♥9</b> are still out.'},q:'Memory test: has the ♥10 been played yet?',opts:['Yes, East played it','Yes, West played it','No, it is still out'],a:2,
+     why:'The hearts played were ♥4, ♥2, ♥A, ♥5, then ♥Q, ♥3, ♥7 and ♥K. <b>The ♥10 has not appeared</b>, so it is still out (East has it).'},
+    {hard:{q:'Memory test: East could not follow to the last club. What did East throw away?',opts:['♥9','♦7','♦A','♠5'],a:1,why:'East discarded the <b>♦7</b> when you ruffed the club in dummy.'},q:'Memory test: who played the ♥Q?',opts:['North','East','West','South'],a:2,
+     why:'<b>West</b> switched to the ♥Q after winning the club trick.'},
+    {hard:{q:'Memory test: which trick did East-West win, and with which card?',opts:['Trick 1, ♣K','Trick 5, ♣Q','Trick 5, ♣J','Trick 6, ♥Q'],a:1,why:'You ducked a club at <b>trick 5</b> and West won with the <b>♣Q</b>. Everything else was yours.'},q:'Memory test: how many of the 7 tricks so far did your side win?',opts:['4','5','6','7'],a:2,
+     why:'You won tricks 1, 2, 3, 4, 6 and 7. Only the club at trick 5 went to West, so <b>6 tricks</b>.'},
+    {hard:{q:'Last one before the reveal. East held 6 points. Which cards were they?',opts:['♦A and ♦Q','♦A and ♥Q','♠K and ♦Q','♦A, ♦J and ♣J'],a:0,why:'West played the ♠K and ♥Q, and led from ♣K Q J. East\'s 6 were the <b>♦A and ♦Q</b>, behind dummy\'s ♦K.'},q:'Last one before the big reveal. How many points do you think East held?',opts:['0–2','3–5','6–8','9–11'],a:2,
+     why:'East responded 1♦ (6+) and then passed. With West 13, North 7 and South 14, East had <b>6</b>.'},
+    {show:['W','E'],end:true,say:'<b>The big reveal!</b> All four hands are face up. West had the ♠K, as the bidding said, and East held the ♥10 the whole time.'}
+  ]
+};
+
+/* ============ BOARD ============ */
+const SIZE=30, COLS=6, ROWS=5, LADDERS={4:9,15:22}, SLIDE=2;
+const PARROT={
+  right:['Squawk! Up a rung!','Pieces of eight! Spot on!','Clever bird! Climb, climb!','Aye aye, Captain! Correct!','Shiver me timbers, that\'s right!'],
+  wrong:['SQUAWK! Sea serpent! Down you slide!','Blistering barnacles! The serpent got you!','Walk the plank! Read why below…','Oh dear, oh dear. Down two squares!'],
+  ladder:['A rope ladder! Up you go, shipmate!','Hoist away! Up the ladder!'],
+  next:['Press Next when you\'re ready.','Steady as she goes…','Keep your eyes on the cards!']
+};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const bestKey=()=>'bas-braingym-v2-best-'+st.level;
+/* ============ STATE ============ */
+let st;
+function fresh(){
+  const hands={};
+  for(const s of 'NESW'){
+    const parts=DEAL.hands[s].split('.');
+    hands[s]=[];
+    'SHDC'.split('').forEach((suit,i)=>{for(const r of parts[i])hands[s].push(suit+r);});
+  }
+  return {level:(st&&st.level)||'easy',i:0,pos:1,right:0,asked:0,hands,shown:{N:false,E:false,S:false,W:false},calls:[],newCalls:0,trick:[],won:{NS:0,EW:0},answered:false};
+}
+
+/* ============ DRAWING ============ */
+const SYM={S:'♠',H:'♥\uFE0E',D:'♦\uFE0E',C:'♣'};
+const rk=r=>r==='T'?'10':r;
+const isRed=s=>s==='H'||s==='D';
+
+const W=1000/6,Hh=104;
+function cell(n){ // centre of square n (1..30), snake from bottom-left
+  const row=Math.floor((n-1)/COLS), k=(n-1)%COLS, col=row%2===0?k:COLS-1-k;
+  return {x:col*W+W/2, y:(ROWS-1-row)*Hh+Hh/2+4};
+}
+function ladderSvg(a,b){
+  const p=cell(a),q=cell(b),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy*16,ny=ux*16;
+  let h=`<line x1="${p.x+nx}" y1="${p.y+ny}" x2="${q.x+nx}" y2="${q.y+ny}" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/>`+
+        `<line x1="${p.x-nx}" y1="${p.y-ny}" x2="${q.x-nx}" y2="${q.y-ny}" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/>`;
+  for(let t=0.1;t<0.95;t+=0.13){const x=p.x+dx*t,y=p.y+dy*t;h+=`<line x1="${x+nx}" y1="${y+ny}" x2="${x-nx}" y2="${y-ny}" stroke="#d9b27c" stroke-width="6"/>`;}
+  return h;
+}
+function buildBoard(){
+  let sq='';
+  for(let n=1;n<=SIZE;n++){
+    const c=cell(n),port=n===SIZE,lad=LADDERS[n],top=Object.values(LADDERS).includes(n);
+    const fill=port?'#c8aa5a':lad?'#2f5d3a':top?'#5a4a1c':(n%2?'#1f3a63':'#244470');
+    sq+=`<rect x="${c.x-W/2+3}" y="${c.y-Hh/2+3}" width="${W-6}" height="${Hh-6}" rx="10" fill="${fill}" opacity="${port?1:.92}"/>`+
+        `<text x="${c.x-W/2+10}" y="${c.y-Hh/2+30}" font-size="24" font-weight="700" fill="${port?'#0a1628':'#9fb6d6'}">${n}</text>`;
+    if(port)sq+=`<text x="${c.x+30}" y="${c.y+30}" font-size="50" text-anchor="middle">⚓</text>`;
+  }
+  let lads='';for(const a in LADDERS)lads+=ladderSvg(+a,LADDERS[a]);
+  document.getElementById('board').innerHTML=
+  `<svg viewBox="0 0 1000 528" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16305a"/><stop offset="1" stop-color="#0b1d3a"/></linearGradient>
+    <pattern id="wv" width="80" height="26" patternUnits="userSpaceOnUse"><path d="M0 18 Q20 8 40 18 T80 18" fill="none" stroke="#2b5a8f" stroke-width="2" opacity=".55"/></pattern></defs>
+    <rect width="1000" height="528" fill="url(#sea)"/>
+    <rect class="waves" width="1100" height="528" fill="url(#wv)"/>
+    ${sq}${lads}
+    <g id="serp" opacity="0"><text id="serpT" font-size="64" text-anchor="middle">🐍</text></g>
+    <g id="boat"><g class="bob"><text font-size="64" text-anchor="middle" y="22">⛵</text></g></g>
+    <g id="fx"></g>
+  </svg>`;
+  placeBoat(st.pos,'');
+}
+function placeBoat(n,cls){
+  const b=document.getElementById('boat');if(!b)return;
+  b.setAttribute('class',cls);
+  const c=cell(n);b.style.transform=`translate(${c.x}px,${c.y}px)`;
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+function burst(n,emoji){
+  const c=cell(n),fx=document.getElementById('fx');
+  fx.innerHTML=`<text x="${c.x}" y="${c.y}" font-size="80" text-anchor="middle" class="burst" style="transform-origin:${c.x}px ${c.y}px">${emoji}</text>`;
+}
+async function moveBoat(from,to,kind){
+  if(kind==='up'){
+    for(let n=from+1;n<=to;n++){placeBoat(n,'');await sleep(300);}
+  }else if(kind==='ladder'){
+    burst(from,'✨');await sleep(250);placeBoat(to,'climb');await sleep(950);
+  }else if(kind==='slide'){
+    const s=document.getElementById('serp'),t=document.getElementById('serpT'),c=cell(from);
+    t.setAttribute('x',c.x-50);t.setAttribute('y',c.y+30);s.setAttribute('opacity',1);
+    await sleep(450);placeBoat(to,'slide');
+    const d=cell(to);t.setAttribute('x',d.x-50);t.setAttribute('y',d.y+30);
+    await sleep(850);s.setAttribute('opacity',0);
+  }
+}
+function drawBoard(){
+  document.getElementById('pos').textContent=st.pos;
+  const best=localStorage.getItem(bestKey());
+  document.getElementById('best').textContent=best?best:'–';
+}
+
+function handHtml(seat){
+  const cards=st.hands[seat];
+  if(!st.shown[seat])return `<div class="back">${cards.length}</div>`;
+  let h='<div class="hand">';
+  for(const s of 'SHDC'){
+    const rs=cards.filter(c=>c[0]===s).map(c=>rk(c[1])).join(' ');
+    h+=`<div class="ln"><span class="${isRed(s)?'red':''}">${SYM[s]}</span> ${rs||'—'}</div>`;
+  }
+  return h+'</div>';
+}
+function drawTable(){
+  const names={N:'NORTH (partner)',E:'EAST',S:'SOUTH (you)',W:'WEST'};
+  for(const s of 'NESW'){
+    document.getElementById('seat'+s).innerHTML=`<div class="nm ${s==='S'?'you':''}">${names[s]}</div>${handHtml(s)}`;
+  }
+  document.getElementById('centre').innerHTML=st.trick.map(([seat,c])=>
+    `<div class="card c-${seat}"><span>${rk(c[1])}</span><span class="${isRed(c[0])?'red':''}">${SYM[c[0]]}</span></div>`).join('');
+  const t=st.won.NS+st.won.EW;
+  document.getElementById('tricks').innerHTML=t?`Tricks: your side <b>${st.won.NS}</b> · East-West <b>${st.won.EW}</b> (played cards are face down)`:'';
+}
+function drawAuction(){
+  const order=['W','N','E','S'];
+  let rows=[],cur=[];
+  st.calls.forEach((c,k)=>{cur.push({c,k});if(cur.length===4){rows.push(cur);cur=[];}});
+  if(cur.length)rows.push(cur);
+  let h='<table><tr>'+order.map(s=>`<th class="${s==='S'?'you':''}">${s==='S'?'SOUTH (you)':{W:'WEST',N:'NORTH',E:'EAST'}[s]}</th>`).join('')+'</tr>';
+  if(!rows.length)h+='<tr><td colspan="4" style="color:#888;font-weight:400">Bidding will appear here</td></tr>';
+  const firstNew=st.calls.length-st.newCalls;
+  for(const r of rows){
+    h+='<tr>';
+    for(let j=0;j<4;j++){
+      const x=r[j];
+      if(!x){h+='<td></td>';continue;}
+      const txt=x.c.replace(/([♥♦])/g,'<span class="red">$1</span>');
+      h+=`<td class="${x.k>=firstNew?'new':''}">${txt}</td>`;
+    }
+    h+='</tr>';
+  }
+  document.getElementById('auction').innerHTML=h+'</table>';
+}
+function say(t,shake){
+  const b=document.getElementById('bubble');b.textContent=t;
+  const p=document.getElementById('parrot');p.classList.remove('shake');void p.offsetWidth;if(shake)p.classList.add('shake');
+}
+function drawAll(){drawBoard();drawTable();drawAuction();}
+
+/* ============ FLOW ============ */
+const QTOTAL=DEAL.script.filter(x=>x.q).length;
+const Q=it=>(st.level==='hard'&&it.hard)?it.hard:it;
+function step(){
+  const it=DEAL.script[st.i];
+  const panel=document.getElementById('panel');
+  st.newCalls=0;
+  if(it.bids){it.bids.forEach(([s,c])=>st.calls.push(c));st.newCalls=it.bids.length;}
+  if(it.show)it.show.forEach(s=>st.shown[s]=true);
+  if(it.play){
+    if(st.trick.length===4)st.trick=[];
+    it.play.forEach(([seat,c])=>{st.hands[seat]=st.hands[seat].filter(x=>x!==c);st.trick.push([seat,c]);});
+  }
+  if(it.q){
+    st.answered=false;const qq=Q(it);
+    panel.innerHTML=`<div class="qcount">Question ${st.asked+1} of ${QTOTAL} · ${st.level==='hard'?'Captain':'Deck hand'}</div><div class="qtext">${qq.q}</div>`+
+      qq.opts.map((o,k)=>`<button class="opt" onclick="answer(${k})">${o}</button>`).join('')+'<div id="after"></div>';
+    say(st.asked===0?'Think it through, then pick an answer.':'Your answer, shipmate?');
+  }else if(it.end){
+    st.trick=[];
+    const best=+(localStorage.getItem(bestKey())||0);
+    let msg='';
+    if(st.pos>best){localStorage.setItem(bestKey(),st.pos);msg=best?' A new best!':'';}
+    if(st.pos>=SIZE)burst(SIZE,'🎉');
+    panel.innerHTML=`<div class="say">${it.say}</div><div class="why">You answered <b>${st.right} of ${QTOTAL}</b> correctly and reached square <b>${st.pos}</b> of ${SIZE}.${msg}<br>${st.pos>=SIZE?'⚓ You made it to port. Splendid seamanship!':'Play again to try for port, square 30.'}</div><div class="row"><button class="btn ghost" onclick="chooseLevel()">Change level</button><button class="btn" onclick="restart()">Play again</button></div>`;
+    say(st.pos>=SIZE?'Squawk! Into port! What a crew!':'Squawk! Good voyage. Again?');
+  }else{
+    panel.innerHTML=`<div class="say">${it.say||''}</div><div class="row"><button class="btn" id="nextBtn" onclick="next()">Next ▶</button></div>`;
+    say(pick(PARROT.next));
+  }
+  drawTable();drawAuction();drawBoard();
+  if(it.trick){ // remember who won; cards stay on show until the next step
+    st.won[(it.trick==='N'||it.trick==='S')?'NS':'EW']++;
+    drawTable();
+  }
+}
+function next(){
+  // a finished trick is cleared before moving on
+  if(st.trick.length===4)st.trick=[];
+  st.i++;step();window.scrollTo({top:document.getElementById('table').offsetTop-80,behavior:'smooth'});
+}
+async function answer(k){
+  if(st.answered)return;st.answered=true;
+  const it=Q(DEAL.script[st.i]);
+  const btns=[...document.querySelectorAll('.opt')];
+  btns.forEach(b=>b.disabled=true);
+  st.asked++;
+  btns[it.a].classList.add('right');
+  const ok=k===it.a;
+  if(!ok)btns[k].classList.add('wrong');
+  document.getElementById('after').innerHTML=`<div class="why">${ok?'✅ <b>Right!</b> ':'❌ <b>Not quite.</b> '}${it.why}</div><div class="row"><button class="btn" onclick="next()">Next ▶</button></div>`;
+  const from=st.pos;
+  if(ok){
+    st.right++;st.pos=Math.min(SIZE,st.pos+1);say(pick(PARROT.right));
+    drawBoard();await moveBoat(from,st.pos,'up');
+    if(LADDERS[st.pos]){const a=st.pos;st.pos=LADDERS[a];say(pick(PARROT.ladder));drawBoard();await moveBoat(a,st.pos,'ladder');}
+  }else{
+    st.pos=Math.max(1,st.pos-SLIDE);say(pick(PARROT.wrong),true);
+    drawBoard();if(st.pos!==from)await moveBoat(from,st.pos,'slide');
+  }
+}
+function chooseLevel(){
+  st=fresh();buildBoard();drawTable();drawAuction();drawBoard();
+  document.getElementById('dealTitle').textContent=DEAL.title;
+  say('Ahoy! Pick your level, shipmate.');
+  document.getElementById('panel').innerHTML=`<div class="qtext">Choose your level</div><div class="levels">
+   <button class="lvl" onclick="go('easy')"><b>⚓ Deck hand</b><span>The basics: what each bid means, the lead, counting trumps and a short memory test.</span><small id="be"></small></button>
+   <button class="lvl" onclick="go('hard')"><b>🧭 Captain</b><span>Harder: which hands are ruled out, exact counts, split odds and a tougher memory test.</span><small id="bh"></small></button></div>`;
+  const e=localStorage.getItem('bas-braingym-v2-best-easy'),h=localStorage.getItem('bas-braingym-v2-best-hard');
+  if(e)document.getElementById('be').textContent='Your best: square '+e+' of 30';
+  if(h)document.getElementById('bh').textContent='Your best: square '+h+' of 30';
+}
+function go(level){st=fresh();st.level=level;buildBoard();step();}
+function restart(){go(st.level);}
+
+chooseLevel();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
