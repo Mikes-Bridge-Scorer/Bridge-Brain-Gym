@@ -23,14 +23,14 @@ h1{font-family:Georgia,'Playfair Display',serif;color:var(--gold);font-size:24px
 .boardtop b{color:var(--gold)}
 .boardtop span:last-child{white-space:nowrap}
 .board svg{width:100%;height:auto;display:block;border-radius:10px}
-#boat{transition:transform .28s ease-in-out}
-#boat.climb{transition:transform .9s ease-in-out}
-#boat.slide{transition:transform .8s cubic-bezier(.5,0,.3,1.3)}
+.boatg{transition:transform .28s ease-in-out}
+.boatg.climb{transition:transform .9s ease-in-out}
+.boatg.slide{transition:transform .8s cubic-bezier(.5,0,.3,1.3)}
 .bob{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
 .waves{animation:waves 6s linear infinite}
 @keyframes waves{from{transform:translateX(0)}to{transform:translateX(-80px)}}
-#serp{transition:opacity .25s}
+.serpg{transition:opacity .25s}
 .burst{animation:burst 1s ease-out forwards}
 @keyframes burst{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.8)}}
 .levels{display:grid;gap:12px}
@@ -87,6 +87,36 @@ h1{font-family:Georgia,'Playfair Display',serif;color:var(--gold);font-size:24px
 .intro p{line-height:1.55;color:#e8eef6}
 .intro li{margin:6px 0;line-height:1.45;color:#e8eef6}
 .hide{display:none}
+/* layout: board on top for phones, down both sides on wider screens */
+.status{font-size:15px;color:#dbe4ee;margin:0 2px 6px}
+.status b{color:var(--gold)}
+.track{display:none}
+@media (min-width:820px){
+  .wrap{max-width:1040px}
+  #topBoard{display:none}
+  .layout{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
+  .track{display:block;position:sticky;top:8px}
+  .track svg{height:calc(100vh - 110px);max-height:900px;min-height:520px;width:auto;display:block;border-radius:10px}
+  .status{text-align:center}
+}
+/* a little more compact */
+.parrot{margin:6px 0}
+.parrot .p{font-size:34px}
+.bubble{padding:7px 12px;min-height:0}
+.table{padding:8px;gap:4px}
+.seat{min-height:56px}
+.back{width:38px;height:52px;font-size:14px}
+.hand{font-size:15px;line-height:1.3;padding:3px 7px;min-width:96px}
+.centre{min-height:112px}
+.card{width:38px;height:52px;font-size:15px}
+.c-N{margin-left:-19px}.c-S{margin-left:-19px}.c-W,.c-E{margin-top:-26px}
+.auction{margin-top:6px;padding:4px 8px}
+.auction td{height:24px;padding:2px}
+.panel{padding:12px;margin-top:8px}
+.qtext{font-size:18px;margin-bottom:10px}
+.opt{padding:10px 13px;margin-bottom:7px;font-size:16px}
+.why{font-size:16px;padding:9px 12px;margin:2px 0 10px}
+.btn{padding:11px 20px}
 </style>
 </head>
 <body>
@@ -96,31 +126,32 @@ h1{font-family:Georgia,'Playfair Display',serif;color:var(--gold);font-size:24px
     <button class="btn ghost" id="restartBtn" onclick="chooseLevel()">Start again</button>
   </header>
 
-  <div class="boardbox">
-    <div class="boardtop"><span>Rope Ladders &amp; Sea Serpents</span><span>Square <b id="pos">1</b> of 30 · Best <b id="best">–</b></span></div>
-    <div class="board" id="board"></div>
+  <div class="status">Rope Ladders &amp; Sea Serpents · Square <b id="pos">1</b> of 30 · Best <b id="best">–</b></div>
+  <div class="boardbox" id="topBoard"><div class="board" id="board"></div></div>
+
+  <div class="layout">
+    <div class="track" id="trackL"></div>
+    <div class="main">
+      <div class="parrot"><div class="p" id="parrot">🦜</div><div class="bubble" id="bubble"></div></div>
+      <div class="table" id="table">
+        <div class="seat N" id="seatN"></div>
+        <div class="seat W" id="seatW"></div>
+        <div class="centre" id="centre"></div>
+        <div class="seat E" id="seatE"></div>
+        <div class="seat S" id="seatS"></div>
+      </div>
+      <div class="tricks" id="tricks"></div>
+      <div class="auction" id="auction"></div>
+      <div class="panel" id="panel"></div>
+    </div>
+    <div class="track" id="trackR"></div>
   </div>
-
-  <div class="parrot"><div class="p" id="parrot">🦜</div><div class="bubble" id="bubble"></div></div>
-
-  <div class="table" id="table">
-    <div class="seat N" id="seatN"></div>
-    <div class="seat W" id="seatW"></div>
-    <div class="centre" id="centre"></div>
-    <div class="seat E" id="seatE"></div>
-    <div class="seat S" id="seatS"></div>
-  </div>
-  <div class="tricks" id="tricks"></div>
-
-  <div class="auction" id="auction"></div>
-
-  <div class="panel" id="panel"></div>
 </div>
 
 <script>
 /* ============ THE DEAL (written by hand so every question has a point) ============ */
-const DEAL={
-  title:'Voyage 1: West opens 1♣',
+const FALLBACK={
+  id:1,title:'Voyage 1: West opens 1♣',theme:'Overcalls and the finesse',trump:'S',
   dealer:'W',
   hands:{N:'974.A863.K862.98',E:'52.T975.AQT97.43',S:'AQJT86.K4.53.A72',W:'K3.QJ2.J4.KQJT65'},
   script:[
@@ -180,7 +211,7 @@ const DEAL={
 };
 
 /* ============ BOARD ============ */
-const SIZE=30, COLS=6, ROWS=5, LADDERS={4:9,15:22}, SLIDE=2;
+const SIZE=30, COLS=6, ROWS=5, LADDERS={4:9,20:27}, SLIDE=2;
 const PARROT={
   right:['Squawk! Up a rung!','Pieces of eight! Spot on!','Clever bird! Climb, climb!','Aye aye, Captain! Correct!','Shiver me timbers, that\'s right!'],
   wrong:['SQUAWK! Sea serpent! Down you slide!','Blistering barnacles! The serpent got you!','Walk the plank! Read why below…','Oh dear, oh dear. Down two squares!'],
@@ -188,7 +219,15 @@ const PARROT={
   next:['Press Next when you\'re ready.','Steady as she goes…','Keep your eyes on the cards!']
 };
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const bestKey=()=>'bas-braingym-v2-best-'+st.level;
+let VOY=[FALLBACK], DEAL=FALLBACK;
+const bestKey=()=>'bas-bg-best-'+DEAL.id+'-'+st.level;
+/* ---- days, streaks and today's voyage ---- */
+const EPOCH=Date.UTC(2026,11,13)/864e5;               // 13 Dec 2026 = voyage 1
+function dayNum(d){d=d||new Date();return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;}
+function dayStr(n){const d=new Date(n*864e5);return d.toISOString().slice(0,10);}
+function todayIdx(){const L=VOY.length;return ((dayNum()-EPOCH)%L+L)%L;}
+function records(){try{return JSON.parse(localStorage.getItem('bas-bg-days')||'{}');}catch(e){return {};}}
+function streak(){const r=records();let n=dayNum();if(!r[dayStr(n)])n--;let k=0;while(r[dayStr(n)]){k++;n--;}return k;}
 /* ============ STATE ============ */
 let st;
 function fresh(){
@@ -198,7 +237,7 @@ function fresh(){
     hands[s]=[];
     'SHDC'.split('').forEach((suit,i)=>{for(const r of parts[i])hands[s].push(suit+r);});
   }
-  return {level:(st&&st.level)||'easy',i:0,pos:1,right:0,asked:0,hands,shown:{N:false,E:false,S:false,W:false},calls:[],newCalls:0,trick:[],won:{NS:0,EW:0},answered:false};
+  return {level:(st&&st.level)||'easy',i:0,pos:1,right:0,asked:0,hands,shown:{N:false,E:false,S:false,W:false},calls:[],newCalls:0,trick:[],won:{NS:0,EW:0},answered:false,played:[],tricksDone:0,used:{},lastAuto:'',cur:null,daily:false};
 }
 
 /* ============ DRAWING ============ */
@@ -206,50 +245,84 @@ const SYM={S:'♠',H:'♥\uFE0E',D:'♦\uFE0E',C:'♣'};
 const rk=r=>r==='T'?'10':r;
 const isRed=s=>s==='H'||s==='D';
 
-const W=1000/6,Hh=104;
-function cell(n){ // centre of square n (1..30), snake from bottom-left
-  const row=Math.floor((n-1)/COLS), k=(n-1)%COLS, col=row%2===0?k:COLS-1-k;
-  return {x:col*W+W/2, y:(ROWS-1-row)*Hh+Hh/2+4};
+let MODE='top';
+const SIDEQ=window.matchMedia('(min-width:820px)');
+const P={
+  T:{w:1000/6,h:104,W:1000,H:528,pad:3,num:24,numX:10,numY:30,boat:64,boatY:22,serp:64,sdx:50,sdy:30,burst:80,anchor:50,rail:16,railW:8,rungW:6},
+  L:{w:120,h:60,W:120,H:900,pad:3,num:22,numX:9,numY:24,boat:44,boatY:16,serp:42,sdx:30,sdy:18,burst:56,anchor:34,rail:12,railW:6,rungW:5}
+};
+P.R=P.L;
+function cell(n){
+  if(MODE==='top'){
+    const row=Math.floor((n-1)/COLS), k=(n-1)%COLS, col=row%2===0?k:COLS-1-k, p=P.T;
+    return {key:'T',x:col*p.w+p.w/2, y:(ROWS-1-row)*p.h+p.h/2+4};
+  }
+  const p=P.L;
+  if(n<=15)return {key:'L',x:p.W/2,y:p.H-((n-1)*p.h+p.h/2)};   // up the left side
+  return {key:'R',x:p.W/2,y:(n-16)*p.h+p.h/2};                   // then down the right side
 }
 function ladderSvg(a,b){
-  const p=cell(a),q=cell(b),dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy*16,ny=ux*16;
-  let h=`<line x1="${p.x+nx}" y1="${p.y+ny}" x2="${q.x+nx}" y2="${q.y+ny}" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/>`+
-        `<line x1="${p.x-nx}" y1="${p.y-ny}" x2="${q.x-nx}" y2="${q.y-ny}" stroke="#8b5a2b" stroke-width="8" stroke-linecap="round"/>`;
-  for(let t=0.1;t<0.95;t+=0.13){const x=p.x+dx*t,y=p.y+dy*t;h+=`<line x1="${x+nx}" y1="${y+ny}" x2="${x-nx}" y2="${y-ny}" stroke="#d9b27c" stroke-width="6"/>`;}
+  const p=cell(a),q=cell(b),z=P[p.key],dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy*z.rail,ny=ux*z.rail;
+  let h=`<line x1="${p.x+nx}" y1="${p.y+ny}" x2="${q.x+nx}" y2="${q.y+ny}" stroke="#8b5a2b" stroke-width="${z.railW}" stroke-linecap="round"/>`+
+        `<line x1="${p.x-nx}" y1="${p.y-ny}" x2="${q.x-nx}" y2="${q.y-ny}" stroke="#8b5a2b" stroke-width="${z.railW}" stroke-linecap="round"/>`;
+  const step=Math.min(0.13,40/len);
+  for(let t=step;t<0.97;t+=step){const x=p.x+dx*t,y=p.y+dy*t;h+=`<line x1="${x+nx}" y1="${y+ny}" x2="${x-nx}" y2="${y-ny}" stroke="#d9b27c" stroke-width="${z.rungW}"/>`;}
   return h;
 }
-function buildBoard(){
-  let sq='';
-  for(let n=1;n<=SIZE;n++){
+function svgFor(key,nums){
+  const z=P[key];let sq='';
+  for(const n of nums){
     const c=cell(n),port=n===SIZE,lad=LADDERS[n],top=Object.values(LADDERS).includes(n);
     const fill=port?'#c8aa5a':lad?'#2f5d3a':top?'#5a4a1c':(n%2?'#1f3a63':'#244470');
-    sq+=`<rect x="${c.x-W/2+3}" y="${c.y-Hh/2+3}" width="${W-6}" height="${Hh-6}" rx="10" fill="${fill}" opacity="${port?1:.92}"/>`+
-        `<text x="${c.x-W/2+10}" y="${c.y-Hh/2+30}" font-size="24" font-weight="700" fill="${port?'#0a1628':'#9fb6d6'}">${n}</text>`;
-    if(port)sq+=`<text x="${c.x+30}" y="${c.y+30}" font-size="50" text-anchor="middle">⚓</text>`;
+    sq+=`<rect x="${c.x-z.w/2+z.pad}" y="${c.y-z.h/2+z.pad}" width="${z.w-2*z.pad}" height="${z.h-2*z.pad}" rx="9" fill="${fill}"/>`+
+        `<text x="${c.x-z.w/2+z.numX}" y="${c.y-z.h/2+z.numY}" font-size="${z.num}" font-weight="700" fill="${port?'#0a1628':'#9fb6d6'}">${n}</text>`;
+    if(port)sq+=`<text x="${c.x+z.w*0.18}" y="${c.y+z.h*0.3}" font-size="${z.anchor}" text-anchor="middle">⚓</text>`;
   }
-  let lads='';for(const a in LADDERS)lads+=ladderSvg(+a,LADDERS[a]);
-  document.getElementById('board').innerHTML=
-  `<svg viewBox="0 0 1000 528" xmlns="http://www.w3.org/2000/svg">
-    <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16305a"/><stop offset="1" stop-color="#0b1d3a"/></linearGradient>
-    <pattern id="wv" width="80" height="26" patternUnits="userSpaceOnUse"><path d="M0 18 Q20 8 40 18 T80 18" fill="none" stroke="#2b5a8f" stroke-width="2" opacity=".55"/></pattern></defs>
-    <rect width="1000" height="528" fill="url(#sea)"/>
-    <rect class="waves" width="1100" height="528" fill="url(#wv)"/>
+  let lads='';
+  for(const a in LADDERS){if(cell(+a).key===key&&cell(LADDERS[a]).key===key)lads+=ladderSvg(+a,LADDERS[a]);}
+  return `<svg viewBox="0 0 ${z.W} ${z.H}" xmlns="http://www.w3.org/2000/svg">
+    <defs><linearGradient id="sea${key}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16305a"/><stop offset="1" stop-color="#0b1d3a"/></linearGradient>
+    <pattern id="wv${key}" width="80" height="26" patternUnits="userSpaceOnUse"><path d="M0 18 Q20 8 40 18 T80 18" fill="none" stroke="#2b5a8f" stroke-width="2" opacity=".55"/></pattern></defs>
+    <rect width="${z.W}" height="${z.H}" fill="url(#sea${key})"/>
+    <rect class="waves" width="${z.W+100}" height="${z.H}" fill="url(#wv${key})"/>
     ${sq}${lads}
-    <g id="serp" opacity="0"><text id="serpT" font-size="64" text-anchor="middle">🐍</text></g>
-    <g id="boat"><g class="bob"><text font-size="64" text-anchor="middle" y="22">⛵</text></g></g>
-    <g id="fx"></g>
+    <g class="serpg" id="serp${key}" opacity="0"><text id="serpT${key}" font-size="${z.serp}" text-anchor="middle">🐍</text></g>
+    <g class="boatg" id="boat${key}" style="opacity:0"><g class="bob"><text font-size="${z.boat}" text-anchor="middle" y="${z.boatY}">⛵</text></g></g>
+    <g id="fx${key}"></g>
   </svg>`;
+}
+function buildBoard(){
+  MODE=SIDEQ.matches?'side':'top';
+  const all=[...Array(SIZE)].map((_,i)=>i+1);
+  if(MODE==='top'){
+    document.getElementById('board').innerHTML=svgFor('T',all);
+    document.getElementById('trackL').innerHTML='';document.getElementById('trackR').innerHTML='';
+  }else{
+    document.getElementById('board').innerHTML='';
+    document.getElementById('trackL').innerHTML=svgFor('L',all.filter(n=>n<=15));
+    document.getElementById('trackR').innerHTML=svgFor('R',all.filter(n=>n>15));
+  }
   placeBoat(st.pos,'');
 }
+SIDEQ.addEventListener('change',()=>{if(st)buildBoard();});
 function placeBoat(n,cls){
-  const b=document.getElementById('boat');if(!b)return;
-  b.setAttribute('class',cls);
-  const c=cell(n);b.style.transform=`translate(${c.x}px,${c.y}px)`;
+  const c=cell(n);
+  document.querySelectorAll('.boatg').forEach(b=>{
+    if(b.id==='boat'+c.key){b.setAttribute('class','boatg '+cls);b.style.opacity=1;b.style.transform=`translate(${c.x}px,${c.y}px)`;}
+    else b.style.opacity=0;
+  });
 }
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 function burst(n,emoji){
-  const c=cell(n),fx=document.getElementById('fx');
-  fx.innerHTML=`<text x="${c.x}" y="${c.y}" font-size="80" text-anchor="middle" class="burst" style="transform-origin:${c.x}px ${c.y}px">${emoji}</text>`;
+  const c=cell(n),z=P[c.key],fx=document.getElementById('fx'+c.key);if(!fx)return;
+  fx.innerHTML=`<text x="${c.x}" y="${c.y}" font-size="${z.burst}" text-anchor="middle" class="burst" style="transform-origin:${c.x}px ${c.y}px">${emoji}</text>`;
+}
+function serpAt(n,show){
+  const c=cell(n),z=P[c.key];
+  document.querySelectorAll('.serpg').forEach(g=>g.setAttribute('opacity',0));
+  if(!show)return;
+  const g=document.getElementById('serp'+c.key),t=document.getElementById('serpT'+c.key);
+  t.setAttribute('x',c.x-z.sdx);t.setAttribute('y',c.y+z.sdy);g.setAttribute('opacity',1);
 }
 async function moveBoat(from,to,kind){
   if(kind==='up'){
@@ -257,11 +330,8 @@ async function moveBoat(from,to,kind){
   }else if(kind==='ladder'){
     burst(from,'✨');await sleep(250);placeBoat(to,'climb');await sleep(950);
   }else if(kind==='slide'){
-    const s=document.getElementById('serp'),t=document.getElementById('serpT'),c=cell(from);
-    t.setAttribute('x',c.x-50);t.setAttribute('y',c.y+30);s.setAttribute('opacity',1);
-    await sleep(450);placeBoat(to,'slide');
-    const d=cell(to);t.setAttribute('x',d.x-50);t.setAttribute('y',d.y+30);
-    await sleep(850);s.setAttribute('opacity',0);
+    serpAt(from,true);await sleep(450);placeBoat(to,'slide');serpAt(to,true);
+    await sleep(850);serpAt(to,false);
   }
 }
 function drawBoard(){
@@ -293,6 +363,7 @@ function drawTable(){
 function drawAuction(){
   const order=['W','N','E','S'];
   let rows=[],cur=[];
+  const pad=order.indexOf(DEAL.dealer||'W');for(let j=0;j<pad;j++)cur.push(null);
   st.calls.forEach((c,k)=>{cur.push({c,k});if(cur.length===4){rows.push(cur);cur=[];}});
   if(cur.length)rows.push(cur);
   let h='<table><tr>'+order.map(s=>`<th class="${s==='S'?'you':''}">${s==='S'?'SOUTH (you)':{W:'WEST',N:'NORTH',E:'EAST'}[s]}</th>`).join('')+'</tr>';
@@ -317,8 +388,67 @@ function say(t,shake){
 function drawAll(){drawBoard();drawTable();drawAuction();}
 
 /* ============ FLOW ============ */
-const QTOTAL=DEAL.script.filter(x=>x.q).length;
+const qTotal=()=>DEAL.script.filter(x=>x.q||x.auto).length;
 const Q=it=>(st.level==='hard'&&it.hard)?it.hard:it;
+const NAME={N:'North (partner)',E:'East',S:'South (you)',W:'West'};
+const cardTxt=c=>`<span class="${isRed(c[0])?'red':''}">${SYM[c[0]]}</span>${rk(c[1])}`;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function numOpts(n){let o=n<=0?[0,1,2,3]:n===1?[0,1,2,3]:[n-1,n,n+1,n+2];return {opts:o.map(String),a:o.indexOf(n)};}
+
+/* memory and counting questions made from the cards actually played */
+function autoQ(kind){
+  const done=st.played.filter(p=>p.t<=st.tricksDone);
+  const T=DEAL.trump;
+  if(kind==='trumps'&&T){
+    const pt=done.filter(p=>p.c[0]===T).length;
+    let vis=0;for(const s of 'NESW')if(st.shown[s])vis+=st.hands[s].filter(c=>c[0]===T).length;
+    const n=13-pt-vis,o=numOpts(n);
+    return {q:`Count the trumps: how many ${cardTxt(T+' ').trim()} are still out in the hidden hands (not yet played, and not in your hand or dummy)?`,opts:o.opts,a:o.a,
+      why:`There are 13 trumps. <b>${pt}</b> have been played and <b>${vis}</b> are in your hand and dummy, so 13 − ${pt} − ${vis} = <b>${n}</b>.`};
+  }
+  const hidden=[...'NESW'].filter(s=>!st.shown[s]);
+  const high=c=>'TJQKA'.includes(c[1]);
+  const fresh=done.filter(p=>!st.used[p.c]);
+  let kinds=st.level==='hard'?['who','count','played']:['played','who','played'];
+  kinds=kinds.filter(k=>k!==st.lastAuto);
+  let k=pick(kinds);
+  if(k==='count'){
+    const by={};done.forEach(p=>by[p.c[0]]=(by[p.c[0]]||0)+1);
+    const suits=Object.keys(by).filter(x=>by[x]>=2);
+    if(suits.length){
+      const su=pick(suits),n=by[su],o=numOpts(n);st.lastAuto='count';
+      const list=done.filter(p=>p.c[0]===su).map(p=>cardTxt(p.c)).join(', ');
+      return {q:`Memory test: how many ${cardTxt(su+' ').trim()} have been played so far?`,opts:o.opts,a:o.a,why:`<b>${n}</b> have gone: ${list}.`};
+    }
+    k='who';
+  }
+  if(k==='played'){
+    const out=[];hidden.forEach(s=>st.hands[s].forEach(c=>{if(!st.used[c])out.push(c);}));
+    const useOut=out.length&&(Math.random()<0.5||!fresh.length);
+    if(useOut){
+      const pool=out.filter(high);const c=pick(pool.length?pool:out);st.used[c]=1;st.lastAuto='played';
+      return {q:`Memory test: has the ${cardTxt(c)} been played yet?`,opts:['Yes, it has been played','No, it is still out'],a:1,
+        why:`<b>No.</b> The ${cardTxt(c)} has not appeared yet, so it is still in one of the hidden hands.`};
+    }
+    if(fresh.length){
+      const pool=fresh.filter(p=>high(p.c));const p=pick(pool.length?pool:fresh);st.used[p.c]=1;st.lastAuto='played';
+      return {q:`Memory test: has the ${cardTxt(p.c)} been played yet?`,opts:['Yes, it has been played','No, it is still out'],a:0,
+        why:`<b>Yes.</b> ${NAME[p.s]} played it at trick ${p.t}.`};
+    }
+  }
+  // who played it?
+  const pool0=fresh.length?fresh:done;const pool=pool0.filter(p=>high(p.c));const p=pick(pool.length?pool:pool0);
+  st.used[p.c]=1;st.lastAuto='who';
+  return {q:`Memory test: who played the ${cardTxt(p.c)}?`,opts:['North (partner)','East','South (you)','West'],a:'NESW'.indexOf(p.s),
+    why:`<b>${NAME[p.s]}</b> played it at trick ${p.t}.`};
+}
+
+function showQuestion(qq){
+  st.answered=false;st.cur=qq;
+  document.getElementById('panel').innerHTML=`<div class="qcount">Question ${st.asked+1} of ${qTotal()} · ${st.level==='hard'?'Captain':'Deck hand'}</div><div class="qtext">${qq.q}</div>`+
+    qq.opts.map((o,k)=>`<button class="opt" onclick="answer(${k})">${o}</button>`).join('')+'<div id="after"></div>';
+  say(st.asked===0?'Think it through, then pick an answer.':(qq.q.startsWith('Memory')?'No peeking! What do you remember?':'Your answer, shipmate?'));
+}
 function step(){
   const it=DEAL.script[st.i];
   const panel=document.getElementById('panel');
@@ -327,39 +457,43 @@ function step(){
   if(it.show)it.show.forEach(s=>st.shown[s]=true);
   if(it.play){
     if(st.trick.length===4)st.trick=[];
-    it.play.forEach(([seat,c])=>{st.hands[seat]=st.hands[seat].filter(x=>x!==c);st.trick.push([seat,c]);});
+    it.play.forEach(([seat,c])=>{st.hands[seat]=st.hands[seat].filter(x=>x!==c);st.trick.push([seat,c]);st.played.push({s:seat,c,t:st.tricksDone+1});});
   }
-  if(it.q){
-    st.answered=false;const qq=Q(it);
-    panel.innerHTML=`<div class="qcount">Question ${st.asked+1} of ${QTOTAL} · ${st.level==='hard'?'Captain':'Deck hand'}</div><div class="qtext">${qq.q}</div>`+
-      qq.opts.map((o,k)=>`<button class="opt" onclick="answer(${k})">${o}</button>`).join('')+'<div id="after"></div>';
-    say(st.asked===0?'Think it through, then pick an answer.':'Your answer, shipmate?');
-  }else if(it.end){
-    st.trick=[];
-    const best=+(localStorage.getItem(bestKey())||0);
-    let msg='';
-    if(st.pos>best){localStorage.setItem(bestKey(),st.pos);msg=best?' A new best!':'';}
-    if(st.pos>=SIZE)burst(SIZE,'🎉');
-    panel.innerHTML=`<div class="say">${it.say}</div><div class="why">You answered <b>${st.right} of ${QTOTAL}</b> correctly and reached square <b>${st.pos}</b> of ${SIZE}.${msg}<br>${st.pos>=SIZE?'⚓ You made it to port. Splendid seamanship!':'Play again to try for port, square 30.'}</div><div class="row"><button class="btn ghost" onclick="chooseLevel()">Change level</button><button class="btn" onclick="restart()">Play again</button></div>`;
-    say(st.pos>=SIZE?'Squawk! Into port! What a crew!':'Squawk! Good voyage. Again?');
-  }else{
+  if(it.q)showQuestion(Q(it));
+  else if(it.auto)showQuestion(autoQ(it.auto));
+  else if(it.end)finish(it);
+  else{
     panel.innerHTML=`<div class="say">${it.say||''}</div><div class="row"><button class="btn" id="nextBtn" onclick="next()">Next ▶</button></div>`;
     say(pick(PARROT.next));
   }
   drawTable();drawAuction();drawBoard();
-  if(it.trick){ // remember who won; cards stay on show until the next step
-    st.won[(it.trick==='N'||it.trick==='S')?'NS':'EW']++;
-    drawTable();
+  if(it.trick){st.won[(it.trick==='N'||it.trick==='S')?'NS':'EW']++;st.tricksDone++;drawTable();}
+}
+function finish(it){
+  st.trick=[];
+  const QT=qTotal(),perfect=st.right===QT;
+  if(perfect&&st.pos<SIZE){const f=st.pos;st.pos=SIZE;moveBoat(f,SIZE,'up').then(()=>burst(SIZE,'🎉'));}
+  else if(st.pos>=SIZE)burst(SIZE,'🎉');
+  const best=+(localStorage.getItem(bestKey())||0);
+  let msg='';
+  if(st.pos>best){localStorage.setItem(bestKey(),st.pos);msg=best?' A new best for this voyage!':'';}
+  let daily='';
+  if(st.daily){
+    const r=records();r[dayStr(dayNum())]={v:DEAL.id,level:st.level,right:st.right,total:QT,pos:st.pos};
+    localStorage.setItem('bas-bg-days',JSON.stringify(r));
+    const k=streak();daily=`<br>🔥 Daily streak: <b>${k} day${k===1?'':'s'}</b>. A new voyage sets sail tomorrow.`;
   }
+  document.getElementById('panel').innerHTML=`<div class="say">${it.say}</div><div class="why">You answered <b>${st.right} of ${QT}</b> correctly and reached square <b>${st.pos}</b> of ${SIZE}.${msg}<br>${st.pos>=SIZE?'⚓ You made it to port. Splendid seamanship!':'Get every answer right to sail into port.'}${daily}</div><div class="row"><button class="btn ghost" onclick="chooseLevel()">Home</button><button class="btn" onclick="restart()">Play again</button></div>`;
+  say(st.pos>=SIZE?'Squawk! Into port! What a crew!':'Squawk! Good voyage. Same time tomorrow?');
+  drawBoard();
 }
 function next(){
-  // a finished trick is cleared before moving on
   if(st.trick.length===4)st.trick=[];
-  st.i++;step();window.scrollTo({top:document.getElementById('table').offsetTop-80,behavior:'smooth'});
+  st.i++;step();if(MODE==='top')window.scrollTo({top:document.getElementById('table').offsetTop-80,behavior:'smooth'});
 }
 async function answer(k){
   if(st.answered)return;st.answered=true;
-  const it=Q(DEAL.script[st.i]);
+  const it=st.cur;
   const btns=[...document.querySelectorAll('.opt')];
   btns.forEach(b=>b.disabled=true);
   st.asked++;
@@ -377,21 +511,36 @@ async function answer(k){
     drawBoard();if(st.pos!==from)await moveBoat(from,st.pos,'slide');
   }
 }
-function chooseLevel(){
+let pickIdx=null;
+function chooseLevel(idx){
+  const ti=todayIdx();
+  if(idx===undefined||idx===null)idx=ti;
+  pickIdx=idx;DEAL=VOY[idx];
   st=fresh();buildBoard();drawTable();drawAuction();drawBoard();
-  document.getElementById('dealTitle').textContent=DEAL.title;
-  say('Ahoy! Pick your level, shipmate.');
-  document.getElementById('panel').innerHTML=`<div class="qtext">Choose your level</div><div class="levels">
-   <button class="lvl" onclick="go('easy')"><b>⚓ Deck hand</b><span>The basics: what each bid means, the lead, counting trumps and a short memory test.</span><small id="be"></small></button>
-   <button class="lvl" onclick="go('hard')"><b>🧭 Captain</b><span>Harder: which hands are ruled out, exact counts, split odds and a tougher memory test.</span><small id="bh"></small></button></div>`;
-  const e=localStorage.getItem('bas-braingym-v2-best-easy'),h=localStorage.getItem('bas-braingym-v2-best-hard');
-  if(e)document.getElementById('be').textContent='Your best: square '+e+' of 30';
-  if(h)document.getElementById('bh').textContent='Your best: square '+h+' of 30';
+  const isToday=idx===ti,r=records()[dayStr(dayNum())],k=streak();
+  document.getElementById('dealTitle').textContent=DEAL.title+(isToday?" · Today's voyage":' · Practice');
+  say(isToday?'Ahoy! Here is today\'s voyage, shipmate.':'Practice voyage. Pick your level!');
+  const dt=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
+  let top=isToday?`<div class="say"><b>${dt}</b><br>Today: <b>${DEAL.title.replace(/^Voyage \d+: /,'')}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span></div>`
+                 :`<div class="say">Practice: <b>${DEAL.title}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span><br><span style="color:#9fb6d6">Practice voyages don't count towards your daily streak.</span></div>`;
+  if(k)top+=`<div class="say">🔥 Daily streak: <b>${k} day${k===1?'':'s'}</b></div>`;
+  if(isToday&&r)top+=`<div class="why">Today's score is in: <b>${r.right} of ${r.total}</b>, square ${r.pos}. Play again for practice, or come back tomorrow for a new voyage.</div>`;
+  const be=localStorage.getItem('bas-bg-best-'+DEAL.id+'-easy'),bh=localStorage.getItem('bas-bg-best-'+DEAL.id+'-hard');
+  const opts=VOY.map((v,i)=>`<option value="${i}" ${i===idx?'selected':''}>${v.title}${i===ti?' (today)':''}</option>`).join('');
+  document.getElementById('panel').innerHTML=top+`<div class="qtext">Choose your level</div><div class="levels">
+   <button class="lvl" onclick="go('easy')"><b>⚓ Deck hand</b><span>The basics: what each bid means, the lead, counting trumps and memory tests.</span><small>${be?'Your best: square '+be+' of 30':''}</small></button>
+   <button class="lvl" onclick="go('hard')"><b>🧭 Captain</b><span>Harder: which hands are ruled out, exact counts, odds and tougher memory tests.</span><small>${bh?'Your best: square '+bh+' of 30':''}</small></button></div>
+   <div style="margin-top:14px;font-size:15px;color:#dbe4ee">Practise another voyage:<br><select id="vsel" onchange="chooseLevel(+this.value)" style="margin-top:6px;width:100%;font-size:16px;padding:9px;border-radius:8px">${opts}</select></div>`;
 }
-function go(level){st=fresh();st.level=level;buildBoard();step();}
+function go(level){
+  st=fresh();st.level=level;
+  st.daily=(pickIdx===todayIdx())&&!records()[dayStr(dayNum())];
+  buildBoard();step();
+}
 function restart(){go(st.level);}
 
 chooseLevel();
+fetch('voyages.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.voyages&&d.voyages.length){VOY=d.voyages;chooseLevel();}}).catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>

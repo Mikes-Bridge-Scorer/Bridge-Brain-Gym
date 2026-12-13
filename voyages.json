@@ -1,0 +1,3108 @@
+{
+ "rev": "2026-12-13",
+ "voyages": [
+  {
+   "title": "Voyage 1: West opens 1♣",
+   "dealer": "W",
+   "hands": {
+    "N": "974.A863.K862.98",
+    "E": "52.T975.AQT97.43",
+    "S": "AQJT86.K4.53.A72",
+    "W": "K3.QJ2.J4.KQJT65"
+   },
+   "script": [
+    {
+     "say": "Four hands are dealt, all face down. You are <b>South</b>. West is the dealer.<br><br>Watch the bidding, and after each round tell Captain Trumps what it means. Right answers climb the board. Wrong ones meet a sea serpent!"
+    },
+    {
+     "bids": [
+      [
+       "W",
+       "1♣"
+      ],
+      [
+       "N",
+       "Pass"
+      ],
+      [
+       "E",
+       "1♦"
+      ]
+     ],
+     "say": "West opens <b>1♣</b>, North passes and East responds <b>1♦</b>."
+    },
+    {
+     "hard": {
+      "q": "Playing Acol (weak no-trump), West opened 1♣. Which hand can West NOT have?",
+      "opts": [
+       "12–14 points with six clubs",
+       "A balanced 12–14 points",
+       "A balanced 15–16 points",
+       "17 points with five clubs and four hearts"
+      ],
+      "a": 1,
+      "why": "In Acol a balanced <b>12–14 opens 1NT</b>, so 1♣ denies it. 1♣ shows an unbalanced hand, or a balanced hand of 15+ that will rebid in no-trumps."
+     },
+     "q": "West opened 1♣. What does that show?",
+     "opts": [
+      "A weak hand, under 10 points",
+      "An opening hand: about 12–19 points, with clubs",
+      "A very strong hand, 20 points or more",
+      "It asks partner to bid clubs"
+     ],
+     "a": 1,
+     "why": "An opening one-bid shows <b>about 12–19 points</b>. 1♣ usually means clubs are West's longest suit, or West has a balanced hand too strong for 1NT."
+    },
+    {
+     "hard": {
+      "q": "Partner passed over 1♣. Which hand could North NOT hold?",
+      "opts": [
+       "7 points and no five-card suit",
+       "11 points, 4-4-3-2 shape",
+       "13 points with five good hearts",
+       "3 points"
+      ],
+      "a": 2,
+      "why": "With <b>13 points and a good five-card suit</b> North would overcall 1♥. All the others are good reasons to pass."
+     },
+     "q": "North (your partner) passed. What does that tell you?",
+     "opts": [
+      "North has no points at all",
+      "North has an opening hand but is waiting",
+      "North had no good suit to bid and probably not an opening hand",
+      "North has lots of clubs"
+     ],
+     "a": 2,
+     "why": "Partner had <b>nothing worth saying</b>: no good five-card suit to overcall and not enough for a double. North could still hold up to 10 or 11 points."
+    },
+    {
+     "hard": {
+      "q": "East responded 1♦, not 1♥. Which of these is TRUE?",
+      "opts": [
+       "East cannot have four hearts",
+       "East has at most 9 points",
+       "East could still have four hearts",
+       "East must have five diamonds"
+      ],
+      "a": 2,
+      "why": "With four diamonds and four hearts you respond <b>up the line, 1♦ first</b>, hoping to find a heart fit later. East does in fact hold four hearts here."
+     },
+     "q": "East responded 1♦. What does East have?",
+     "opts": [
+      "At least 6 points and 4 or more diamonds",
+      "At least 12 points",
+      "Exactly 3 diamonds",
+      "Fewer than 6 points"
+     ],
+     "a": 0,
+     "why": "A one-level response in a new suit shows <b>6 points or more and at least 4 cards</b> in the suit. It could be a weak hand or a strong one."
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "1♠"
+      ]
+     ],
+     "say": "Now it is your turn. The computer bids for you: <b>1♠</b>.<br>Before you look at your cards, tell the Captain what your bid means."
+    },
+    {
+     "hard": {
+      "q": "What is the MOST important thing your 1♠ overcall promises?",
+      "opts": [
+       "An opening hand, 12+ points",
+       "A good-quality suit that partner can safely lead",
+       "Exactly five spades",
+       "A stopper in clubs"
+      ],
+      "a": 1,
+      "why": "A one-level overcall can be lighter than an opening, but it promises a <b>good suit</b>: it competes for the contract and tells partner what to lead."
+     },
+     "q": "You (South) bid 1♠ over their opening. What are you telling partner?",
+     "opts": [
+      "Exactly 4 spades and 12+ points",
+      "A strong hand, 20+ points",
+      "A good suit of 5 or more spades, about 8–16 points",
+      "Please choose a suit, partner"
+     ],
+     "a": 2,
+     "why": "That is an <b>overcall</b>: a good <b>five-card or longer suit</b> and roughly <b>8–16 points</b>. It also tells partner what to lead if we end up defending."
+    },
+    {
+     "bids": [
+      [
+       "W",
+       "2♣"
+      ],
+      [
+       "N",
+       "2♠"
+      ],
+      [
+       "E",
+       "Pass"
+      ]
+     ],
+     "say": "West rebids <b>2♣</b>, North raises you to <b>2♠</b> and East passes."
+    },
+    {
+     "hard": {
+      "q": "West rebid 2♣. How many clubs does West most likely hold?",
+      "opts": [
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "a": 3,
+      "why": "Rebidding a suit with nothing else to show usually means <b>six</b>. With a balanced hand and five clubs West might have rebid in no-trumps or passed."
+     },
+     "q": "West rebid 2♣. What does that add?",
+     "opts": [
+      "West has a strong hand and wants game",
+      "West has a minimum opening hand with long clubs, probably 6",
+      "West has 4 spades",
+      "West does not like clubs any more"
+     ],
+     "a": 1,
+     "why": "Rebidding your own suit at the lowest level shows a <b>minimum opener (about 12–14)</b> with a <b>long suit</b>, usually six cards."
+    },
+    {
+     "hard": {
+      "q": "Partner raised to 2♠. At least how many spades do you hold together?",
+      "opts": [
+       "7",
+       "8",
+       "9",
+       "10"
+      ],
+      "a": 1,
+      "why": "Your overcall promised <b>5+</b>, partner's raise <b>3+</b>: at least <b>8</b>, a good trump fit. (You actually have 9.)"
+     },
+     "q": "North raised you to 2♠. What does North have?",
+     "opts": [
+      "A strong hand, 13+ points",
+      "A singleton spade",
+      "At least 3 spades and about 6–9 points",
+      "Nothing: it is a warning bid"
+     ],
+     "a": 2,
+     "why": "A simple raise of partner's suit shows <b>support (3+ cards when partner overcalled)</b> and about <b>6–9 points</b>."
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "4♠"
+      ]
+     ],
+     "say": "Your turn again. The computer bids <b>4♠</b> for you."
+    },
+    {
+     "hard": {
+      "q": "Why jump straight to 4♠ rather than bid 3♠?",
+      "opts": [
+       "3♠ would only invite; with six good spades and 14 points you can bid game",
+       "3♠ would ask for aces",
+       "4♠ is weaker than 3♠",
+       "To stop partner leading a club"
+      ],
+      "a": 0,
+      "why": "3♠ would be an <b>invitation</b>. Partner's raise shows 6–9, so 14 points plus a good six-card suit is <b>enough for game</b>: just bid it."
+     },
+     "q": "You jumped to 4♠. What does that say?",
+     "opts": [
+      "I am asking partner for aces",
+      "I think we have enough for game, so please stop here",
+      "I am weak and want to stop low",
+      "I have exactly 4 spades"
+     ],
+     "a": 1,
+     "why": "Bidding game directly says <b>\"We have enough for game, partner, so stop here.\"</b> It is a sign-off, not a question."
+    },
+    {
+     "bids": [
+      [
+       "W",
+       "Pass"
+      ],
+      [
+       "N",
+       "Pass"
+      ],
+      [
+       "E",
+       "Pass"
+      ]
+     ],
+     "say": "Everyone passes. The contract is <b>4♠ by South</b>. You need 10 tricks."
+    },
+    {
+     "hard": {
+      "q": "You hold 14 points and dummy 7. West's 2♣ showed a minimum, 12–14. What is the MOST East can hold?",
+      "opts": [
+       "4",
+       "7",
+       "10",
+       "13"
+      ],
+      "a": 1,
+      "why": "40 − 14 − 7 = 19 for East-West. West has at least 12, so East has <b>at most 7</b>. Declarers who do this sum find kings much more often!"
+     },
+     "q": "There are 40 points in the pack. Suppose West has 13, East 6 and North 7. How many does South have?",
+     "opts": [
+      "10",
+      "12",
+      "14",
+      "16"
+     ],
+     "a": 2,
+     "why": "13 + 6 + 7 = 26. 40 − 26 = <b>14</b>. Adding up what the bidding has told you is one of the best habits in bridge."
+    },
+    {
+     "show": [
+      "S"
+     ],
+     "say": "Now turn over <b>your own hand</b>. Were you right? Six good spades and 14 points: just what your bids promised."
+    },
+    {
+     "play": [
+      [
+       "W",
+       "CK"
+      ]
+     ],
+     "say": "West leads the <b>♣K</b>."
+    },
+    {
+     "hard": {
+      "q": "West leads the ♣K. Which club holding is most likely?",
+      "opts": [
+       "K x, a doubleton",
+       "K Q J x x x",
+       "K x x x",
+       "A singleton king"
+      ],
+      "a": 1,
+      "why": "The king lead is top of a sequence, and West bid clubs twice: <b>K-Q-J and six of them</b> fits perfectly."
+     },
+     "q": "West leads the ♣K. What does that lead usually show?",
+     "opts": [
+      "West has the ♣Q as well, the top of a sequence",
+      "A singleton king",
+      "West wants a club ruff",
+      "West has no other suit to lead"
+     ],
+     "a": 0,
+     "why": "Leading a king usually means <b>the queen as well (K-Q-J…)</b>, the top of a sequence. It is a safe lead that cannot give a trick away."
+    },
+    {
+     "show": [
+      "N"
+     ],
+     "say": "Dummy (North) goes down. You can now see your hand and dummy. East and West stay hidden."
+    },
+    {
+     "play": [
+      [
+       "N",
+       "C8"
+      ],
+      [
+       "E",
+       "C3"
+      ],
+      [
+       "S",
+       "CA"
+      ]
+     ],
+     "trick": "S",
+     "say": "Dummy plays low, East plays low, and you win with the <b>♣A</b>."
+    },
+    {
+     "play": [
+      [
+       "S",
+       "H4"
+      ],
+      [
+       "W",
+       "H2"
+      ],
+      [
+       "N",
+       "HA"
+      ],
+      [
+       "E",
+       "H5"
+      ]
+     ],
+     "trick": "N",
+     "say": "You play a heart to dummy's <b>♥A</b>, so you are in dummy ready to lead a spade."
+    },
+    {
+     "hard": {
+      "q": "You plan to finesse the ♠Q. Who holds the ♠K, and how sure can you be?",
+      "opts": [
+       "West: about 50%, the same as always",
+       "West: very likely, because East has shown at most about 7 points",
+       "East: very likely, because East is short in clubs",
+       "You can't tell until you try"
+      ],
+      "a": 1,
+      "why": "East-West have 19 points and West has at least 12. East has already shown diamonds, so the <b>♠K is very likely with West</b>."
+     },
+     "q": "You want to lead a spade from dummy and play the queen (a finesse). It wins if the ♠K is on your left. Who probably holds the ♠K?",
+     "opts": [
+      "East",
+      "West",
+      "You cannot tell"
+     ],
+     "a": 1,
+     "why": "West <b>opened the bidding</b> and East showed only about 6 points. The missing high cards are much more likely to be with <b>West</b>."
+    },
+    {
+     "hard": {
+      "q": "East-West have four trumps including the king. How often do four cards split 2-2?",
+      "opts": [
+       "About 20%",
+       "About 40%",
+       "About 50%",
+       "About 68%"
+      ],
+      "a": 1,
+      "why": "Four missing cards split <b>2-2 about 40%</b>, 3-1 about 50% and 4-0 about 10%. An odd number of cards tends to split evenly; an even number tends <i>not</i> to."
+     },
+     "q": "With no bidding to help, how often does a simple finesse like this work?",
+     "opts": [
+      "About 25%",
+      "About 50%",
+      "About 75%",
+      "Always"
+     ],
+     "a": 1,
+     "why": "The king is equally likely to be with either opponent, so <b>about 50%</b>. The bidding has made it much better than that here!"
+    },
+    {
+     "play": [
+      [
+       "N",
+       "S4"
+      ],
+      [
+       "E",
+       "S2"
+      ],
+      [
+       "S",
+       "SQ"
+      ],
+      [
+       "W",
+       "S3"
+      ]
+     ],
+     "trick": "S",
+     "say": "Spade from dummy, East plays low, you play the <b>♠Q</b>… and it <b>wins</b>! The finesse worked."
+    },
+    {
+     "hard": {
+      "q": "Two of the opponents' trumps have gone. Which two are still out?",
+      "opts": [
+       "♠K and ♠5",
+       "♠K and ♠9",
+       "♠K and ♠7",
+       "♠5 and ♠3"
+      ],
+      "a": 0,
+      "why": "Played so far: ♠4, ♠2, ♠Q and ♠3. You hold ♠A J 10 8 6 and dummy ♠9 7, so <b>♠K and ♠5</b> are the two still out."
+     },
+     "q": "East and West started with 4 trumps between them. Two have just been played. How many are still out?",
+     "opts": [
+      "None",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 2,
+     "why": "They started with <b>4</b>. East played the ♠2 and West the ♠3, so <b>2 are still out</b>: the ♠K and one more."
+    },
+    {
+     "play": [
+      [
+       "S",
+       "SA"
+      ],
+      [
+       "W",
+       "SK"
+      ],
+      [
+       "N",
+       "S7"
+      ],
+      [
+       "E",
+       "S5"
+      ]
+     ],
+     "trick": "S",
+     "say": "You cash the <b>♠A</b>, and down comes West's <b>♠K</b>!"
+    },
+    {
+     "hard": {
+      "q": "Trumps are drawn. How many trumps do you and dummy have left between you?",
+      "opts": [
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "a": 2,
+      "why": "You have ♠J 10 8 6 (4) and dummy ♠9 (1): <b>5</b>. One of dummy's is about to ruff a club."
+     },
+     "q": "How many trumps do East and West have left now?",
+     "opts": [
+      "None",
+      "1",
+      "2"
+     ],
+     "a": 0,
+     "why": "Four trumps were out. ♠2, ♠3, ♠K and ♠5 have all gone, so <b>none are left</b>. Your trumps are now all winners."
+    },
+    {
+     "play": [
+      [
+       "S",
+       "C7"
+      ],
+      [
+       "W",
+       "CQ"
+      ],
+      [
+       "N",
+       "C9"
+      ],
+      [
+       "E",
+       "C4"
+      ]
+     ],
+     "trick": "W",
+     "say": "You give up a club. West wins with the <b>♣Q</b>."
+    },
+    {
+     "play": [
+      [
+       "W",
+       "HQ"
+      ],
+      [
+       "N",
+       "H3"
+      ],
+      [
+       "E",
+       "H7"
+      ],
+      [
+       "S",
+       "HK"
+      ]
+     ],
+     "trick": "S",
+     "say": "West switches to the <b>♥Q</b>. You win with the <b>♥K</b>."
+    },
+    {
+     "play": [
+      [
+       "S",
+       "C2"
+      ],
+      [
+       "W",
+       "CJ"
+      ],
+      [
+       "N",
+       "S9"
+      ],
+      [
+       "E",
+       "D7"
+      ]
+     ],
+     "trick": "N",
+     "say": "You lead your last club and <b>ruff it in dummy</b> with the ♠9. That is your tenth trick!"
+    },
+    {
+     "say": "You claim the rest: you have <b>10 tricks</b>, and 4♠ makes!<br><br>The played cards are now face down, just like at the club. Time for a <b>memory test</b>. No peeking!"
+    },
+    {
+     "hard": {
+      "q": "Memory test: which hearts are still out with East and West?",
+      "opts": [
+       "♥10 and ♥9",
+       "♥J, ♥10 and ♥9",
+       "♥10, ♥9 and ♥2",
+       "♥J and ♥9"
+      ],
+      "a": 1,
+      "why": "Hearts played: ♥4, ♥2, ♥A, ♥5, then ♥Q, ♥3, ♥7, ♥K. So <b>♥J, ♥10 and ♥9</b> are still out."
+     },
+     "q": "Memory test: has the ♥10 been played yet?",
+     "opts": [
+      "Yes, East played it",
+      "Yes, West played it",
+      "No, it is still out"
+     ],
+     "a": 2,
+     "why": "The hearts played were ♥4, ♥2, ♥A, ♥5, then ♥Q, ♥3, ♥7 and ♥K. <b>The ♥10 has not appeared</b>, so it is still out (East has it)."
+    },
+    {
+     "hard": {
+      "q": "Memory test: East could not follow to the last club. What did East throw away?",
+      "opts": [
+       "♥9",
+       "♦7",
+       "♦A",
+       "♠5"
+      ],
+      "a": 1,
+      "why": "East discarded the <b>♦7</b> when you ruffed the club in dummy."
+     },
+     "q": "Memory test: who played the ♥Q?",
+     "opts": [
+      "North",
+      "East",
+      "West",
+      "South"
+     ],
+     "a": 2,
+     "why": "<b>West</b> switched to the ♥Q after winning the club trick."
+    },
+    {
+     "hard": {
+      "q": "Memory test: which trick did East-West win, and with which card?",
+      "opts": [
+       "Trick 1, ♣K",
+       "Trick 5, ♣Q",
+       "Trick 5, ♣J",
+       "Trick 6, ♥Q"
+      ],
+      "a": 1,
+      "why": "You ducked a club at <b>trick 5</b> and West won with the <b>♣Q</b>. Everything else was yours."
+     },
+     "q": "Memory test: how many of the 7 tricks so far did your side win?",
+     "opts": [
+      "4",
+      "5",
+      "6",
+      "7"
+     ],
+     "a": 2,
+     "why": "You won tricks 1, 2, 3, 4, 6 and 7. Only the club at trick 5 went to West, so <b>6 tricks</b>."
+    },
+    {
+     "hard": {
+      "q": "Last one before the reveal. East held 6 points. Which cards were they?",
+      "opts": [
+       "♦A and ♦Q",
+       "♦A and ♥Q",
+       "♠K and ♦Q",
+       "♦A, ♦J and ♣J"
+      ],
+      "a": 0,
+      "why": "West played the ♠K and ♥Q, and led from ♣K Q J. East's 6 were the <b>♦A and ♦Q</b>, behind dummy's ♦K."
+     },
+     "q": "Last one before the big reveal. How many points do you think East held?",
+     "opts": [
+      "0–2",
+      "3–5",
+      "6–8",
+      "9–11"
+     ],
+     "a": 2,
+     "why": "East responded 1♦ (6+) and then passed. With West 13, North 7 and South 14, East had <b>6</b>."
+    },
+    {
+     "show": [
+      "W",
+      "E"
+     ],
+     "end": true,
+     "say": "<b>The big reveal!</b> All four hands are face up. West had the ♠K, as the bidding said, and East held the ♥10 the whole time."
+    }
+   ],
+   "id": 1,
+   "theme": "Overcalls and the finesse",
+   "trump": "S"
+  },
+  {
+   "id": 2,
+   "title": "Voyage 2: Your lead against 4♥",
+   "theme": "Opening leads and defence",
+   "dealer": "E",
+   "trump": "H",
+   "hands": {
+    "N": "T862.85.AQ4.T753",
+    "E": "A5.AKJ97.863.KQ4",
+    "S": "KQJ3.32.JT97.982",
+    "W": "974.QT64.K52.AJ6"
+   },
+   "script": [
+    {
+     "say": "All four hands are face down. You are <b>South</b> and this time you will be <b>defending</b>. East is the dealer."
+    },
+    {
+     "bids": [
+      [
+       "E",
+       "1♥"
+      ]
+     ],
+     "say": "East opens <b>1♥</b>."
+    },
+    {
+     "q": "East opened 1♥. What does that show?",
+     "opts": [
+      "A weak hand with long hearts",
+      "An opening hand, about 12–19 points, with four or more hearts",
+      "Exactly 4 hearts and 20+ points",
+      "It asks for hearts from partner"
+     ],
+     "a": 1,
+     "why": "An opening one-bid shows <b>about 12–19 points</b>, here with <b>at least four hearts</b>.",
+     "hard": {
+      "q": "Playing Acol with a weak no-trump, which hand would East NOT open 1♥?",
+      "opts": [
+       "15 points with five hearts",
+       "A balanced 13 points with four hearts",
+       "12 points with six hearts",
+       "17 points, 5-4 in hearts and clubs"
+      ],
+      "a": 1,
+      "why": "A balanced <b>12–14 opens 1NT</b> in Acol, even with a four-card major. So 1♥ is either unbalanced or a balanced 15+."
+     }
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "Pass"
+      ]
+     ],
+     "say": "Your turn. The computer passes for you."
+    },
+    {
+     "q": "You passed. What does that tell partner?",
+     "opts": [
+      "I have no points at all",
+      "No good suit to bid, and not an opening hand",
+      "I have lots of hearts",
+      "I want partner to bid"
+     ],
+     "a": 1,
+     "why": "A pass over an opening says <b>nothing worth showing</b>: no good five-card suit to overcall and not enough for a double.",
+     "hard": {
+      "q": "You will see you hold ♠K Q J 3 and 7 points. Why not overcall 1♠?",
+      "opts": [
+       "A one-level overcall normally needs five cards in the suit",
+       "You need 15 points to overcall",
+       "You can never overcall a major",
+       "Spades are lower than hearts"
+      ],
+      "a": 0,
+      "why": "An overcall promises a <b>five-card suit</b> (or longer). With only four spades it is safer to pass."
+     }
+    },
+    {
+     "bids": [
+      [
+       "W",
+       "3♥"
+      ],
+      [
+       "N",
+       "Pass"
+      ]
+     ],
+     "say": "West jumps to <b>3♥</b> and partner passes."
+    },
+    {
+     "q": "West jumped to 3♥. What does that show?",
+     "opts": [
+      "A weak hand with long hearts",
+      "Four-card heart support and about 10–12 points: an invitation",
+      "A strong hand, forcing to slam",
+      "Exactly two hearts"
+     ],
+     "a": 1,
+     "why": "A jump raise is a <b>limit raise</b>: good support and <b>about 10–12 points</b>, inviting East to bid game.",
+     "hard": {
+      "q": "East promised four hearts and West four. At least how many hearts do East-West hold?",
+      "opts": [
+       "6",
+       "7",
+       "8",
+       "9"
+      ],
+      "a": 2,
+      "why": "4 + 4 = <b>at least 8</b>, a good trump fit. (They actually have nine.)"
+     }
+    },
+    {
+     "bids": [
+      [
+       "E",
+       "4♥"
+      ],
+      [
+       "S",
+       "Pass"
+      ],
+      [
+       "W",
+       "Pass"
+      ],
+      [
+       "N",
+       "Pass"
+      ]
+     ],
+     "say": "East bids <b>4♥</b> and everyone passes."
+    },
+    {
+     "q": "East went on to 4♥. What does that say?",
+     "opts": [
+      "East is minimum and wants to stop",
+      "East accepts the invitation: more than a bare minimum",
+      "East is asking for aces",
+      "East has a weak hand with long hearts"
+     ],
+     "a": 1,
+     "why": "East <b>accepted the invitation</b>, so East is better than a bare minimum opening.",
+     "hard": {
+      "q": "West has 10–12 and East accepted. Roughly how many points do East-West hold together?",
+      "opts": [
+       "20–24",
+       "25–29",
+       "30–33",
+       "34+"
+      ],
+      "a": 1,
+      "why": "East has about 14+ and West 10–12: roughly <b>25–29</b> between them."
+     }
+    },
+    {
+     "q": "There are 40 points in the pack. You have 7 and East-West have about 27. Roughly how many does partner hold?",
+     "opts": [
+      "2",
+      "6",
+      "10",
+      "14"
+     ],
+     "a": 1,
+     "why": "40 − 7 − 27 = <b>6</b>. Partner has a few points, but not many.",
+     "hard": {
+      "q": "Suppose dummy has 10 and East 14 at least. What is the MOST partner can hold?",
+      "opts": [
+       "5",
+       "9",
+       "12",
+       "15"
+      ],
+      "a": 1,
+      "why": "40 − 7 (you) − 10 − 14 = <b>9 at most</b>."
+     }
+    },
+    {
+     "show": [
+      "S"
+     ],
+     "say": "Now look at <b>your hand</b>. You are on lead against 4♥."
+    },
+    {
+     "q": "Which card do you lead?",
+     "opts": [
+      "♠K",
+      "♠3",
+      "♥2",
+      "♣9"
+     ],
+     "a": 0,
+     "why": "Lead the <b>♠K</b>, the top of your <b>K-Q-J sequence</b>. It is safe, and once the ace has gone your queen and jack are winners.",
+     "hard": {
+      "q": "Why lead the ♠K rather than a low spade?",
+      "opts": [
+       "To show partner you have no spades",
+       "It cannot give a trick away, and it builds spade tricks for you",
+       "Because you must always lead your longest suit",
+       "To make declarer ruff"
+      ],
+      "a": 1,
+      "why": "Leading the top of a sequence is <b>safe</b> and <b>builds tricks</b>: when the ace goes, your ♠Q becomes top."
+     }
+    },
+    {
+     "play": [
+      [
+       "S",
+       "SK"
+      ]
+     ],
+     "say": "You lead the <b>♠K</b>."
+    },
+    {
+     "show": [
+      "W"
+     ],
+     "say": "Dummy (West) goes down. East's hand stays hidden."
+    },
+    {
+     "play": [
+      [
+       "W",
+       "S4"
+      ],
+      [
+       "N",
+       "S2"
+      ],
+      [
+       "E",
+       "SA"
+      ]
+     ],
+     "say": "Dummy plays low, partner plays the <b>♠2</b>, and declarer wins with the <b>♠A</b>.",
+     "trick": "E"
+    },
+    {
+     "q": "Partner played the ♠2 under your king. What does a low card from partner usually mean?",
+     "opts": [
+      "Partner likes spades",
+      "Partner does not want spades continued",
+      "Partner has the ♠A",
+      "Partner has no spades left"
+     ],
+     "a": 1,
+     "why": "A low card is a <b>discouraging</b> signal: partner has no spade honour to help.",
+     "hard": {
+      "q": "Declarer won with the ♠A. Which spade is now the top card left?",
+      "opts": [
+       "Your ♠Q",
+       "Dummy's ♠9",
+       "Partner's ♠10",
+       "The ♠8"
+      ],
+      "a": 0,
+      "why": "With the ace and king gone, <b>your ♠Q</b> is the highest spade left."
+     }
+    },
+    {
+     "play": [
+      [
+       "E",
+       "HA"
+      ],
+      [
+       "S",
+       "H2"
+      ],
+      [
+       "W",
+       "H4"
+      ],
+      [
+       "N",
+       "H5"
+      ]
+     ],
+     "say": "Declarer plays the <b>♥A</b>.",
+     "trick": "E"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "play": [
+      [
+       "E",
+       "HK"
+      ],
+      [
+       "S",
+       "H3"
+      ],
+      [
+       "W",
+       "H6"
+      ],
+      [
+       "N",
+       "H8"
+      ]
+     ],
+     "say": "…and the <b>♥K</b>.",
+     "trick": "E"
+    },
+    {
+     "auto": "trumps"
+    },
+    {
+     "play": [
+      [
+       "E",
+       "D3"
+      ],
+      [
+       "S",
+       "D7"
+      ],
+      [
+       "W",
+       "DK"
+      ],
+      [
+       "N",
+       "DA"
+      ]
+     ],
+     "say": "Declarer leads a diamond towards dummy's <b>♦K</b>. Partner wins with the <b>♦A</b>!",
+     "trick": "N"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "Partner is on lead. What should partner return?",
+     "opts": [
+      "A heart",
+      "A spade, the suit you led from K-Q-J",
+      "A club",
+      "It doesn't matter"
+     ],
+     "a": 1,
+     "why": "Return <b>partner's suit</b>: you led from a strong sequence, so your ♠Q is ready to win.",
+     "hard": {
+      "q": "Declarer started with ♠A 5. If partner leads a spade now, how many spade tricks can you take?",
+      "opts": [
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "a": 1,
+      "why": "Your ♠Q wins, but after that declarer has no spades and will <b>ruff</b> your ♠J. So just <b>1</b>."
+     }
+    },
+    {
+     "play": [
+      [
+       "N",
+       "S8"
+      ],
+      [
+       "E",
+       "S5"
+      ],
+      [
+       "S",
+       "SQ"
+      ],
+      [
+       "W",
+       "S7"
+      ]
+     ],
+     "say": "Partner leads a spade and your <b>♠Q</b> wins.",
+     "trick": "S"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "play": [
+      [
+       "S",
+       "SJ"
+      ],
+      [
+       "W",
+       "S9"
+      ],
+      [
+       "N",
+       "S6"
+      ],
+      [
+       "E",
+       "H7"
+      ]
+     ],
+     "say": "You try the <b>♠J</b>, but declarer ruffs it.",
+     "trick": "E"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "play": [
+      [
+       "E",
+       "D6"
+      ],
+      [
+       "S",
+       "DT"
+      ],
+      [
+       "W",
+       "D2"
+      ],
+      [
+       "N",
+       "DQ"
+      ]
+     ],
+     "say": "Declarer leads another diamond and partner wins the <b>♦Q</b>.",
+     "trick": "N"
+    },
+    {
+     "play": [
+      [
+       "N",
+       "D4"
+      ],
+      [
+       "E",
+       "D8"
+      ],
+      [
+       "S",
+       "DJ"
+      ],
+      [
+       "W",
+       "D5"
+      ]
+     ],
+     "say": "Partner leads a diamond back to your <b>♦J</b>. That is your fourth trick!",
+     "trick": "S"
+    },
+    {
+     "q": "How did the defence do against 4♥?",
+     "opts": [
+      "It made exactly",
+      "One down",
+      "Two down",
+      "It made an overtrick"
+     ],
+     "a": 1,
+     "why": "You took <b>♠Q, ♦A, ♦Q and ♦J</b>: four tricks, so <b>4♥ is one down</b>.",
+     "hard": {
+      "q": "Which defender's cards beat the contract?",
+      "opts": [
+       "Only yours",
+       "Only partner's",
+       "Both: your spade lead and partner's diamonds sitting over dummy's ♦K",
+       "Declarer made a mistake"
+      ],
+      "a": 2,
+      "why": "Your <b>safe sequence lead</b> set up a spade, and partner's <b>♦A Q sat over dummy's ♦K</b>. Teamwork!"
+     }
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "show": [
+      "N",
+      "E"
+     ],
+     "say": "<b>The big reveal!</b> All four hands are face up. Declarer had no way to avoid four losers once you found the spade lead.",
+     "end": true
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "title": "Voyage 3: 3NT and the hold-up",
+   "theme": "No-trumps: holding up an ace",
+   "dealer": "S",
+   "trump": null,
+   "hands": {
+    "N": "852.A85.Q974.AK4",
+    "E": "T6.T962.A83.J973",
+    "S": "A73.KQ4.KJT5.862",
+    "W": "KQJ94.J73.62.QT5"
+   },
+   "script": [
+    {
+     "say": "All four hands are face down. You are <b>South</b> and the dealer."
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "1NT"
+      ]
+     ],
+     "say": "You are the dealer. The computer opens <b>1NT</b> for you."
+    },
+    {
+     "q": "You opened 1NT (Acol weak no-trump). What does it promise?",
+     "opts": [
+      "12–14 points and a balanced hand",
+      "15–17 points",
+      "A long no-trump suit",
+      "Any 12-point hand"
+     ],
+     "a": 0,
+     "why": "The Acol weak no-trump is <b>12–14 points, balanced</b>: no singleton, no void, at most one doubleton.",
+     "hard": {
+      "q": "Which hand would NOT open 1NT in Acol?",
+      "opts": [
+       "4-3-3-3 with 13 points",
+       "4-4-3-2 with 14 points",
+       "4-4-4-1 with 13 points",
+       "5-3-3-2 (five clubs) with 12 points"
+      ],
+      "a": 2,
+      "why": "A <b>singleton</b> makes the hand unbalanced, so 4-4-4-1 opens a suit instead."
+     }
+    },
+    {
+     "bids": [
+      [
+       "W",
+       "Pass"
+      ],
+      [
+       "N",
+       "3NT"
+      ],
+      [
+       "E",
+       "Pass"
+      ],
+      [
+       "S",
+       "Pass"
+      ],
+      [
+       "W",
+       "Pass"
+      ]
+     ],
+     "say": "West passes, partner jumps to <b>3NT</b>, and everyone passes."
+    },
+    {
+     "q": "Partner jumped to 3NT. What does that mean?",
+     "opts": [
+      "Partner is weak",
+      "Partner has about 13+ points and thinks 3NT is the best game",
+      "Partner is asking for aces",
+      "Partner has long clubs"
+     ],
+     "a": 1,
+     "why": "With 12–14 opposite, <b>13+ points</b> makes game. 3NT says <b>'let's play here'</b>.",
+     "hard": {
+      "q": "You have 12–14 and partner bid game. What is the least you can hold between you?",
+      "opts": [
+       "20",
+       "23",
+       "25",
+       "30"
+      ],
+      "a": 2,
+      "why": "12 + 13 = <b>25</b>, the usual target for 3NT."
+     }
+    },
+    {
+     "q": "You and partner have at least 25. At most how many points do East-West hold?",
+     "opts": [
+      "10",
+      "15",
+      "20",
+      "25"
+     ],
+     "a": 1,
+     "why": "40 − 25 = <b>15 at most</b>. (They actually have 14.)",
+     "hard": {
+      "q": "You hold 13 and partner 13. West's lead will show ♠K Q J (6 points). At most how many for East?",
+      "opts": [
+       "4",
+       "8",
+       "11",
+       "14"
+      ],
+      "a": 1,
+      "why": "40 − 26 = 14 for East-West. West has at least 6, so East has <b>at most 8</b>."
+     }
+    },
+    {
+     "show": [
+      "S"
+     ],
+     "say": "Look at <b>your hand</b>. Was 1NT right? Balanced, 13 points: yes!"
+    },
+    {
+     "play": [
+      [
+       "W",
+       "SK"
+      ]
+     ],
+     "say": "West leads the <b>♠K</b>."
+    },
+    {
+     "q": "West leads the ♠K against no-trumps. What does that suggest?",
+     "opts": [
+      "A singleton king",
+      "A strong sequence, ♠K Q J…",
+      "West has no other suit",
+      "West wants a ruff"
+     ],
+     "a": 1,
+     "why": "The king is the <b>top of a sequence</b>, ♠K Q J and probably more.",
+     "hard": {
+      "q": "Against no-trumps players lead their longest suit. You have ♠A 7 3 and dummy ♠8 5 2. How many spades does West most likely hold?",
+      "opts": [
+       "3",
+       "4",
+       "5",
+       "7"
+      ],
+      "a": 2,
+      "why": "Seven spades are missing. West leads a <b>long, strong suit</b>, so <b>five</b> is most likely."
+     }
+    },
+    {
+     "show": [
+      "N"
+     ],
+     "say": "Dummy goes down."
+    },
+    {
+     "q": "Count your sure tricks: ♠A, ♥A K Q and ♣A K. How many is that?",
+     "opts": [
+      "5",
+      "6",
+      "7",
+      "9"
+     ],
+     "a": 1,
+     "why": "1 + 3 + 2 = <b>6 sure tricks</b>. You need 9.",
+     "hard": {
+      "q": "Where will your other three tricks come from?",
+      "opts": [
+       "Spades",
+       "Hearts",
+       "Diamonds, once the ♦A is knocked out",
+       "Clubs"
+      ],
+      "a": 2,
+      "why": "♦K J 10 5 opposite ♦Q 9 7 4 makes <b>three diamond tricks</b> once the ace has gone."
+     }
+    },
+    {
+     "q": "Should you win the ♠K with your ace right away?",
+     "opts": [
+      "Yes, always win at once",
+      "No: hold up your ace so East runs out of spades",
+      "No: you should never win a trick with an ace",
+      "It makes no difference"
+     ],
+     "a": 1,
+     "why": "<b>Hold up</b> the ace. If East has no spades left when he wins the ♦A, he cannot lead one back to West.",
+     "hard": {
+      "q": "If spades are 5-2, how many times should you duck before taking the ace?",
+      "opts": [
+       "Not at all",
+       "Once",
+       "Twice",
+       "Three times"
+      ],
+      "a": 2,
+      "why": "Duck <b>twice</b>. On the third round East is out of spades, and you win the ace."
+     }
+    },
+    {
+     "play": [
+      [
+       "N",
+       "S2"
+      ],
+      [
+       "E",
+       "S6"
+      ],
+      [
+       "S",
+       "S3"
+      ]
+     ],
+     "say": "Dummy plays low, East plays low, and <b>you duck</b>. West wins.",
+     "trick": "W"
+    },
+    {
+     "play": [
+      [
+       "W",
+       "SQ"
+      ],
+      [
+       "N",
+       "S5"
+      ],
+      [
+       "E",
+       "ST"
+      ],
+      [
+       "S",
+       "S7"
+      ]
+     ],
+     "say": "West continues with the <b>♠Q</b>. You duck again.",
+     "trick": "W"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "play": [
+      [
+       "W",
+       "SJ"
+      ],
+      [
+       "N",
+       "S8"
+      ],
+      [
+       "E",
+       "H2"
+      ],
+      [
+       "S",
+       "SA"
+      ]
+     ],
+     "say": "On the third spade East throws a heart, and you win with the <b>♠A</b>.",
+     "trick": "S"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "East could not follow to the third spade. Why does that matter?",
+     "opts": [
+      "It doesn't",
+      "East has no spades left to lead back when he wins the ♦A",
+      "East must now have the ♠K",
+      "It means hearts are breaking"
+     ],
+     "a": 1,
+     "why": "Now East is <b>out of spades</b>. When East wins the ♦A he cannot reach West's winning spades.",
+     "hard": {
+      "q": "West's spades are now all good. How many winners does West have waiting?",
+      "opts": [
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "a": 2,
+      "why": "West still has <b>♠9 and ♠4</b>: two winners, but only if West can get the lead."
+     }
+    },
+    {
+     "play": [
+      [
+       "S",
+       "DK"
+      ],
+      [
+       "W",
+       "D2"
+      ],
+      [
+       "N",
+       "D4"
+      ],
+      [
+       "E",
+       "DA"
+      ]
+     ],
+     "say": "You knock out the ace: <b>♦K</b>, and East wins the <b>♦A</b>.",
+     "trick": "E"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "play": [
+      [
+       "E",
+       "HT"
+      ],
+      [
+       "S",
+       "HQ"
+      ],
+      [
+       "W",
+       "H3"
+      ],
+      [
+       "N",
+       "H5"
+      ]
+     ],
+     "say": "East has no spade to play and switches to the <b>♥10</b>. You win with the <b>♥Q</b>.",
+     "trick": "S"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "How many tricks will you make now?",
+     "opts": [
+      "8",
+      "9",
+      "10",
+      "11"
+     ],
+     "a": 1,
+     "why": "♠A, three hearts, three diamonds and two clubs: <b>9 tricks. 3NT makes!</b>",
+     "hard": {
+      "q": "If you had won the first spade, what would have happened?",
+      "opts": [
+       "Nothing different",
+       "East would return a spade when in with the ♦A, and West would cash spades: one down",
+       "You would make an overtrick",
+       "West would be squeezed"
+      ],
+      "a": 1,
+      "why": "East would still have a spade to lead back. West would take <b>four spades plus the ♦A</b>: one down."
+     }
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "show": [
+      "W",
+      "E"
+     ],
+     "say": "<b>The big reveal!</b> West had five good spades, but your hold-up cut the link between East and West.",
+     "end": true
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "title": "Voyage 4: Stayman finds a fit",
+   "theme": "Stayman and drawing trumps",
+   "dealer": "S",
+   "trump": "H",
+   "hands": {
+    "N": "A62.KJ95.A874.83",
+    "E": "754.32.Q532.J764",
+    "S": "K83.AQ74.KT6.Q95",
+    "W": "QJT9.T86.J9.AKT2"
+   },
+   "script": [
+    {
+     "say": "All four hands are face down. You are <b>South</b> and the dealer."
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "1NT"
+      ],
+      [
+       "W",
+       "Pass"
+      ]
+     ],
+     "say": "The computer opens <b>1NT</b> for you. West passes."
+    },
+    {
+     "q": "You opened 1NT. What does it show?",
+     "opts": [
+      "12–14 points, balanced",
+      "15–17 points",
+      "A weak hand",
+      "A long suit"
+     ],
+     "a": 0,
+     "why": "Acol 1NT: <b>12–14, balanced</b>.",
+     "hard": {
+      "q": "Why open 1NT rather than 1♥ with a balanced hand?",
+      "opts": [
+       "It describes your strength and shape in a single bid",
+       "You must never open a four-card major",
+       "1NT is forcing",
+       "1♥ would show 20 points"
+      ],
+      "a": 0,
+      "why": "1NT tells partner your <b>range and shape</b> at once, which makes the rest of the auction easy."
+     }
+    },
+    {
+     "bids": [
+      [
+       "N",
+       "2♣"
+      ],
+      [
+       "E",
+       "Pass"
+      ]
+     ],
+     "say": "Partner bids <b>2♣</b>."
+    },
+    {
+     "q": "Partner bid 2♣ over your 1NT. What is it?",
+     "opts": [
+      "Partner has long clubs",
+      "Stayman: asking whether you have a four-card major",
+      "Partner is weak",
+      "A request to play 2♣"
+     ],
+     "a": 1,
+     "why": "It is <b>Stayman</b>, asking: 'Have you got a <b>four-card major</b>?'",
+     "hard": {
+      "q": "What does partner usually hold to use Stayman?",
+      "opts": [
+       "Any hand with clubs",
+       "At least one four-card major and about 11+ points",
+       "Five spades",
+       "Fewer than 8 points"
+      ],
+      "a": 1,
+      "why": "Stayman shows <b>a four-card major</b> and usually <b>11+ points</b> (enough to invite)."
+     }
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "2♥"
+      ],
+      [
+       "W",
+       "Pass"
+      ]
+     ],
+     "say": "The computer replies <b>2♥</b> for you."
+    },
+    {
+     "q": "You replied 2♥. What does it say?",
+     "opts": [
+      "I have four hearts",
+      "I have no major",
+      "I have five spades",
+      "I want to play in clubs"
+     ],
+     "a": 0,
+     "why": "2♥ says <b>'I have four hearts'</b>. 2♦ would deny a major.",
+     "hard": {
+      "q": "With four hearts AND four spades, which do you reply to Stayman?",
+      "opts": [
+       "2♠",
+       "2♥",
+       "2NT",
+       "3♣"
+      ],
+      "a": 1,
+      "why": "Bid <b>2♥ first</b>. If partner has spades instead, he can bid them and you will find the fit."
+     }
+    },
+    {
+     "bids": [
+      [
+       "N",
+       "4♥"
+      ],
+      [
+       "E",
+       "Pass"
+      ],
+      [
+       "S",
+       "Pass"
+      ],
+      [
+       "W",
+       "Pass"
+      ]
+     ],
+     "say": "Partner jumps to <b>4♥</b> and everyone passes."
+    },
+    {
+     "q": "Partner jumped to 4♥. What does that mean?",
+     "opts": [
+      "Partner is weak",
+      "We have a heart fit and enough for game",
+      "Partner is asking for aces",
+      "Partner has five hearts"
+     ],
+     "a": 1,
+     "why": "Partner has <b>four hearts too</b> and enough for game.",
+     "hard": {
+      "q": "You have four hearts and partner four. How many hearts do the opponents hold?",
+      "opts": [
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "a": 2,
+      "why": "13 − 8 = <b>5 trumps</b> for the opponents. Keep that number in your head!"
+     }
+    },
+    {
+     "show": [
+      "S"
+     ],
+     "say": "Look at <b>your hand</b>: 14 points, balanced, four hearts. Just right."
+    },
+    {
+     "play": [
+      [
+       "W",
+       "CA"
+      ]
+     ],
+     "say": "West leads the <b>♣A</b>."
+    },
+    {
+     "q": "West leads the ♣A. What does that usually show?",
+     "opts": [
+      "A singleton ace",
+      "The ♣K as well",
+      "West has no other suit",
+      "West wants a ruff"
+     ],
+     "a": 1,
+     "why": "Leading an ace (against a suit contract) usually means <b>the king too</b>.",
+     "hard": {
+      "q": "Once West has played the ♣A and ♣K, which of your clubs becomes a winner?",
+      "opts": [
+       "♣9",
+       "♣5",
+       "♣Q",
+       "None"
+      ],
+      "a": 2,
+      "why": "With the ace and king gone, <b>your ♣Q</b> is top."
+     }
+    },
+    {
+     "show": [
+      "N"
+     ],
+     "say": "Dummy goes down."
+    },
+    {
+     "play": [
+      [
+       "N",
+       "C3"
+      ],
+      [
+       "E",
+       "C7"
+      ],
+      [
+       "S",
+       "C5"
+      ]
+     ],
+     "say": "Dummy plays low, East plays the ♣7 and you follow.",
+     "trick": "W"
+    },
+    {
+     "play": [
+      [
+       "W",
+       "CK"
+      ],
+      [
+       "N",
+       "C8"
+      ],
+      [
+       "E",
+       "C4"
+      ],
+      [
+       "S",
+       "C9"
+      ]
+     ],
+     "say": "West cashes the <b>♣K</b>.",
+     "trick": "W"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "You have lost two club tricks. How many more tricks can you afford to lose?",
+     "opts": [
+      "None",
+      "1",
+      "2",
+      "3"
+     ],
+     "a": 1,
+     "why": "10 tricks needed, so <b>3 losers</b> allowed. Two have gone: you can lose just <b>one more</b>.",
+     "hard": {
+      "q": "Your ♣Q is now a winner. What can dummy do on it later?",
+      "opts": [
+       "Nothing",
+       "Throw away a spade, ready to ruff your third spade",
+       "Throw a heart",
+       "Win the trick"
+      ],
+      "a": 1,
+      "why": "Dummy discards a <b>spade</b> on the ♣Q. Then your third spade can be <b>ruffed</b> in dummy."
+     }
+    },
+    {
+     "play": [
+      [
+       "W",
+       "SQ"
+      ],
+      [
+       "N",
+       "S2"
+      ],
+      [
+       "E",
+       "S4"
+      ],
+      [
+       "S",
+       "SK"
+      ]
+     ],
+     "say": "West switches to the <b>♠Q</b>. You win with the <b>♠K</b>.",
+     "trick": "S"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "You are in. What should you do first?",
+     "opts": [
+      "Play diamonds",
+      "Draw trumps",
+      "Play the ♣Q",
+      "Lead a spade"
+     ],
+     "a": 1,
+     "why": "<b>Draw trumps</b> first, so the opponents cannot ruff your winners.",
+     "hard": {
+      "q": "The opponents have 5 trumps. If they split 3-2, how many rounds will it take to draw them?",
+      "opts": [
+       "2",
+       "3",
+       "4",
+       "5"
+      ],
+      "a": 1,
+      "why": "With a 3-2 split it takes <b>three rounds</b>."
+     }
+    },
+    {
+     "play": [
+      [
+       "S",
+       "HA"
+      ],
+      [
+       "W",
+       "H6"
+      ],
+      [
+       "N",
+       "H5"
+      ],
+      [
+       "E",
+       "H2"
+      ]
+     ],
+     "say": "You play the <b>♥A</b>.",
+     "trick": "S"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "play": [
+      [
+       "S",
+       "H4"
+      ],
+      [
+       "W",
+       "H8"
+      ],
+      [
+       "N",
+       "HK"
+      ],
+      [
+       "E",
+       "H3"
+      ]
+     ],
+     "say": "Then a heart to dummy's <b>♥K</b>.",
+     "trick": "N"
+    },
+    {
+     "auto": "trumps"
+    },
+    {
+     "play": [
+      [
+       "N",
+       "HJ"
+      ],
+      [
+       "E",
+       "S5"
+      ],
+      [
+       "S",
+       "H7"
+      ],
+      [
+       "W",
+       "HT"
+      ]
+     ],
+     "say": "And the <b>♥J</b>. East discards a spade, and West's ♥10 falls.",
+     "trick": "N"
+    },
+    {
+     "auto": "trumps"
+    },
+    {
+     "q": "Trumps are drawn. How many tricks will you make?",
+     "opts": [
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "a": 1,
+     "why": "You lose two clubs and one diamond: <b>10 tricks. 4♥ makes!</b>",
+     "hard": {
+      "q": "Which loser did you avoid?",
+      "opts": [
+       "A heart",
+       "A spade, by throwing one from dummy on the ♣Q and ruffing",
+       "A diamond",
+       "A club"
+      ],
+      "a": 1,
+      "why": "The <b>spade loser</b> disappears: dummy throws a spade on the ♣Q and ruffs your third spade."
+     }
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "show": [
+      "W",
+      "E"
+     ],
+     "say": "<b>The big reveal!</b> Stayman found the 4-4 heart fit, and counting trumps made it easy.",
+     "end": true
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "title": "Voyage 5: Against a pre-empt",
+   "theme": "Pre-empts and signals in defence",
+   "dealer": "W",
+   "trump": "H",
+   "hands": {
+    "N": "QJT9.84.JT9.AKT3",
+    "E": "AK74.A6.KQ63.984",
+    "S": "8632.52.A752.Q75",
+    "W": "5.KQJT973.84.J62"
+   },
+   "script": [
+    {
+     "say": "All four hands are face down. You are <b>South</b>, defending today. West is the dealer."
+    },
+    {
+     "bids": [
+      [
+       "W",
+       "3♥"
+      ],
+      [
+       "N",
+       "Pass"
+      ]
+     ],
+     "say": "West opens <b>3♥</b>. Partner passes."
+    },
+    {
+     "q": "West opened 3♥. What does that show?",
+     "opts": [
+      "A strong hand",
+      "A weak hand with a long suit, usually seven hearts",
+      "Exactly three hearts",
+      "13–15 points"
+     ],
+     "a": 1,
+     "why": "A three-level opening is a <b>pre-empt</b>: <b>weak, with a long suit</b>, usually seven cards.",
+     "hard": {
+      "q": "Why do players pre-empt?",
+      "opts": [
+       "To show a strong hand",
+       "To use up the opponents' bidding space",
+       "To ask partner for aces",
+       "Because they have lots of points"
+      ],
+      "a": 1,
+      "why": "A pre-empt <b>takes away bidding space</b>, making it hard for you to find your best contract."
+     }
+    },
+    {
+     "q": "Partner passed over 3♥. Why might partner pass even with a fair hand?",
+     "opts": [
+      "Partner must always pass",
+      "Bidding at the three- or four-level is risky without a good suit",
+      "Partner has no points",
+      "Partner wants to defend 3♥ doubled"
+     ],
+     "a": 1,
+     "why": "Coming in at the <b>three-level or higher</b> needs a good suit or a strong hand. That is why pre-empts work!"
+    },
+    {
+     "bids": [
+      [
+       "E",
+       "4♥"
+      ],
+      [
+       "S",
+       "Pass"
+      ],
+      [
+       "W",
+       "Pass"
+      ],
+      [
+       "N",
+       "Pass"
+      ]
+     ],
+     "say": "East raises to <b>4♥</b>. You pass, and so does everyone."
+    },
+    {
+     "q": "East raised to 4♥. What does that mean?",
+     "opts": [
+      "East thinks 4♥ will make",
+      "East is weak",
+      "East is asking a question",
+      "East has no hearts"
+     ],
+     "a": 0,
+     "why": "East has a <b>good hand</b> and expects ten tricks with partner's long hearts."
+    },
+    {
+     "q": "You passed with 6 points. Was that right?",
+     "opts": [
+      "No, you should double",
+      "Yes: nothing worth saying at the four-level",
+      "No, bid 4♠",
+      "No, bid 4NT"
+     ],
+     "a": 1,
+     "why": "With a weak hand you <b>stay out</b>. Now your job is to defend well."
+    },
+    {
+     "q": "A 3♥ pre-empt shows about 6–10. If West has 7, East 16 and you 6, how many does partner hold?",
+     "opts": [
+      "5",
+      "8",
+      "11",
+      "14"
+     ],
+     "a": 2,
+     "why": "40 − 7 − 16 − 6 = <b>11</b>. Partner has most of the defence!",
+     "hard": {
+      "q": "East has 16 and you have 6. A 3♥ opening shows 6–10. What is the most partner can hold?",
+      "opts": [
+       "8",
+       "12",
+       "15",
+       "18"
+      ],
+      "a": 1,
+      "why": "40 − 16 − 6 = 18 for West and partner. West has at least 6, so partner has <b>at most 12</b>."
+     }
+    },
+    {
+     "show": [
+      "S"
+     ],
+     "say": "Look at <b>your hand</b>."
+    },
+    {
+     "play": [
+      [
+       "N",
+       "CA"
+      ]
+     ],
+     "say": "Partner leads the <b>♣A</b>."
+    },
+    {
+     "q": "Partner leads the ♣A. What does partner probably hold?",
+     "opts": [
+      "A singleton ace",
+      "The ♣K as well",
+      "No other clubs",
+      "Four aces"
+     ],
+     "a": 1,
+     "why": "An ace lead usually comes from <b>ace-king</b>.",
+     "hard": {
+      "q": "Partner leads the ♣A and you hold ♣Q 7 5. Which card do you play?",
+      "opts": [
+       "♣5, to discourage",
+       "♣7, to encourage",
+       "♣Q, to win the trick",
+       "It doesn't matter"
+      ],
+      "a": 1,
+      "why": "Play the <b>♣7, an encouraging card</b>. You want partner to carry on, because your ♣Q will win the third round."
+     }
+    },
+    {
+     "show": [
+      "E"
+     ],
+     "say": "Dummy (East) goes down."
+    },
+    {
+     "play": [
+      [
+       "E",
+       "C4"
+      ],
+      [
+       "S",
+       "C7"
+      ],
+      [
+       "W",
+       "C2"
+      ]
+     ],
+     "say": "Dummy plays low, <b>you play the ♣7</b>, and declarer plays the ♣2.",
+     "trick": "N"
+    },
+    {
+     "q": "You played the ♣7, a fairly high card. What does that tell partner?",
+     "opts": [
+      "I like clubs: please carry on",
+      "I don't like clubs",
+      "I have a singleton",
+      "Lead a heart"
+     ],
+     "a": 0,
+     "why": "A high card is <b>encouraging</b>: 'Keep going, partner.'"
+    },
+    {
+     "play": [
+      [
+       "N",
+       "CK"
+      ],
+      [
+       "E",
+       "C8"
+      ],
+      [
+       "S",
+       "C5"
+      ],
+      [
+       "W",
+       "C6"
+      ]
+     ],
+     "say": "Partner cashes the <b>♣K</b>.",
+     "trick": "N"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "How many tricks does the defence need to beat 4♥?",
+     "opts": [
+      "2",
+      "3",
+      "4",
+      "5"
+     ],
+     "a": 2,
+     "why": "Declarer needs 10, so the defence needs <b>4</b>.",
+     "hard": {
+      "q": "Partner now leads a third club. Who wins it?",
+      "opts": [
+       "Dummy",
+       "Declarer",
+       "You, with the ♣Q",
+       "Partner"
+      ],
+      "a": 2,
+      "why": "The ace and king are gone, so <b>your ♣Q</b> wins."
+     }
+    },
+    {
+     "play": [
+      [
+       "N",
+       "C3"
+      ],
+      [
+       "E",
+       "C9"
+      ],
+      [
+       "S",
+       "CQ"
+      ],
+      [
+       "W",
+       "CJ"
+      ]
+     ],
+     "say": "Partner leads a third club and <b>your ♣Q</b> wins!",
+     "trick": "S"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "What do you lead now?",
+     "opts": [
+      "A trump",
+      "The ♦A, cashing it before it goes away",
+      "A spade",
+      "A small diamond"
+     ],
+     "a": 1,
+     "why": "<b>Cash the ♦A</b> right now.",
+     "hard": {
+      "q": "Why cash the ♦A now rather than wait?",
+      "opts": [
+       "Declarer might throw diamond losers on dummy's ♠A K",
+       "The ♦A will always win later",
+       "To give partner a ruff",
+       "It doesn't matter"
+      ],
+      "a": 0,
+      "why": "Declarer has one spade. After drawing trumps he could <b>throw his diamonds on dummy's ♠A K</b>."
+     }
+    },
+    {
+     "play": [
+      [
+       "S",
+       "DA"
+      ],
+      [
+       "W",
+       "D4"
+      ],
+      [
+       "N",
+       "D9"
+      ],
+      [
+       "E",
+       "D3"
+      ]
+     ],
+     "say": "You cash the <b>♦A</b>. That is four tricks!",
+     "trick": "S"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "How did you do against 4♥?",
+     "opts": [
+      "It made",
+      "One down",
+      "Two down",
+      "Three down"
+     ],
+     "a": 1,
+     "why": "Three clubs and the ♦A: <b>one down</b>. Your encouraging ♣7 was the key."
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "show": [
+      "W",
+      "E"
+     ],
+     "say": "<b>The big reveal!</b> West had seven hearts and only 7 points: a classic pre-empt.",
+     "end": true
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "title": "Voyage 6: Partner doubles",
+   "theme": "Takeout doubles and ruffing",
+   "dealer": "W",
+   "trump": "S",
+   "hands": {
+    "N": "AQ95.AT86.4.KJ73",
+    "E": "T2.952.Q763.T984",
+    "S": "KJ864.Q73.T92.A5",
+    "W": "73.KJ4.AKJ85.Q62"
+   },
+   "script": [
+    {
+     "say": "All four hands are face down. You are <b>South</b>. West is the dealer."
+    },
+    {
+     "bids": [
+      [
+       "W",
+       "1♦"
+      ]
+     ],
+     "say": "West opens <b>1♦</b>."
+    },
+    {
+     "q": "West opened 1♦. What does that show?",
+     "opts": [
+      "12–19 points with diamonds",
+      "A weak hand",
+      "Exactly 3 diamonds",
+      "20+ points"
+     ],
+     "a": 0,
+     "why": "An opening one-bid: <b>12–19 points</b>, here with <b>diamonds</b>.",
+     "hard": {
+      "q": "In Acol, how many diamonds does a 1♦ opening usually promise?",
+      "opts": [
+       "Two",
+       "Three",
+       "Four or more",
+       "Six"
+      ],
+      "a": 2,
+      "why": "A suit opening in Acol is usually <b>four cards or more</b>."
+     }
+    },
+    {
+     "bids": [
+      [
+       "N",
+       "Dbl"
+      ],
+      [
+       "E",
+       "Pass"
+      ]
+     ],
+     "say": "Partner <b>doubles</b>. East passes."
+    },
+    {
+     "q": "Partner doubled 1♦. What does it mean?",
+     "opts": [
+      "Partner wants to defend 1♦ doubled",
+      "Takeout: opening values, short in diamonds, asking you to choose a suit",
+      "Partner has lots of diamonds",
+      "Partner is weak"
+     ],
+     "a": 1,
+     "why": "It is a <b>takeout double</b>: an opening hand, <b>short in diamonds</b>, with support for the other suits.",
+     "hard": {
+      "q": "What is partner's ideal shape for this double?",
+      "opts": [
+       "Long diamonds",
+       "4-4-1-4: short diamonds, four cards in the other suits",
+       "Five clubs",
+       "A balanced 20 points"
+      ],
+      "a": 1,
+      "why": "The perfect takeout double is <b>4-4-1-4</b>: support for whatever partner picks."
+     }
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "2♠"
+      ],
+      [
+       "W",
+       "Pass"
+      ]
+     ],
+     "say": "Your turn. The computer jumps to <b>2♠</b> for you."
+    },
+    {
+     "q": "You jumped to 2♠. What does that show?",
+     "opts": [
+      "Nothing: you were forced to bid",
+      "Four or more spades and about 9–11 points",
+      "A weak hand with spades",
+      "20 points"
+     ],
+     "a": 1,
+     "why": "After a takeout double, a <b>jump</b> shows <b>about 9–11 points</b> and a good suit.",
+     "hard": {
+      "q": "With 4 points and four spades, what would you bid over partner's double?",
+      "opts": [
+       "Pass",
+       "1♠: you must answer even with nothing",
+       "2♠",
+       "1NT"
+      ],
+      "a": 1,
+      "why": "You must <b>bid even with nothing</b>. The cheapest bid, 1♠, shows 0–8."
+     }
+    },
+    {
+     "bids": [
+      [
+       "N",
+       "4♠"
+      ],
+      [
+       "E",
+       "Pass"
+      ],
+      [
+       "S",
+       "Pass"
+      ],
+      [
+       "W",
+       "Pass"
+      ]
+     ],
+     "say": "Partner bids <b>4♠</b> and everyone passes."
+    },
+    {
+     "q": "Partner raised to 4♠. What does that mean?",
+     "opts": [
+      "We have enough for game",
+      "Partner is asking for aces",
+      "Partner is weak",
+      "Partner wants you to choose"
+     ],
+     "a": 0,
+     "why": "Partner has extra values, so <b>game</b> is on.",
+     "hard": {
+      "q": "Partner has four spades and you have five. How many spades do the opponents have?",
+      "opts": [
+       "3",
+       "4",
+       "5",
+       "6"
+      ],
+      "a": 1,
+      "why": "13 − 9 = <b>4 trumps</b> for the opponents."
+     }
+    },
+    {
+     "q": "If West has 14, partner 14 and you 10, how many points does East hold?",
+     "opts": [
+      "2",
+      "6",
+      "10",
+      "12"
+     ],
+     "a": 0,
+     "why": "40 − 14 − 14 − 10 = <b>2</b>. East is very weak, so the missing honours are with <b>West</b>."
+    },
+    {
+     "show": [
+      "S"
+     ],
+     "say": "Look at <b>your hand</b>."
+    },
+    {
+     "play": [
+      [
+       "W",
+       "DA"
+      ]
+     ],
+     "say": "West leads the <b>♦A</b>."
+    },
+    {
+     "show": [
+      "N"
+     ],
+     "say": "Dummy goes down. Dummy has only <b>one diamond</b>."
+    },
+    {
+     "q": "Dummy has one diamond and you have three. What is your plan for your diamonds?",
+     "opts": [
+      "Throw them away on clubs",
+      "Ruff them in dummy",
+      "Lead them first",
+      "Nothing"
+     ],
+     "a": 1,
+     "why": "<b>Ruff your diamonds in dummy</b>, the short trump hand. Each ruff is an extra trick.",
+     "hard": {
+      "q": "You will lose one diamond to the ace. How many diamonds can dummy ruff?",
+      "opts": [
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "a": 2,
+      "why": "Your other <b>two</b> diamonds can both be ruffed."
+     }
+    },
+    {
+     "play": [
+      [
+       "N",
+       "D4"
+      ],
+      [
+       "E",
+       "D3"
+      ],
+      [
+       "S",
+       "D2"
+      ]
+     ],
+     "say": "Dummy plays its singleton, East and you follow.",
+     "trick": "W"
+    },
+    {
+     "play": [
+      [
+       "W",
+       "DK"
+      ],
+      [
+       "N",
+       "S5"
+      ],
+      [
+       "E",
+       "D6"
+      ],
+      [
+       "S",
+       "D9"
+      ]
+     ],
+     "say": "West plays the <b>♦K</b>, and dummy <b>ruffs</b> with the ♠5.",
+     "trick": "N"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "The opponents have 4 trumps. If they split 2-2, how many rounds does it take to draw them?",
+     "opts": [
+      "1",
+      "2",
+      "3",
+      "4"
+     ],
+     "a": 1,
+     "why": "2-2 means <b>two rounds</b>.",
+     "hard": {
+      "q": "After two rounds of trumps from dummy (♠A, ♠9), how many trumps will dummy have left for ruffing?",
+      "opts": [
+       "0",
+       "1",
+       "2",
+       "3"
+      ],
+      "a": 1,
+      "why": "Dummy started with ♠A Q 9 5, ruffed with the 5, then plays A and 9: <b>the ♠Q is left</b> for one more ruff."
+     }
+    },
+    {
+     "play": [
+      [
+       "N",
+       "SA"
+      ],
+      [
+       "E",
+       "S2"
+      ],
+      [
+       "S",
+       "S4"
+      ],
+      [
+       "W",
+       "S3"
+      ]
+     ],
+     "say": "Dummy plays the <b>♠A</b>.",
+     "trick": "N"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "play": [
+      [
+       "N",
+       "S9"
+      ],
+      [
+       "E",
+       "ST"
+      ],
+      [
+       "S",
+       "SK"
+      ],
+      [
+       "W",
+       "S7"
+      ]
+     ],
+     "say": "Then a spade to your <b>♠K</b>.",
+     "trick": "S"
+    },
+    {
+     "auto": "trumps"
+    },
+    {
+     "play": [
+      [
+       "S",
+       "DT"
+      ],
+      [
+       "W",
+       "DJ"
+      ],
+      [
+       "N",
+       "SQ"
+      ],
+      [
+       "E",
+       "D7"
+      ]
+     ],
+     "say": "You lead your last diamond and <b>ruff it in dummy</b>.",
+     "trick": "N"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "How many tricks can you make now?",
+     "opts": [
+      "9",
+      "10",
+      "11",
+      "12"
+     ],
+     "a": 1,
+     "why": "Trumps, two ruffs, the ♥A and ♣A K: <b>10 tricks. 4♠ makes!</b>",
+     "hard": {
+      "q": "Which defender holds the ♥K, according to the bidding?",
+      "opts": [
+       "East",
+       "West",
+       "You can't tell"
+      ],
+      "a": 1,
+      "why": "East has about 2 points at most, so the <b>♥K is with West</b>, the opener."
+     }
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "show": [
+      "W",
+      "E"
+     ],
+     "say": "<b>The big reveal!</b> Partner's double was perfect: short in diamonds, so the ruffs came easily.",
+     "end": true
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "title": "Voyage 7: Blackwood to a slam",
+   "theme": "Blackwood and ruffing for the twelfth trick",
+   "dealer": "S",
+   "trump": "S",
+   "hands": {
+    "N": "QT62.A842.Q73.A9",
+    "E": "85.763.8542.7654",
+    "S": "AKJ74.K5.AK6.832",
+    "W": "93.QJT9.JT9.KQJT"
+   },
+   "script": [
+    {
+     "say": "All four hands are face down. You are <b>South</b> and the dealer."
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "1♠"
+      ],
+      [
+       "W",
+       "Pass"
+      ]
+     ],
+     "say": "The computer opens <b>1♠</b> for you. West passes."
+    },
+    {
+     "q": "You opened 1♠. What does it show?",
+     "opts": [
+      "12–19 points with spades",
+      "A weak hand",
+      "23+ points",
+      "Exactly four spades and 12 points"
+     ],
+     "a": 0,
+     "why": "An opening one-bid: <b>12–19 points</b>, with <b>spades</b>.",
+     "hard": {
+      "q": "With 18 points and five spades, why open 1♠ rather than 2♣?",
+      "opts": [
+       "2♣ is for very strong hands, about 23+ or nine playing tricks",
+       "2♣ would show clubs",
+       "You must always open 1♠",
+       "2♣ is weak"
+      ],
+      "a": 0,
+      "why": "The Acol <b>2♣ opening is for huge hands</b> (23+ points or nine tricks)."
+     }
+    },
+    {
+     "bids": [
+      [
+       "N",
+       "3♠"
+      ],
+      [
+       "E",
+       "Pass"
+      ]
+     ],
+     "say": "Partner jumps to <b>3♠</b>."
+    },
+    {
+     "q": "Partner jumped to 3♠. What does it mean?",
+     "opts": [
+      "Weak, with spades",
+      "Four-card support and about 10–12 points: an invitation",
+      "A slam try",
+      "Partner has no spades"
+     ],
+     "a": 1,
+     "why": "A <b>limit raise</b>: four spades and <b>10–12 points</b>.",
+     "hard": {
+      "q": "You have 18 and partner 10–12. What is your combined range?",
+      "opts": [
+       "20–22",
+       "24–26",
+       "28–30",
+       "33+"
+      ],
+      "a": 2,
+      "why": "18 + 10–12 = <b>28–30</b>. That is close to the 33 usually needed for a small slam, but you have a good suit."
+     }
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "4NT"
+      ],
+      [
+       "W",
+       "Pass"
+      ]
+     ],
+     "say": "The computer bids <b>4NT</b> for you."
+    },
+    {
+     "q": "You bid 4NT. What is it?",
+     "opts": [
+      "Natural, to play in no-trumps",
+      "Blackwood: asking partner how many aces",
+      "A sign-off",
+      "Showing 4 spades"
+     ],
+     "a": 1,
+     "why": "<b>Blackwood</b>: 'How many aces have you got, partner?'",
+     "hard": {
+      "q": "When should you NOT use Blackwood?",
+      "opts": [
+       "When you have a void",
+       "When you have two aces",
+       "When you have a good trump fit",
+       "When partner has opened"
+      ],
+      "a": 0,
+      "why": "With a <b>void</b>, the answer can't tell you whether partner's ace is a useful one."
+     }
+    },
+    {
+     "bids": [
+      [
+       "N",
+       "5♥"
+      ],
+      [
+       "E",
+       "Pass"
+      ]
+     ],
+     "say": "Partner replies <b>5♥</b>."
+    },
+    {
+     "q": "In simple Blackwood, what does partner's 5♥ show?",
+     "opts": [
+      "No aces",
+      "One ace",
+      "Two aces",
+      "Three aces"
+     ],
+     "a": 2,
+     "why": "5♣ = 0 or 4, 5♦ = 1, <b>5♥ = 2</b>, 5♠ = 3.",
+     "hard": {
+      "q": "You have two aces and partner two. How many aces are missing?",
+      "opts": [
+       "None",
+       "One",
+       "Two"
+      ],
+      "a": 0,
+      "why": "2 + 2 = 4: <b>no aces missing</b>. Slam is safe from two quick aces."
+     }
+    },
+    {
+     "bids": [
+      [
+       "S",
+       "6♠"
+      ],
+      [
+       "W",
+       "Pass"
+      ],
+      [
+       "N",
+       "Pass"
+      ],
+      [
+       "E",
+       "Pass"
+      ]
+     ],
+     "say": "The computer bids <b>6♠</b> and everyone passes."
+    },
+    {
+     "q": "You are in 6♠. How many tricks do you need?",
+     "opts": [
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "a": 2,
+     "why": "A small slam needs <b>12 tricks</b>.",
+     "hard": {
+      "q": "Why bid 6♠ and not 7♠?",
+      "opts": [
+       "Partner's limit raise does not promise enough for 13 tricks",
+       "7♠ is not allowed",
+       "You don't have the ace of spades",
+       "To save time"
+      ],
+      "a": 0,
+      "why": "A grand slam needs <b>13 sure tricks</b>. You can't count them here."
+     }
+    },
+    {
+     "show": [
+      "S"
+     ],
+     "say": "Look at <b>your hand</b>: 18 points and five good spades."
+    },
+    {
+     "play": [
+      [
+       "W",
+       "CK"
+      ]
+     ],
+     "say": "West leads the <b>♣K</b>."
+    },
+    {
+     "show": [
+      "N"
+     ],
+     "say": "Dummy goes down."
+    },
+    {
+     "q": "Count your sure winners: five spades, ♥A K, ♦A K Q and ♣A. How many?",
+     "opts": [
+      "10",
+      "11",
+      "12",
+      "13"
+     ],
+     "a": 1,
+     "why": "5 + 2 + 3 + 1 = <b>11</b>. You need one more.",
+     "hard": {
+      "q": "Where can the twelfth trick come from?",
+      "opts": [
+       "A club ruff in dummy",
+       "A heart ruff in your hand",
+       "A diamond finesse",
+       "A squeeze"
+      ],
+      "a": 0,
+      "why": "Dummy has only two clubs. <b>Ruff your third club in dummy</b> for an extra trick."
+     }
+    },
+    {
+     "play": [
+      [
+       "N",
+       "CA"
+      ],
+      [
+       "E",
+       "C4"
+      ],
+      [
+       "S",
+       "C2"
+      ]
+     ],
+     "say": "You win with dummy's <b>♣A</b>.",
+     "trick": "N"
+    },
+    {
+     "play": [
+      [
+       "N",
+       "S2"
+      ],
+      [
+       "E",
+       "S5"
+      ],
+      [
+       "S",
+       "SA"
+      ],
+      [
+       "W",
+       "S3"
+      ]
+     ],
+     "say": "You start drawing trumps: <b>♠A</b>.",
+     "trick": "S"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "play": [
+      [
+       "S",
+       "SK"
+      ],
+      [
+       "W",
+       "S9"
+      ],
+      [
+       "N",
+       "S6"
+      ],
+      [
+       "E",
+       "S8"
+      ]
+     ],
+     "say": "…and the <b>♠K</b>.",
+     "trick": "S"
+    },
+    {
+     "auto": "trumps"
+    },
+    {
+     "play": [
+      [
+       "S",
+       "C3"
+      ],
+      [
+       "W",
+       "CQ"
+      ],
+      [
+       "N",
+       "C9"
+      ],
+      [
+       "E",
+       "C5"
+      ]
+     ],
+     "say": "Now you <b>give up a club</b>. West wins with the ♣Q.",
+     "trick": "W"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "Why did you give away a club trick?",
+     "opts": [
+      "By mistake",
+      "So that dummy has no clubs left and can ruff your last one",
+      "To make West lead hearts",
+      "To draw trumps"
+     ],
+     "a": 1,
+     "why": "Now dummy is <b>void in clubs</b>, ready to <b>ruff</b> your last one."
+    },
+    {
+     "play": [
+      [
+       "W",
+       "HQ"
+      ],
+      [
+       "N",
+       "H2"
+      ],
+      [
+       "E",
+       "H3"
+      ],
+      [
+       "S",
+       "HK"
+      ]
+     ],
+     "say": "West switches to the <b>♥Q</b>. You win with the <b>♥K</b>.",
+     "trick": "S"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "play": [
+      [
+       "S",
+       "C8"
+      ],
+      [
+       "W",
+       "CJ"
+      ],
+      [
+       "N",
+       "ST"
+      ],
+      [
+       "E",
+       "C6"
+      ]
+     ],
+     "say": "You lead your last club and <b>ruff it in dummy</b>. There's your twelfth trick!",
+     "trick": "N"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "q": "How many tricks will you make?",
+     "opts": [
+      "11",
+      "12",
+      "13"
+     ],
+     "a": 1,
+     "why": "You lost only the one club: <b>12 tricks. 6♠ makes!</b>"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "auto": "memory"
+    },
+    {
+     "show": [
+      "W",
+      "E"
+     ],
+     "say": "<b>The big reveal!</b> Blackwood checked the aces, and the club ruff brought home the slam.",
+     "end": true
+    }
+   ]
+  }
+ ]
+}
