@@ -117,6 +117,27 @@ h1{font-family:Georgia,'Playfair Display',serif;color:var(--gold);font-size:24px
 .opt{padding:10px 13px;margin-bottom:7px;font-size:16px}
 .why{font-size:16px;padding:9px 12px;margin:2px 0 10px}
 .btn{padding:11px 20px}
+/* real-looking cards */
+.N,.S{grid-column:1/4}
+.centre{min-height:168px}
+.pc{width:44px;height:64px;background:#fff;border-radius:6px;border:1px solid #bbb;position:relative;color:#111;box-shadow:1px 2px 3px #0005;flex:none}
+.pc.red{color:var(--red)}
+.pc .ix{position:absolute;left:3px;top:2px;font-weight:800;font-size:14px;line-height:1;text-align:center}
+.pc .ix i{display:block;font-style:normal;font-size:13px}
+.pc .pip{position:absolute;right:4px;bottom:3px;font-size:24px;line-height:1}
+.fan{display:flex;padding:2px 0}
+.card{width:auto;height:auto;background:none;box-shadow:none;animation:none;display:block}
+.card .pc{width:50px;height:72px}
+.card .pc .ix{font-size:16px}.card .pc .ix i{font-size:15px}.card .pc .pip{font-size:30px}
+.c-N{left:50%;top:0;margin-left:-25px}.c-S{left:50%;bottom:0;margin-left:-25px}.c-W{left:6%;top:50%;margin-top:-36px}.c-E{right:6%;top:50%;margin-top:-36px}
+.fly{animation-duration:.45s;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.3,1)}
+.from-N{animation-name:fromN}.from-S{animation-name:fromS}.from-W{animation-name:fromW}.from-E{animation-name:fromE}
+@keyframes fromN{from{transform:translateY(-90px) rotate(-10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fromS{from{transform:translateY(110px) rotate(10deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fromW{from{transform:translateX(-120px) rotate(-12deg);opacity:0}to{transform:none;opacity:1}}
+@keyframes fromE{from{transform:translateX(120px) rotate(12deg);opacity:0}to{transform:none;opacity:1}}
+.mb{display:inline-block;width:9px;height:13px;border-radius:2px;background:repeating-linear-gradient(45deg,#7a1f2b 0 3px,#8f2936 3px 6px);border:1px solid #fff;margin:0 1px;vertical-align:-2px}
+@media (max-width:600px){.pc{width:36px;height:52px}.pc .ix{font-size:13px}.pc .pip{font-size:19px}.card .pc{width:42px;height:60px}.c-N,.c-S{margin-left:-21px}.c-W,.c-E{margin-top:-30px}.centre{min-height:150px}}
 </style>
 </head>
 <body>
@@ -340,9 +361,18 @@ function drawBoard(){
   document.getElementById('best').textContent=best?best:'–';
 }
 
+const face=c=>`<div class="pc ${isRed(c[0])?'red':''}"><span class="ix">${rk(c[1])}<i>${SYM[c[0]]}</i></span><span class="pip">${SYM[c[0]]}</span></div>`;
 function handHtml(seat){
   const cards=st.hands[seat];
   if(!st.shown[seat])return `<div class="back">${cards.length}</div>`;
+  // fanned cards, suits alternating in colour; plain text if the space is too narrow
+  const tw=(document.getElementById('table').clientWidth||600)-20,w=(seat==='N'||seat==='S')?Math.min(tw,620):tw/3.2-8,cw=innerWidth<=600?36:44,n=cards.length;
+  const stepW=n>1?Math.min(cw*0.62,(w-cw)/(n-1)):cw;
+  if(stepW>=14||n<=1){
+    const order='SHCD',R='AKQJT98765432';
+    const sorted=[...cards].sort((a,b)=>order.indexOf(a[0])-order.indexOf(b[0])||R.indexOf(a[1])-R.indexOf(b[1]));
+    return `<div class="fan" style="--ov:${(stepW-cw).toFixed(1)}px">`+sorted.map((c,i)=>face(c).replace('class="pc','style="'+(i?'margin-left:var(--ov)':'')+'" class="pc')).join('')+'</div>';
+  }
   let h='<div class="hand">';
   for(const s of 'SHDC'){
     const rs=cards.filter(c=>c[0]===s).map(c=>rk(c[1])).join(' ');
@@ -355,10 +385,12 @@ function drawTable(){
   for(const s of 'NESW'){
     document.getElementById('seat'+s).innerHTML=`<div class="nm ${s==='S'?'you':''}">${names[s]}</div>${handHtml(s)}`;
   }
-  document.getElementById('centre').innerHTML=st.trick.map(([seat,c])=>
-    `<div class="card c-${seat}"><span>${rk(c[1])}</span><span class="${isRed(c[0])?'red':''}">${SYM[c[0]]}</span></div>`).join('');
-  const t=st.won.NS+st.won.EW;
-  document.getElementById('tricks').innerHTML=t?`Tricks: your side <b>${st.won.NS}</b> · East-West <b>${st.won.EW}</b> (played cards are face down)`:'';
+  const firstNew=st.trick.length-(st.newPlay||0);
+  document.getElementById('centre').innerHTML=st.trick.map(([seat,c],i)=>{
+    const fly=i>=firstNew?` fly from-${seat}" style="animation-delay:${((i-firstNew)*0.5).toFixed(2)}s`:'';
+    return `<div class="card c-${seat}${fly}">${face(c)}</div>`;}).join('');
+  const t=st.won.NS+st.won.EW,pile=n=>'<span class="mb"></span>'.repeat(n);
+  document.getElementById('tricks').innerHTML=t?`Tricks won: your side ${pile(st.won.NS)} <b>${st.won.NS}</b> · East-West ${pile(st.won.EW)} <b>${st.won.EW}</b> · played cards are face down`:'';
 }
 function drawAuction(){
   const order=['W','N','E','S'];
@@ -452,7 +484,7 @@ function showQuestion(qq){
 function step(){
   const it=DEAL.script[st.i];
   const panel=document.getElementById('panel');
-  st.newCalls=0;
+  st.newCalls=0;st.newPlay=it.play?it.play.length:0;
   if(it.bids){it.bids.forEach(([s,c])=>st.calls.push(c));st.newCalls=it.bids.length;}
   if(it.show)it.show.forEach(s=>st.shown[s]=true);
   if(it.play){
@@ -481,14 +513,14 @@ function finish(it){
   if(st.daily){
     const r=records();r[dayStr(dayNum())]={v:DEAL.id,level:st.level,right:st.right,total:QT,pos:st.pos};
     localStorage.setItem('bas-bg-days',JSON.stringify(r));
-    const k=streak();daily=`<br>🔥 Daily streak: <b>${k} day${k===1?'':'s'}</b>. A new voyage sets sail tomorrow.`;
+    const k=streak();daily=isMember()?`<br>🔥 Daily streak: <b>${k} day${k===1?'':'s'}</b>. A new voyage sets sail tomorrow.`:'<br>A new voyage sets sail tomorrow.';
   }
-  document.getElementById('panel').innerHTML=`<div class="say">${it.say}</div><div class="why">You answered <b>${st.right} of ${QT}</b> correctly and reached square <b>${st.pos}</b> of ${SIZE}.${msg}<br>${st.pos>=SIZE?'⚓ You made it to port. Splendid seamanship!':'Get every answer right to sail into port.'}${daily}</div><div class="row"><button class="btn ghost" onclick="chooseLevel()">Home</button><button class="btn" onclick="restart()">Play again</button></div>`;
+  document.getElementById('panel').innerHTML=`<div class="say">${it.say}</div><div class="why">You answered <b>${st.right} of ${QT}</b> correctly and reached square <b>${st.pos}</b> of ${SIZE}.${msg}<br>${st.pos>=SIZE?'⚓ You made it to port. Splendid seamanship!':'Get every answer right to sail into port.'}${daily}</div>${isMember()?'':joinLine()}<div class="row"><button class="btn ghost" onclick="chooseLevel()">Home</button><button class="btn" onclick="restart()">Play again</button></div>`;
   say(st.pos>=SIZE?'Squawk! Into port! What a crew!':'Squawk! Good voyage. Same time tomorrow?');
   drawBoard();
 }
 function next(){
-  if(st.trick.length===4)st.trick=[];
+  if(st.trick.length===4)st.trick=[];st.newPlay=0;
   st.i++;step();if(MODE==='top')window.scrollTo({top:document.getElementById('table').offsetTop-80,behavior:'smooth'});
 }
 async function answer(k){
@@ -512,9 +544,31 @@ async function answer(k){
   }
 }
 let pickIdx=null;
+/* ---- members: streak and past voyages (code from the Bridge at Sea welcome email) ---- */
+const JOIN_URL='https://bridgescorer.com/brain-gym/';
+function isMember(){try{return localStorage.getItem('bas-bg-member')==='1';}catch(e){return false;}}
+function codeOk(c){let h=5381;for(const ch of String(c).trim())h=((h*33)^ch.charCodeAt(0))>>>0;return h===3623891872;}
+function unlockBox(){
+  document.getElementById('panel').innerHTML=`<div class="qtext">Members: unlock</div>
+   <div class="say">Enter the email address you joined with and the members' code from your Bridge at Sea welcome email.</div>
+   <input id="ulEmail" type="email" placeholder="Email address" style="width:100%;font-size:17px;padding:11px;border-radius:8px;border:0;margin-bottom:8px">
+   <input id="ulCode" inputmode="numeric" maxlength="6" placeholder="6-digit code" style="width:100%;font-size:20px;letter-spacing:4px;text-align:center;padding:11px;border-radius:8px;border:0">
+   <div id="ulMsg" style="margin:10px 0;color:#fbd5d5;font-weight:700"></div>
+   <div class="row"><button class="btn ghost" onclick="chooseLevel(pickIdx)">Back</button><button class="btn" onclick="tryUnlock()">Unlock</button></div>
+   <div class="say" style="font-size:15px;margin-top:12px">Not a member yet? <a href="${JOIN_URL}" target="_blank" rel="noopener" style="color:var(--gold)">Join Bridge at Sea free</a> and the code comes in your welcome email.</div>`;
+}
+function tryUnlock(){
+  const e=document.getElementById('ulEmail').value.trim(),c=document.getElementById('ulCode').value;
+  const m=document.getElementById('ulMsg');
+  if(!e||e.indexOf('@')<0){m.textContent='Please enter your email address.';return;}
+  if(!codeOk(c)){m.textContent='That code isn\'t right. Please check your welcome email.';return;}
+  try{localStorage.setItem('bas-bg-member','1');localStorage.setItem('bas-bg-member-email',e);}catch(x){}
+  say('Squawk! Welcome aboard, member!');chooseLevel(pickIdx);
+}
+const joinLine=()=>`<div class="why">🔒 <b>Members</b> keep their 🔥 daily streak and can practise every past voyage. <a href="${JOIN_URL}" target="_blank" rel="noopener">Join free</a> · <a href="#" onclick="unlockBox();return false">Members: unlock</a></div>`;
 function chooseLevel(idx){
   const ti=todayIdx();
-  if(idx===undefined||idx===null)idx=ti;
+  if(idx===undefined||idx===null||!isMember())idx=ti;
   pickIdx=idx;DEAL=VOY[idx];
   st=fresh();buildBoard();drawTable();drawAuction();drawBoard();
   const isToday=idx===ti,r=records()[dayStr(dayNum())],k=streak();
@@ -523,14 +577,14 @@ function chooseLevel(idx){
   const dt=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
   let top=isToday?`<div class="say"><b>${dt}</b><br>Today: <b>${DEAL.title.replace(/^Voyage \d+: /,'')}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span></div>`
                  :`<div class="say">Practice: <b>${DEAL.title}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span><br><span style="color:#9fb6d6">Practice voyages don't count towards your daily streak.</span></div>`;
-  if(k)top+=`<div class="say">🔥 Daily streak: <b>${k} day${k===1?'':'s'}</b></div>`;
+  if(k&&isMember())top+=`<div class="say">🔥 Daily streak: <b>${k} day${k===1?'':'s'}</b></div>`;
   if(isToday&&r)top+=`<div class="why">Today's score is in: <b>${r.right} of ${r.total}</b>, square ${r.pos}. Play again for practice, or come back tomorrow for a new voyage.</div>`;
   const be=localStorage.getItem('bas-bg-best-'+DEAL.id+'-easy'),bh=localStorage.getItem('bas-bg-best-'+DEAL.id+'-hard');
   const opts=VOY.map((v,i)=>`<option value="${i}" ${i===idx?'selected':''}>${v.title}${i===ti?' (today)':''}</option>`).join('');
   document.getElementById('panel').innerHTML=top+`<div class="qtext">Choose your level</div><div class="levels">
    <button class="lvl" onclick="go('easy')"><b>⚓ Deck hand</b><span>The basics: what each bid means, the lead, counting trumps and memory tests.</span><small>${be?'Your best: square '+be+' of 30':''}</small></button>
    <button class="lvl" onclick="go('hard')"><b>🧭 Captain</b><span>Harder: which hands are ruled out, exact counts, odds and tougher memory tests.</span><small>${bh?'Your best: square '+bh+' of 30':''}</small></button></div>
-   <div style="margin-top:14px;font-size:15px;color:#dbe4ee">Practise another voyage:<br><select id="vsel" onchange="chooseLevel(+this.value)" style="margin-top:6px;width:100%;font-size:16px;padding:9px;border-radius:8px">${opts}</select></div>`;
+   `+(isMember()?`<div style="margin-top:14px;font-size:15px;color:#dbe4ee">Practise another voyage:<br><select id="vsel" onchange="chooseLevel(+this.value)" style="margin-top:6px;width:100%;font-size:16px;padding:9px;border-radius:8px">${opts}</select></div>`:`<div style="margin-top:12px">${joinLine()}</div>`);
 }
 function go(level){
   st=fresh();st.level=level;
