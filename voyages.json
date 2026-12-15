@@ -12,7 +12,7 @@
    },
    "script": [
     {
-     "say": "Four hands are dealt, all face down. You are <b>South</b>. West is the dealer.<br><br>Watch the bidding, and after each round tell Captain Trumps what it means. Right answers climb the board. Wrong ones meet a sea serpent!"
+     "say": "Four hands are dealt, all face down. You are <b>South</b>. West is the dealer.<br><br>Watch the bidding, and after each round tell Captain Trumps what it means."
     },
     {
      "bids": [

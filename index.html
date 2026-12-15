@@ -138,16 +138,70 @@ h1{font-family:Georgia,'Playfair Display',serif;color:var(--gold);font-size:24px
 @keyframes fromE{from{transform:translateX(120px) rotate(12deg);opacity:0}to{transform:none;opacity:1}}
 .mb{display:inline-block;width:9px;height:13px;border-radius:2px;background:repeating-linear-gradient(45deg,#7a1f2b 0 3px,#8f2936 3px 6px);border:1px solid #fff;margin:0 1px;vertical-align:-2px}
 @media (max-width:600px){.pc{width:36px;height:52px}.pc .ix{font-size:13px}.pc .pip{font-size:19px}.card .pc{width:42px;height:60px}.c-N,.c-S{margin-left:-21px}.c-W,.c-E{margin-top:-30px}.centre{min-height:150px}}
+/* 14 Dec: bigger text for easier reading */
+body{font-size:20px}
+.qtext{font-size:21px;line-height:1.45}
+.say{font-size:19px}
+.opt{font-size:19px;padding:12px 14px}
+.why{font-size:18px}
+.bubble{font-size:17px}
+.qcount{font-size:15px}
+.hand{font-size:17px}
+.su{font-size:1.35em;line-height:.8;vertical-align:-.06em;font-family:"Segoe UI Symbol","Noto Sans Symbols2","DejaVu Sans",sans-serif;font-weight:400}
+.su.r{color:var(--red)}
+.opt .su.r,.why .su.r,.qtext .su.r{color:#c0262d}
+.qtext .su:not(.r),.say .su:not(.r){color:inherit}
+/* bidding cards in front of each player (like DigiBid) */
+.bids{display:flex;justify-content:center;margin:5px 0 2px;min-height:0}
+.bidc{width:42px;height:52px;border-radius:7px;background:#fff;color:#111;font-weight:800;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:1px 2px 3px #0006;border:1px solid #999;flex:none}
+.bidc+.bidc{margin-left:-14px}
+.bidc .su{font-size:24px;margin-top:2px}
+.bidc.pass{background:#2e7d32;color:#fff;font-size:13px;letter-spacing:.5px}
+.bidc.dbl{background:#c62828;color:#fff;font-size:22px}
+.bidc.newb{outline:3px solid var(--gold);animation:pop .3s}
+.contract{color:#111;font-size:16px;line-height:1.5;padding:2px 4px}
+.contract b{font-size:18px}
+/* face-down hands as a fan of backs */
+.fanb{display:flex;position:relative;padding:2px 0}
+.fanb .bk{width:44px;height:64px;border-radius:6px;background:repeating-linear-gradient(45deg,#7a1f2b 0 6px,#8f2936 6px 12px);border:2px solid #fff;box-shadow:1px 1px 2px #0006;flex:none}
+.fanb .cnt{position:absolute;right:-6px;top:-6px;background:var(--gold);color:var(--navy);font-weight:800;font-size:13px;border-radius:10px;padding:1px 6px}
+@media (max-width:600px){.fanb .bk{width:34px;height:50px}.bidc{width:36px;height:46px;font-size:17px}.bidc .su{font-size:20px}}
+/* fun: sound button, big scrolling words, confetti */
+.hdrbtns{display:flex;gap:8px;align-items:center}
+.sndbtn{font-size:22px;padding:6px 12px}
+.marq{position:fixed;left:0;top:38%;width:100%;pointer-events:none;z-index:500;overflow:hidden;height:110px}
+.marq span{position:absolute;white-space:nowrap;font-family:Georgia,'Playfair Display',serif;font-weight:900;font-size:clamp(40px,8vw,84px);letter-spacing:2px;
+  -webkit-text-stroke:2px #0a1628;text-shadow:3px 4px 0 #0a1628;animation:marq 3.2s linear forwards;left:100%}
+.marq span.good{color:#f5d76e}.marq span.bad{color:#ff8a80}.marq span.big{color:#8ef0a4}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(calc(-100vw - 100%))}}
+.conf{position:fixed;top:-40px;font-size:28px;z-index:499;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.namebox{display:flex;gap:8px;align-items:center;margin:4px 0 14px;flex-wrap:wrap;font-size:17px;color:#dbe4ee}
+.namebox input{font-size:18px;padding:8px 10px;border-radius:8px;border:0;width:180px}
+.toggles{font-size:16px;color:#dbe4ee;margin:10px 0 0}
+.toggles label{display:inline-flex;gap:6px;align-items:center;margin-right:16px;cursor:pointer}
+.toggles input{width:20px;height:20px}
+/* postcards */
+.pc-ov{display:none;position:fixed;inset:0;background:rgba(5,12,25,.78);z-index:600;align-items:center;justify-content:center;padding:12px}
+.pc-ov.on{display:flex}
+.pc-card{background:#fffaf0;border-radius:14px;max-width:560px;width:100%;padding:14px;box-shadow:0 10px 40px #000a;animation:pcIn .5s cubic-bezier(.2,.9,.3,1.2);color:#0a1628}
+@keyframes pcIn{from{transform:rotate(-8deg) scale(.6);opacity:0}to{transform:rotate(0) scale(1);opacity:1}}
+.pc-head{font-weight:800;color:#9a7a1f;font-size:16px;margin:0 0 8px;letter-spacing:.5px;text-transform:uppercase}
+.pc-fact{font-size:18px;line-height:1.5;margin:12px 2px 8px}
+.pc-quip{font-size:18px;font-style:italic;color:#2e5a2e;margin:0 2px 14px}
+.pc-card .btn{width:100%}
 </style>
 </head>
 <body>
+<div class="marq" id="marq"></div>
+<div class="pc-ov" id="pcOv"></div>
 <div class="wrap">
   <header>
     <div><h1>Bridge Brain Gym</h1><div class="sub" id="dealTitle"></div></div>
-    <button class="btn ghost" id="restartBtn" onclick="chooseLevel()">Start again</button>
+    <div class="hdrbtns"><button class="btn ghost sndbtn" id="sndBtn" onclick="toggleSound()" title="Sound on or off">🔊</button><button class="btn ghost" id="restartBtn" onclick="chooseLevel()">Start again</button></div>
   </header>
 
-  <div class="status">Rope Ladders &amp; Sea Serpents · Square <b id="pos">1</b> of 30 · Best <b id="best">–</b></div>
+  <div class="status"><span id="rname">Cruise</span> · Mile <b id="pos">1</b> of 30 · Ports <b id="ports">0</b> of 6 · Best <b id="best">–</b></div>
   <div class="boardbox" id="topBoard"><div class="board" id="board"></div></div>
 
   <div class="layout">
@@ -176,7 +230,7 @@ const FALLBACK={
   dealer:'W',
   hands:{N:'974.A863.K862.98',E:'52.T975.AQT97.43',S:'AQJT86.K4.53.A72',W:'K3.QJ2.J4.KQJT65'},
   script:[
-    {say:'Four hands are dealt, all face down. You are <b>South</b>. West is the dealer.<br><br>Watch the bidding, and after each round tell Captain Trumps what it means. Right answers climb the board. Wrong ones meet a sea serpent!'},
+    {say:'Four hands are dealt, all face down. You are <b>South</b>. West is the dealer.<br><br>Watch the bidding, and after each round tell Captain Trumps what it means.'},
     {bids:[['W','1♣'],['N','Pass'],['E','1♦']],say:'West opens <b>1♣</b>, North passes and East responds <b>1♦</b>.'},
     {hard:{q:'Playing Acol (weak no-trump), West opened 1♣. Which hand can West NOT have?',opts:['12–14 points with six clubs','A balanced 12–14 points','A balanced 15–16 points','17 points with five clubs and four hearts'],a:1,why:'In Acol a balanced <b>12–14 opens 1NT</b>, so 1♣ denies it. 1♣ shows an unbalanced hand, or a balanced hand of 15+ that will rebid in no-trumps.'},q:'West opened 1♣. What does that show?',opts:['A weak hand, under 10 points','An opening hand: about 12–19 points, with clubs','A very strong hand, 20 points or more','It asks partner to bid clubs'],a:1,
      why:'An opening one-bid shows <b>about 12–19 points</b>. 1♣ usually means clubs are West\'s longest suit, or West has a balanced hand too strong for 1NT.'},
@@ -232,14 +286,73 @@ const FALLBACK={
 };
 
 /* ============ BOARD ============ */
-const SIZE=30, COLS=6, ROWS=5, LADDERS={4:9,20:27}, SLIDE=2;
+const SIZE=30, COLS=6, ROWS=5, LADDERS={4:9,21:28}, SLIDE=2;
 const PARROT={
-  right:['Squawk! Up a rung!','Pieces of eight! Spot on!','Clever bird! Climb, climb!','Aye aye, Captain! Correct!','Shiver me timbers, that\'s right!'],
-  wrong:['SQUAWK! Sea serpent! Down you slide!','Blistering barnacles! The serpent got you!','Walk the plank! Read why below…','Oh dear, oh dear. Down two squares!'],
-  ladder:['A rope ladder! Up you go, shipmate!','Hoist away! Up the ladder!'],
+  right:['Squawk! Up a rung!','Pieces of eight! Spot on, {n}!','Clever bird! Climb, climb!','Aye aye, Captain! Correct!','Shiver me timbers, that\'s right!',
+         'Well done, {n}! Your brain must be hurting now!','Brilliant, {n}! Even the Captain is impressed!','Correct! Have a ship\'s biscuit, {n}!',
+         'Right again! Are you sure you\'re not peeking, {n}?','Spot on! Partner would be proud of you!'],
+  wrong:['SQUAWK! A storm! Blown back two miles!','Blistering barnacles! Batten down the hatches!','Oh dear, oh dear. Back two miles!',
+         'Nearly right, {n}! Nearly!','Ooh, so close! Hee hee hee!','Ha ha ha! Hold on to your hat, {n}!',
+         'Never mind, {n}. Partner never notices!','Oops! Even the experts get that one wrong. Sometimes!'],
+  run3:['Three in a row! A hat-trick, {n}!','Three right on the trot! Squawk!'],
+  run5:['FIVE in a row! Somebody stop {n}!','Five in a row! Is this a grandmaster?'],
+  run8:['EIGHT in a row! {n}, you\'re a bridge genius!'],
+  ladder:['Fair winds! Full sail ahead, {n}!','A lovely breeze! Off we go!'],
   next:['Press Next when you\'re ready.','Steady as she goes…','Keep your eyes on the cards!']
 };
-const pick=a=>a[Math.floor(Math.random()*a.length)];
+const pickRaw=a=>a[Math.floor(Math.random()*a.length)];
+function playerName(){try{return (localStorage.getItem('bas-bg-name')||'').trim();}catch(e){return '';}}
+const pick=a=>{const x=pickRaw(a);return typeof x==='string'?x.replace(/\{n\}/g,playerName()||'shipmate'):x;};
+
+/* ---------- sound: effects made in the browser (no files), and the Captain's voice ---------- */
+let soundOn=true,readQs=false,actx=null;
+try{soundOn=localStorage.getItem('bas-bg-sound')!=='0';readQs=localStorage.getItem('bas-bg-readq')==='1';}catch(e){}
+function ac(){if(!actx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;actx=new C();}if(actx.state==='suspended')actx.resume();return actx;}
+function note(f,t0,d,type,vol,f2){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';
+  o.frequency.setValueAtTime(f,a.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,a.currentTime+t0+d);
+  g.gain.setValueAtTime(0.0001,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol||0.18,a.currentTime+t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+d);
+  o.connect(g).connect(a.destination);o.start(a.currentTime+t0);o.stop(a.currentTime+t0+d+0.05);}
+function noise(t0,d,freq,vol){const a=ac();if(!a)return;const n=a.sampleRate*d,b=a.createBuffer(1,n,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=freq;f.Q.value=1.2;
+  g.gain.setValueAtTime(vol,a.currentTime+t0);g.gain.exponentialRampToValueAtTime(0.0001,a.currentTime+t0+d);s.connect(f).connect(g).connect(a.destination);s.start(a.currentTime+t0);}
+const SFX={
+  right(){[523,659,784,1047].forEach((f,i)=>note(f,i*0.08,0.18,'triangle',0.16));},
+  wrong(){[392,370,349].forEach((f,i)=>note(f,i*0.32,0.3,'sawtooth',0.07));note(330,0.96,0.9,'sawtooth',0.07,300);},   // sad trombone
+  ladder(){note(300,0,0.8,'sine',0.15,1400);note(450,0.05,0.75,'triangle',0.06,2000);},
+  serpent(){noise(0,1.2,180,0.6);noise(0.15,0.8,400,0.25);},   // a rumble of thunder
+  horn(){note(147,0,0.9,'sawtooth',0.08);note(110,0,0.9,'sawtooth',0.07);},
+  card(){noise(0,0.06,2500,0.18);},
+  fanfare(){[523,523,523,659,784,0,659,1047].forEach((f,i)=>{if(f)note(f,i*0.13,i===7?0.6:0.15,'square',0.07);});},
+  run(){[784,988,1175,1568].forEach((f,i)=>note(f,i*0.06,0.12,'square',0.06));}
+};
+function sfx(k){if(soundOn)try{SFX[k]();}catch(e){}}
+let voice=null;
+function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/male|daniel|george|arthur/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(t,queue){
+  if(!soundOn||!('speechSynthesis' in window))return;
+  const clean=String(t).replace(/<[^>]+>/g,'').replace(/♠\uFE0E?/g,' spades ').replace(/♥\uFE0E?/g,' hearts ').replace(/♦\uFE0E?/g,' diamonds ').replace(/♣\uFE0E?/g,' clubs ')
+    .replace(/\bNT\b/g,'no trumps').replace(/SQUAWK|Squawk/g,'Squawwk').replace(/…/g,'.');
+  if(!queue)speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(clean);if(voice)u.voice=voice;u.lang='en-GB';u.rate=1.0;u.pitch=1.35;speechSynthesis.speak(u);
+}
+function marquee(text,kind){
+  const m=document.getElementById('marq');if(!m)return;
+  m.innerHTML='';
+  const sp=document.createElement('span');sp.className=kind||'good';sp.textContent=text;m.appendChild(sp);
+  setTimeout(()=>sp.remove(),3400);
+}
+function confetti(n){
+  const bits=['🎉','⭐','♠','♥','♦','♣','🎊','⚓'];
+  for(let i=0;i<(n||40);i++){const d=document.createElement('div');d.className='conf';d.textContent=bits[i%bits.length];
+    d.style.left=Math.random()*100+'vw';d.style.animationDuration=(2+Math.random()*2)+'s';d.style.animationDelay=(Math.random()*0.8)+'s';
+    if(d.textContent==='♥'||d.textContent==='♦')d.style.color='#e53935';else if(d.textContent==='♠'||d.textContent==='♣')d.style.color='#fff';
+    document.body.appendChild(d);setTimeout(()=>d.remove(),5000);}
+}
+function toggleSound(){soundOn=!soundOn;try{localStorage.setItem('bas-bg-sound',soundOn?'1':'0');}catch(e){}
+  document.getElementById('sndBtn').textContent=soundOn?'🔊':'🔇';if(!soundOn&&'speechSynthesis' in window)speechSynthesis.cancel();else{sfx('right');speak('Sound on! Squawk!');}}
+function setName(v){try{localStorage.setItem('bas-bg-name',v.trim());}catch(e){}}
+function setReadQs(v){readQs=v;try{localStorage.setItem('bas-bg-readq',v?'1':'0');}catch(e){}}
 let VOY=[FALLBACK], DEAL=FALLBACK;
 const bestKey=()=>'bas-bg-best-'+DEAL.id+'-'+st.level;
 /* ---- days, streaks and today's voyage ---- */
@@ -258,7 +371,7 @@ function fresh(){
     hands[s]=[];
     'SHDC'.split('').forEach((suit,i)=>{for(const r of parts[i])hands[s].push(suit+r);});
   }
-  return {level:(st&&st.level)||'easy',i:0,pos:1,right:0,asked:0,hands,shown:{N:false,E:false,S:false,W:false},calls:[],newCalls:0,trick:[],won:{NS:0,EW:0},answered:false,played:[],tricksDone:0,used:{},lastAuto:'',cur:null,daily:false};
+  return {level:(st&&st.level)||'easy',i:0,pos:1,right:0,asked:0,hands,shown:{N:false,E:false,S:false,W:false},calls:[],newCalls:0,trick:[],won:{NS:0,EW:0},answered:false,visited:{},played:[],tricksDone:0,used:{},lastAuto:'',cur:null,daily:false};
 }
 
 /* ============ DRAWING ============ */
@@ -283,6 +396,11 @@ function cell(n){
   return {key:'R',x:p.W/2,y:(n-16)*p.h+p.h/2};                   // then down the right side
 }
 function ladderSvg(a,b){
+  const p=cell(a),q=cell(b),z=P[p.key],mx=(p.x+q.x)/2+(p.key==='T'?0:z.w*0.42),my=(p.y+q.y)/2;
+  return `<path d="M${p.x} ${p.y} Q${mx} ${my} ${q.x} ${q.y}" stroke="#bfe6ff" stroke-width="${z.railW}" stroke-dasharray="${z.railW*2} ${z.railW*1.5}" fill="none" opacity=".9" stroke-linecap="round"/>`+
+    `<circle cx="${q.x}" cy="${q.y}" r="${z.railW*1.6}" fill="#bfe6ff"/>`;
+}
+function oldLadderSvg(a,b){
   const p=cell(a),q=cell(b),z=P[p.key],dx=q.x-p.x,dy=q.y-p.y,len=Math.hypot(dx,dy),ux=dx/len,uy=dy/len,nx=-uy*z.rail,ny=ux*z.rail;
   let h=`<line x1="${p.x+nx}" y1="${p.y+ny}" x2="${q.x+nx}" y2="${q.y+ny}" stroke="#8b5a2b" stroke-width="${z.railW}" stroke-linecap="round"/>`+
         `<line x1="${p.x-nx}" y1="${p.y-ny}" x2="${q.x-nx}" y2="${q.y-ny}" stroke="#8b5a2b" stroke-width="${z.railW}" stroke-linecap="round"/>`;
@@ -293,11 +411,15 @@ function ladderSvg(a,b){
 function svgFor(key,nums){
   const z=P[key];let sq='';
   for(const n of nums){
-    const c=cell(n),port=n===SIZE,lad=LADDERS[n],top=Object.values(LADDERS).includes(n);
-    const fill=port?'#c8aa5a':lad?'#2f5d3a':top?'#5a4a1c':(n%2?'#1f3a63':'#244470');
+    const c=cell(n),port=n===SIZE,pp=PORT_AT.includes(n)?portAt(n):null,lad=LADDERS[n],top=Object.values(LADDERS).includes(n);
+    const been=st&&st.visited&&st.visited[n];
+    const fill=port?'#c8aa5a':pp?(been?'#2f7a5a':'#1f6b74'):lad?'#2a5f86':(n%2?'#1f3a63':'#244470');
     sq+=`<rect x="${c.x-z.w/2+z.pad}" y="${c.y-z.h/2+z.pad}" width="${z.w-2*z.pad}" height="${z.h-2*z.pad}" rx="9" fill="${fill}"/>`+
         `<text x="${c.x-z.w/2+z.numX}" y="${c.y-z.h/2+z.numY}" font-size="${z.num}" font-weight="700" fill="${port?'#0a1628':'#9fb6d6'}">${n}</text>`;
     if(port)sq+=`<text x="${c.x+z.w*0.18}" y="${c.y+z.h*0.3}" font-size="${z.anchor}" text-anchor="middle">⚓</text>`;
+    if(pp){const nm=pp.n.length>11?pp.n.slice(0,10)+'.':pp.n;
+      sq+=`<text x="${c.x}" y="${c.y+z.h*0.36}" font-size="${key==='T'?20:15}" font-weight="800" text-anchor="middle" fill="${port?'#0a1628':'#fff'}">${nm}</text>`+(port?'':`<text x="${c.x+z.w*0.32}" y="${c.y-z.h*0.12}" font-size="${key==='T'?26:18}" text-anchor="middle">${been?'📮':'🛳️'}</text>`);}
+    if(lad)sq+=`<text x="${c.x+z.w*0.25}" y="${c.y+z.h*0.28}" font-size="${key==='T'?30:22}" text-anchor="middle">💨</text>`;
   }
   let lads='';
   for(const a in LADDERS){if(cell(+a).key===key&&cell(LADDERS[a]).key===key)lads+=ladderSvg(+a,LADDERS[a]);}
@@ -307,7 +429,7 @@ function svgFor(key,nums){
     <rect width="${z.W}" height="${z.H}" fill="url(#sea${key})"/>
     <rect class="waves" width="${z.W+100}" height="${z.H}" fill="url(#wv${key})"/>
     ${sq}${lads}
-    <g class="serpg" id="serp${key}" opacity="0"><text id="serpT${key}" font-size="${z.serp}" text-anchor="middle">🐍</text></g>
+    <g class="serpg" id="serp${key}" opacity="0"><text id="serpT${key}" font-size="${z.serp}" text-anchor="middle">⛈️</text></g>
     <g class="boatg" id="boat${key}" style="opacity:0"><g class="bob"><text font-size="${z.boat}" text-anchor="middle" y="${z.boatY}">⛵</text></g></g>
     <g id="fx${key}"></g>
   </svg>`;
@@ -357,6 +479,8 @@ async function moveBoat(from,to,kind){
 }
 function drawBoard(){
   document.getElementById('pos').textContent=st.pos;
+  document.getElementById('ports').textContent=Object.keys(st.visited||{}).length;
+  document.getElementById('rname').textContent=ROUTE.emoji+' '+ROUTE.name;
   const best=localStorage.getItem(bestKey());
   document.getElementById('best').textContent=best?best:'–';
 }
@@ -364,7 +488,12 @@ function drawBoard(){
 const face=c=>`<div class="pc ${isRed(c[0])?'red':''}"><span class="ix">${rk(c[1])}<i>${SYM[c[0]]}</i></span><span class="pip">${SYM[c[0]]}</span></div>`;
 function handHtml(seat){
   const cards=st.hands[seat];
-  if(!st.shown[seat])return `<div class="back">${cards.length}</div>`;
+  if(!st.shown[seat]){
+    if(!cards.length)return '';
+    const tw0=(document.getElementById('table').clientWidth||600)-20,w0=(seat==='N'||seat==='S')?Math.min(tw0,420):tw0/3.2-8,cb=innerWidth<=600?34:44,n0=cards.length;
+    const st0=n0>1?Math.max(4,Math.min(cb*0.4,(w0-cb)/(n0-1))):0;
+    return `<div class="fanb">`+Array.from({length:n0},(_,i)=>`<div class="bk" style="${i?'margin-left:'+(st0-cb).toFixed(1)+'px':''}"></div>`).join('')+`<span class="cnt">${n0}</span></div>`;
+  }
   // fanned cards, suits alternating in colour; plain text if the space is too narrow
   const tw=(document.getElementById('table').clientWidth||600)-20,w=(seat==='N'||seat==='S')?Math.min(tw,620):tw/3.2-8,cw=innerWidth<=600?36:44,n=cards.length;
   const stepW=n>1?Math.min(cw*0.62,(w-cw)/(n-1)):cw;
@@ -376,23 +505,54 @@ function handHtml(seat){
   let h='<div class="hand">';
   for(const s of 'SHDC'){
     const rs=cards.filter(c=>c[0]===s).map(c=>rk(c[1])).join(' ');
-    h+=`<div class="ln"><span class="${isRed(s)?'red':''}">${SYM[s]}</span> ${rs||'—'}</div>`;
+    h+=`<div class="ln">${fmt(SYM[s])} ${rs||'—'}</div>`;
   }
   return h+'</div>';
 }
 function drawTable(){
   const names={N:'NORTH (partner)',E:'EAST',S:'SOUTH (you)',W:'WEST'};
   for(const s of 'NESW'){
-    document.getElementById('seat'+s).innerHTML=`<div class="nm ${s==='S'?'you':''}">${names[s]}</div>${handHtml(s)}`;
+    const b=bidsFor(s),nm=`<div class="nm ${s==='S'?'you':''}">${names[s]}</div>`;
+    document.getElementById('seat'+s).innerHTML=s==='S'?b+nm+handHtml(s):nm+handHtml(s)+b;
   }
   const firstNew=st.trick.length-(st.newPlay||0);
   document.getElementById('centre').innerHTML=st.trick.map(([seat,c],i)=>{
     const fly=i>=firstNew?` fly from-${seat}" style="animation-delay:${((i-firstNew)*0.5).toFixed(2)}s`:'';
     return `<div class="card c-${seat}${fly}">${face(c)}</div>`;}).join('');
   const t=st.won.NS+st.won.EW,pile=n=>'<span class="mb"></span>'.repeat(n);
-  document.getElementById('tricks').innerHTML=t?`Tricks won: your side ${pile(st.won.NS)} <b>${st.won.NS}</b> · East-West ${pile(st.won.EW)} <b>${st.won.EW}</b> · played cards are face down`:'';
+  document.getElementById('tricks').innerHTML=st.memQ&&!st.answered?'Memory test: the tricks are hidden. No peeking!':t?`Tricks won: your side ${pile(st.won.NS)} <b>${st.won.NS}</b> · East-West ${pile(st.won.EW)} <b>${st.won.EW}</b> · played cards are face down`:'';
+}
+const SEATS='NESW';
+function callSeat(k){return SEATS[(SEATS.indexOf(DEAL.dealer||'W')+k)%4];}
+function bidCard(c,isNew){
+  const cls=isNew?' newb':'';
+  if(c==='Pass')return `<div class="bidc pass${cls}">PASS</div>`;
+  if(c==='Dbl')return `<div class="bidc dbl${cls}">X</div>`;
+  if(c==='Rdbl')return `<div class="bidc dbl${cls}">XX</div>`;
+  const lvl=c[0],den=c.slice(1);
+  return `<div class="bidc${cls}">${lvl}${den==='NT'?'<span style="font-size:15px">NT</span>':fmt(den)}</div>`;
+}
+function bidsFor(seat){
+  if(st.played.length)return '';                       // the bid cards are put away once play starts
+  const first=st.calls.length-st.newCalls;
+  const mine=st.calls.map((c,k)=>({c,k})).filter(x=>callSeat(x.k)===seat);
+  if(!mine.length)return '';
+  return '<div class="bids">'+mine.map(x=>bidCard(x.c,x.k>=first)).join('')+'</div>';
+}
+function contractText(){
+  let last=-1;st.calls.forEach((c,k)=>{if(/^[1-7]/.test(c))last=k;});
+  if(last<0)return '';
+  const c=st.calls[last],den=c.slice(1),side=callSeat(last);
+  const pair=(side==='N'||side==='S')?'NS':'EW';
+  let decl=side;for(let k=0;k<st.calls.length;k++){const s2=callSeat(k);if(pair.includes(s2)&&st.calls[k].slice(1)===den&&/^[1-7]/.test(st.calls[k])){decl=s2;break;}}
+  return `<b>Contract: ${fmt(c)} by ${NAME[decl].replace(' (partner)','').replace(' (you)','')}</b><br><span style="color:#555">Bidding: `+st.calls.map((x,k)=>callSeat(k)+' '+fmt(x)).join(' · ')+'</span>';
 }
 function drawAuction(){
+  const a=document.getElementById('auction');
+  // during the bidding the cards sit in front of each player; once play starts, a short reminder of the contract
+  if(!st.played.length||!st.calls.length){a.style.display='none';return;}
+  a.style.display='';a.innerHTML=`<div class="contract">${contractText()}</div>`;
+  return;
   const order=['W','N','E','S'];
   let rows=[],cur=[];
   const pad=order.indexOf(DEAL.dealer||'W');for(let j=0;j<pad;j++)cur.push(null);
@@ -413,17 +573,147 @@ function drawAuction(){
   }
   document.getElementById('auction').innerHTML=h+'</table>';
 }
-function say(t,shake){
-  const b=document.getElementById('bubble');b.textContent=t;
+function say(t,shake,talk){
+  const b=document.getElementById('bubble');b.textContent=t;if(talk)speak(t);
   const p=document.getElementById('parrot');p.classList.remove('shake');void p.offsetWidth;if(shake)p.classList.add('shake');
 }
 function drawAll(){drawBoard();drawTable();drawAuction();}
+
+/* ============ CRUISE ROUTES: five classic itineraries, a postcard at every port ============ */
+const PORT_AT=[5,10,15,20,25,30];
+const ROUTES=[
+ {name:'Canary Islands cruise',emoji:'🌴',from:'Southampton',ports:[
+  {n:'Madeira',scene:'island',pal:['#7ec8ff','#1e88c9','#3f8f3a'],fact:'Funchal is famous for its flower market and Madeira wine, and you can ride a wicker toboggan all the way down the hill from Monte.',quip:'A glass of Madeira? Only after the last trick, {n}!'},
+  {n:'La Palma',scene:'island',pal:['#1b2a5a','#14396b','#2f5e3a'],night:1,fact:'La Palma has some of the clearest night skies in the world. Its great observatory sits on the rim of a huge volcanic crater.',quip:'Count the stars, {n}. Then count the trumps!'},
+  {n:'Tenerife',scene:'volcano',pal:['#8fd3ff','#1e88c9','#8a6a4a'],snow:1,fact:'Mount Teide, at 3,715 metres, is the highest mountain in Spain.',quip:'Higher than a grand slam, {n}!'},
+  {n:'Gran Canaria',scene:'dunes',pal:['#9fdcff','#2a9fd8','#e8c47a'],fact:'Gran Canaria is called a "miniature continent": beaches, pine forests and the great sand dunes of Maspalomas.',quip:'Fun fact: the Canaries are named after dogs, not birds! Squawk!'},
+  {n:'Lanzarote',scene:'volcano',pal:['#ffc98a','#2a8fc9','#6b3a2a'],fact:'In Timanfaya National Park the ground is so hot that a restaurant grills food over the volcano\'s heat.',quip:'Hot enough to cook a sausage. Or a revoke!'},
+  {n:'Southampton',home:1,scene:'harbour',pal:['#b9d6ee','#3b6e96','#8a8a8a'],fact:'Southampton is the port the Titanic sailed from in 1912.',quip:'Home and dry, {n}! Put the kettle on.'}]},
+ {name:'Norway & Northern Lights',emoji:'🌌',from:'London Tilbury',ports:[
+  {n:'Bergen',scene:'wharf',pal:['#a9cdee','#2e6f9e','#3c6e3a'],fact:'Bergen\'s colourful wooden wharf, Bryggen, is a UNESCO World Heritage Site.',quip:'Pretty houses, {n}. Prettier than my hand!'},
+  {n:'Geiranger',scene:'fjord',pal:['#bfe3ff','#2b6d8f','#3d6b45'],fact:'Geirangerfjord is famous for the Seven Sisters, seven waterfalls tumbling down the cliffs.',quip:'Seven sisters? I\'d settle for seven tricks, {n}!'},
+  {n:'Ålesund',scene:'wharf',pal:['#cfe4f7','#346f99','#5a7f4a'],fact:'Ålesund was rebuilt in Art Nouveau style after a great fire in 1904.',quip:'Rebuilt from ashes, like my bidding after a bottom!'},
+  {n:'Tromsø',scene:'aurora',pal:['#0b1640','#0e2a4a','#e8f1ff'],fact:'Tromsø, the "Gateway to the Arctic", is one of the best places in the world to see the Northern Lights.',quip:'Look up, {n}! The sky is doing a squeeze!'},
+  {n:'North Cape',scene:'aurora',pal:['#101a45','#0c2a46','#dfe9f7'],cliff:1,fact:'The North Cape cliff stands over 300 metres above the Barents Sea, near the top of Europe.',quip:'The top of Europe, and the top of the leaderboard!'},
+  {n:'Tilbury',home:1,scene:'harbour',pal:['#c6d8e8','#4a6f8e','#7a7a7a'],fact:'Queen Elizabeth I rallied her troops at Tilbury in 1588 as the Spanish Armada approached.',quip:'Home port! I have the heart and stomach of a bridge player!'}]},
+ {name:'Baltic capitals',emoji:'🏰',from:'Dover',ports:[
+  {n:'Copenhagen',scene:'wharf',pal:['#bfe0ff','#2f6f9f','#4d7a4a'],fact:'Copenhagen\'s Little Mermaid statue has watched over the harbour since 1913.',quip:'She\'s been waiting for a fourth since 1913!'},
+  {n:'Stockholm',scene:'city',pal:['#b5d9f5','#2d6a98','#c27a3a'],fact:'Stockholm is built on fourteen islands joined by more than fifty bridges.',quip:'Fifty bridges! But only one game of bridge that matters.'},
+  {n:'Helsinki',scene:'city',pal:['#c4e2f8','#2e6f9a','#e8e8e8'],dome:1,fact:'Helsinki\'s Suomenlinna sea fortress spreads across a group of islands just outside the harbour.',quip:'A fortress! Like my ♠A K Q J.'},
+  {n:'Tallinn',scene:'city',pal:['#bcdcf4','#2f6b97','#b0533a'],spires:1,fact:'Tallinn\'s Old Town is one of the best-preserved medieval towns in Europe.',quip:'Medieval walls. Older than Blackwood, even!'},
+  {n:'Riga',scene:'city',pal:['#c8e3f6','#356f99','#d9b36a'],spires:1,fact:'Riga has one of the largest collections of Art Nouveau buildings in the world.',quip:'Very elegant. Like a well-played endplay, {n}.'},
+  {n:'Dover',home:1,scene:'cliffs',pal:['#bfe0ff','#2a77a8','#f4f2ea'],fact:'The White Cliffs of Dover are made of chalk, built up from tiny sea creatures over millions of years.',quip:'The white cliffs! Home at last, {n}.'}]},
+ {name:'Mediterranean sunshine',emoji:'☀️',from:'Southampton',ports:[
+  {n:'Lisbon',scene:'city',pal:['#a8dcff','#2384c6','#e2b25a'],tram:1,fact:'Lisbon is built on seven hills, and its little yellow trams have rattled up them for more than a century.',quip:'Seven hills and seven no-trumps. Steady, {n}!'},
+  {n:'Gibraltar',scene:'rock',pal:['#9ed8ff','#1c7fc0','#b8a27a'],fact:'Gibraltar\'s Barbary macaques are the only wild monkeys living free in Europe.',quip:'Hold on to your scorecard, {n}. The monkeys love paper!'},
+  {n:'Málaga',scene:'city',pal:['#9fdcff','#1f86c8','#efe3c8'],fact:'Málaga is the birthplace of the painter Pablo Picasso.',quip:'Picasso had a blue period. I had a red-card period!'},
+  {n:'Palma',scene:'city',pal:['#a3dbff','#1c82c4','#d9c39a'],cathedral:1,fact:'Palma\'s great cathedral, La Seu, looks out over the harbour and has one of the largest rose windows in the world.',quip:'A cathedral by the sea. Perfect for a quiet prayer before a finesse!'},
+  {n:'Barcelona',scene:'city',pal:['#a6dcff','#1e85c6','#c79a5a'],spires:1,fact:'Barcelona\'s Sagrada Família has been under construction since 1882.',quip:'Still being built since 1882. Like some partnerships, {n}!'},
+  {n:'Southampton',home:1,scene:'harbour',pal:['#b9d6ee','#3b6e96','#8a8a8a'],fact:'Southampton\'s old town walls are among the most complete medieval town walls in England.',quip:'Welcome home, {n}! Same time tomorrow?'}]},
+ {name:'British Isles',emoji:'⛴️',from:'Liverpool',ports:[
+  {n:'Dublin',scene:'city',pal:['#b7d5ec','#3a6f95','#4f8a4a'],fact:'Trinity College in Dublin keeps the Book of Kells, more than 1,200 years old.',quip:'Older than my bidding system. Just!'},
+  {n:'Belfast',scene:'harbour',pal:['#bcd4e6','#3d6a8c','#e0b23a'],cranes:1,fact:'The Titanic was built in Belfast, at the Harland & Wolff shipyard.',quip:'Built in Belfast. Unsinkable, like your contract today!'},
+  {n:'Tobermory',scene:'wharf',pal:['#bcd9ef','#2f6a92','#3f6e40'],fact:'Tobermory, on the Isle of Mull, is famous for its brightly painted harbour houses.',quip:'Painted houses! Red suits on one side, black on the other.'},
+  {n:'Orkney',scene:'stones',pal:['#c9dcea','#3a6688','#6f8f4f'],fact:'Orkney\'s Skara Brae is a Stone Age village older than Stonehenge and the Pyramids.',quip:'Stone Age bridge players: they bid with pebbles!'},
+  {n:'Isles of Scilly',scene:'island',pal:['#a9e0ff','#1f8fc8','#4f9a4a'],fact:'The Isles of Scilly are so mild that subtropical plants thrive in the Tresco Abbey Garden.',quip:'Palm trees in Britain? Squawk! Pinch me!'},
+  {n:'Liverpool',home:1,scene:'harbour',pal:['#b7cde0','#3c6789','#7f7f7f'],liver:1,fact:'Liverpool\'s waterfront is crowned by the Royal Liver Building and its two Liver Birds.',quip:'Two Liver Birds, and one Captain Trumps. Home!'}]}
+];
+function routeFor(v){return ROUTES[((v&&v.id?v.id:1)-1)%ROUTES.length];}
+let ROUTE=ROUTES[0];
+const portAt=sq=>ROUTE.ports[PORT_AT.indexOf(sq)];
+
+/* ---- postcards: simple illustrated scenes drawn here (no outside pictures) ---- */
+function sceneSVG(p){
+  const [sky,sea,land]=p.pal,night=p.night||p.scene==='aurora';
+  let g='';
+  const sun=night?'':`<circle cx="430" cy="70" r="32" fill="#ffd54f"/><circle cx="430" cy="70" r="46" fill="#ffd54f" opacity=".25"/>`;
+  const stars=night?Array.from({length:40},(_,i)=>`<circle cx="${(i*97)%520}" cy="${(i*53)%150}" r="${i%3?1:1.8}" fill="#fff" opacity=".85"/>`).join(''):'';
+  const waves=`<path d="M0 232 Q30 224 60 232 T120 232 T180 232 T240 232 T300 232 T360 232 T420 232 T480 232 T540 232" stroke="#fff" stroke-opacity=".35" fill="none" stroke-width="2"/>`;
+  const ship=`<g transform="translate(70,205)"><path d="M0 18 L70 18 L60 32 L8 32 Z" fill="#fff"/><rect x="14" y="8" width="40" height="10" fill="#fff"/><rect x="24" y="0" width="10" height="8" fill="#c8aa5a"/><rect x="38" y="2" width="8" height="6" fill="#0a1628"/></g>`;
+  if(p.scene==='island'||p.scene==='volcano'||p.scene==='dunes'){
+    const peak=p.scene==='volcano'?`<path d="M150 200 L260 60 L290 60 L400 200 Z" fill="${land}"/>`+(p.snow?`<path d="M240 86 L260 60 L290 60 L310 86 L290 80 L275 92 L258 80 Z" fill="#fff"/>`:`<path d="M262 60 Q275 40 288 60" fill="none" stroke="#999" stroke-width="6" opacity=".6"/>`)
+      :p.scene==='dunes'?`<path d="M120 200 Q200 120 280 200 Q340 140 420 200 Z" fill="${land}"/>`
+      :`<path d="M120 200 Q200 90 300 120 Q360 135 420 200 Z" fill="${land}"/>`;
+    const palm=`<g transform="translate(420,140)"><path d="M10 60 Q14 30 8 0" stroke="#7a5230" stroke-width="7" fill="none"/><path d="M8 0 Q-30 -8 -40 10 M8 0 Q40 -12 52 8 M8 0 Q-10 -30 -26 -30 M8 0 Q30 -30 44 -24" stroke="#2f8a3a" stroke-width="8" fill="none" stroke-linecap="round"/></g>`;
+    g=peak+(p.scene!=='volcano'||!p.snow?palm:'');
+  }else if(p.scene==='fjord'){
+    g=`<path d="M0 200 L0 40 L90 20 L190 200 Z" fill="${land}"/><path d="M520 200 L520 30 L420 50 L330 200 Z" fill="${land}"/>`+
+      [120,140,160].map((x,i)=>`<path d="M${x-40+i*6} 60 q4 70 -2 140" stroke="#fff" stroke-width="3" opacity=".8" fill="none"/>`).join('')+
+      `<rect x="380" y="180" width="18" height="14" fill="#c0392b"/><path d="M378 180 L389 170 L400 180 Z" fill="#7a2018"/><rect x="404" y="184" width="14" height="10" fill="#f1c40f"/>`;
+  }else if(p.scene==='aurora'){
+    g=`<path d="M-20 90 Q120 20 260 80 T540 60" stroke="#3dff9a" stroke-width="26" fill="none" opacity=".45"/><path d="M-20 120 Q140 50 280 110 T540 90" stroke="#7affc8" stroke-width="14" fill="none" opacity=".35"/><path d="M40 60 Q200 0 360 50" stroke="#b18cff" stroke-width="10" fill="none" opacity=".3"/>`+
+      (p.cliff?`<path d="M300 200 L330 110 L520 100 L520 200 Z" fill="#2b3550"/><path d="M330 110 L520 100 L520 112 L332 120 Z" fill="${land}"/>`:`<path d="M0 200 L120 120 L220 200 Z M180 200 L320 100 L460 200 Z" fill="${land}" opacity=".9"/>`);
+  }else if(p.scene==='wharf'){
+    const cols=['#c0392b','#f1c40f','#e67e22','#ecf0f1','#2980b9','#27ae60','#8e44ad'];
+    g=`<path d="M0 120 Q120 70 260 100 T520 90 L520 200 L0 200 Z" fill="${land}"/>`+cols.map((c,i)=>`<rect x="${60+i*58}" y="${140-(i%2)*8}" width="50" height="${60+(i%2)*8}" fill="${c}"/><path d="M${57+i*58} ${140-(i%2)*8} L${85+i*58} ${112-(i%2)*8} L${113+i*58} ${140-(i%2)*8} Z" fill="#5a2a1a"/><rect x="${76+i*58}" y="${160}" width="12" height="14" fill="#fff" opacity=".8"/>`).join('');
+  }else if(p.scene==='city'){
+    const blds=[[30,110,'#e8d9c0'],[90,80,'#d9c2a0'],[150,130,'#efe3cc'],[215,95,land],[280,120,'#e2cfae'],[345,85,'#d8c6a8'],[410,115,'#efe0c4']];
+    g=blds.map(([x,h,c])=>`<rect x="${x}" y="${200-h}" width="58" height="${h}" fill="${c}"/>`+Array.from({length:Math.floor(h/24)},(_,r)=>`<rect x="${x+10}" y="${200-h+10+r*24}" width="10" height="10" fill="#3b4a5a" opacity=".5"/><rect x="${x+36}" y="${200-h+10+r*24}" width="10" height="10" fill="#3b4a5a" opacity=".5"/>`).join('')).join('');
+    if(p.spires)g+=`<path d="M235 105 L244 40 L253 105 Z" fill="${land}"/><path d="M360 115 L367 70 L374 115 Z" fill="#5a6a7a"/>`;
+    if(p.dome)g+=`<rect x="226" y="90" width="38" height="20" fill="#fff"/><path d="M222 92 Q245 40 268 92 Z" fill="#2e8b57"/>`;
+    if(p.cathedral)g+=`<rect x="180" y="80" width="150" height="120" fill="#d6bf8f"/><circle cx="255" cy="125" r="18" fill="#7a5a2a" opacity=".6"/>`+[185,215,295,320].map(x=>`<path d="M${x} 80 L${x+5} 50 L${x+10} 80 Z" fill="#c9ae78"/>`).join('');
+    if(p.tram)g+=`<rect x="300" y="176" width="70" height="26" rx="5" fill="#f2c200"/><rect x="306" y="181" width="14" height="10" fill="#fff"/><rect x="326" y="181" width="14" height="10" fill="#fff"/><rect x="346" y="181" width="14" height="10" fill="#fff"/>`;
+  }else if(p.scene==='rock'){
+    g=`<path d="M120 200 L190 120 L300 50 L330 60 L420 200 Z" fill="${land}"/><path d="M300 50 L330 60 L320 90 Z" fill="#8f7a55"/><text x="380" y="190" font-size="40">🐒</text>`;
+  }else if(p.scene==='cliffs'){
+    g=`<path d="M0 120 L300 110 L330 200 L0 200 Z" fill="${land}"/><path d="M0 110 L300 102 L300 114 L0 122 Z" fill="#4f9a4a"/><rect x="420" y="120" width="16" height="70" fill="#fff"/><rect x="420" y="140" width="16" height="10" fill="#c0392b"/><path d="M414 120 L428 104 L442 120 Z" fill="#c0392b"/>`;
+  }else if(p.scene==='stones'){
+    g=`<path d="M0 150 Q260 110 520 150 L520 200 L0 200 Z" fill="${land}"/>`+[90,150,210,330,390].map((x,i)=>`<rect x="${x}" y="${100+(i%2)*10}" width="22" height="${60-(i%2)*10}" rx="4" fill="#8a8a8a"/>`).join('');
+  }else{ // harbour
+    g=`<rect x="0" y="150" width="520" height="50" fill="${land}"/>`+[40,120,200].map((x,i)=>`<rect x="${x}" y="${100+i*10}" width="60" height="${50-i*10}" fill="#d0d4d8"/>`).join('')+
+      (p.cranes?[300,370].map(x=>`<path d="M${x} 150 L${x} 60 L${x+60} 60" stroke="#e0b23a" stroke-width="8" fill="none"/>`).join(''):'')+
+      (p.liver?`<rect x="300" y="70" width="70" height="80" fill="#c9c2b0"/><rect x="315" y="45" width="12" height="25" fill="#bfb8a6"/><rect x="343" y="45" width="12" height="25" fill="#bfb8a6"/><text x="309" y="44" font-size="18">🐦</text><text x="337" y="44" font-size="18">🐦</text>`:'')+
+      `<rect x="420" y="120" width="12" height="30" fill="#fff"/><path d="M416 120 L426 108 L436 120 Z" fill="#c0392b"/>`;
+  }
+  return `<svg viewBox="0 0 520 260" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;border-radius:8px">
+    <defs><linearGradient id="pcsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="${night?'#24346a':'#ffffff'}" stop-opacity="${night?1:.6}"/></linearGradient></defs>
+    <rect width="520" height="260" fill="url(#pcsky)"/>${stars}${sun}${g}
+    <rect y="200" width="520" height="60" fill="${sea}"/>${waves}${ship}
+    <text x="20" y="38" font-family="Georgia,serif" font-style="italic" font-size="20" fill="${night?'#fff':'#0a1628'}">Greetings from</text>
+    <text x="20" y="74" font-family="Georgia,serif" font-weight="900" font-size="38" fill="${night?'#ffd54f':'#c0392b'}" stroke="#fff" stroke-width="1.2">${p.n.toUpperCase()}</text>
+    <g transform="translate(452,190)"><rect width="54" height="58" fill="#fff" stroke="#c8aa5a" stroke-width="3" stroke-dasharray="4 3"/><text x="27" y="36" font-size="26" text-anchor="middle">${ROUTE.emoji}</text></g>
+  </svg>`;
+}
+function showPostcard(sq){
+  return new Promise(res=>{
+    const p=portAt(sq);if(!p){res();return;}
+    st.visited[sq]=1;
+    const k=Object.keys(st.visited).length,quip=p.quip.replace(/\{n\}/g,playerName()||'shipmate');
+    const ov=document.getElementById('pcOv');
+    ov.innerHTML=`<div class="pc-card"><div class="pc-head">${p.home?'⚓ Home port':'🛳️ Port of call '+(PORT_AT.indexOf(sq)+1)+' of 5'}</div>${sceneSVG(p)}
+      <div class="pc-fact"><b>${p.n}.</b> ${p.fact}</div><div class="pc-quip">🦜 “${quip}”</div>
+      <button class="btn" id="pcBtn">${p.home?'Step ashore ▶':'Back to the bridge table ▶'}</button></div>`;
+    ov.classList.add('on');sfx('horn');speak((p.home?'Home! Welcome back to ':'Welcome to ')+p.n+'! '+quip);
+    document.getElementById('pcBtn').onclick=()=>{ov.classList.remove('on');res();};
+    drawBoard();
+  });
+}
+async function checkPorts(){
+  for(const sq of PORT_AT){if(st.pos>=sq&&!st.visited[sq]&&sq<SIZE)await showPostcard(sq);}
+}
+function introHtml(){
+  const R=ROUTE,list=R.ports.slice(0,5).map(p=>p.n).join(', ');
+  return `<div class="qtext">${R.emoji} Today's cruise: ${R.name}</div>
+  <div class="say">All aboard, ${playerName()||'shipmate'}! Today we sail from <b>${R.from}</b> to <b>${list}</b>, and home again to <b>${R.ports[5].n}</b>.</div>
+  <div class="why" style="line-height:1.6"><b>How it works</b><br>
+   🃏 A bridge hand is played out on the table, from the first bid to the last trick. Captain Trumps stops now and then to ask you a question.<br>
+   ✅ Every <b>right answer</b> sails your ship ⛵ one mile further along the route.<br>
+   🛳️ Reach a <b>port of call</b> (every 5 miles) and you collect its picture postcard.<br>
+   💨 Land on a <b>fair wind</b> and it blows you ahead. ⛈️ A <b>wrong answer</b> brings a storm that blows you back two miles.<br>
+   ⚓ Answer every question right and you sail all the way home!</div>
+  <div class="row"><button class="btn" onclick="setSail()">Set sail ▶</button></div>`;
+}
 
 /* ============ FLOW ============ */
 const qTotal=()=>DEAL.script.filter(x=>x.q||x.auto).length;
 const Q=it=>(st.level==='hard'&&it.hard)?it.hard:it;
 const NAME={N:'North (partner)',E:'East',S:'South (you)',W:'West'};
-const cardTxt=c=>`<span class="${isRed(c[0])?'red':''}">${SYM[c[0]]}</span>${rk(c[1])}`;
+const cardTxt=c=>SYM[c[0]]+rk(c[1]).trim();
+const SUITW={S:'spades',H:'hearts',D:'diamonds',C:'clubs'},RANKW={A:'ace',K:'king',Q:'queen',J:'jack',T:'ten',9:'nine',8:'eight',7:'seven',6:'six',5:'five',4:'four',3:'three',2:'two'};
+const cardName=c=>RANKW[c[1]]+' of '+SUITW[c[0]];
+const cardFull=c=>`${cardTxt(c)} (${cardName(c)})`;
+// every suit symbol in a piece of text is drawn larger, and red for hearts and diamonds
+function fmt(t){return String(t).replace(/([♠♥♦♣])\uFE0E?/g,(m,x)=>`<span class="su${x==='♥'||x==='♦'?' r':''}">${x}\uFE0E</span>`);}
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 function numOpts(n){let o=n<=0?[0,1,2,3]:n===1?[0,1,2,3]:[n-1,n,n+1,n+2];return {opts:o.map(String),a:o.indexOf(n)};}
 
@@ -435,7 +725,7 @@ function autoQ(kind){
     const pt=done.filter(p=>p.c[0]===T).length;
     let vis=0;for(const s of 'NESW')if(st.shown[s])vis+=st.hands[s].filter(c=>c[0]===T).length;
     const n=13-pt-vis,o=numOpts(n);
-    return {q:`Count the trumps: how many ${cardTxt(T+' ').trim()} are still out in the hidden hands (not yet played, and not in your hand or dummy)?`,opts:o.opts,a:o.a,
+    return {q:`Count the trumps: how many ${SYM[T]} (${SUITW[T]}) are still out in the hidden hands (not yet played, and not in your hand or dummy)?`,opts:o.opts,a:o.a,
       why:`There are 13 trumps. <b>${pt}</b> have been played and <b>${vis}</b> are in your hand and dummy, so 13 − ${pt} − ${vis} = <b>${n}</b>.`};
   }
   const hidden=[...'NESW'].filter(s=>!st.shown[s]);
@@ -450,7 +740,7 @@ function autoQ(kind){
     if(suits.length){
       const su=pick(suits),n=by[su],o=numOpts(n);st.lastAuto='count';
       const list=done.filter(p=>p.c[0]===su).map(p=>cardTxt(p.c)).join(', ');
-      return {q:`Memory test: how many ${cardTxt(su+' ').trim()} have been played so far?`,opts:o.opts,a:o.a,why:`<b>${n}</b> have gone: ${list}.`};
+      return {q:`Memory test: how many ${SYM[su]} (${SUITW[su]}) have been played so far?`,opts:o.opts,a:o.a,why:`<b>${n}</b> have gone: ${list}.`};
     }
     k='who';
   }
@@ -459,27 +749,28 @@ function autoQ(kind){
     const useOut=out.length&&(Math.random()<0.5||!fresh.length);
     if(useOut){
       const pool=out.filter(high);const c=pick(pool.length?pool:out);st.used[c]=1;st.lastAuto='played';
-      return {q:`Memory test: has the ${cardTxt(c)} been played yet?`,opts:['Yes, it has been played','No, it is still out'],a:1,
+      return {q:`Memory test: has the ${cardFull(c)} been played yet?`,opts:['Yes, it has been played','No, it is still out'],a:1,
         why:`<b>No.</b> The ${cardTxt(c)} has not appeared yet, so it is still in one of the hidden hands.`};
     }
     if(fresh.length){
       const pool=fresh.filter(p=>high(p.c));const p=pick(pool.length?pool:fresh);st.used[p.c]=1;st.lastAuto='played';
-      return {q:`Memory test: has the ${cardTxt(p.c)} been played yet?`,opts:['Yes, it has been played','No, it is still out'],a:0,
+      return {q:`Memory test: has the ${cardFull(p.c)} been played yet?`,opts:['Yes, it has been played','No, it is still out'],a:0,
         why:`<b>Yes.</b> ${NAME[p.s]} played it at trick ${p.t}.`};
     }
   }
   // who played it?
   const pool0=fresh.length?fresh:done;const pool=pool0.filter(p=>high(p.c));const p=pick(pool.length?pool:pool0);
   st.used[p.c]=1;st.lastAuto='who';
-  return {q:`Memory test: who played the ${cardTxt(p.c)}?`,opts:['North (partner)','East','South (you)','West'],a:'NESW'.indexOf(p.s),
+  return {q:`Memory test: who played the ${cardFull(p.c)}?`,opts:['North (partner)','East','South (you)','West'],a:'NESW'.indexOf(p.s),
     why:`<b>${NAME[p.s]}</b> played it at trick ${p.t}.`};
 }
 
 function showQuestion(qq){
-  st.answered=false;st.cur=qq;
-  document.getElementById('panel').innerHTML=`<div class="qcount">Question ${st.asked+1} of ${qTotal()} · ${st.level==='hard'?'Captain':'Deck hand'}</div><div class="qtext">${qq.q}</div>`+
-    qq.opts.map((o,k)=>`<button class="opt" onclick="answer(${k})">${o}</button>`).join('')+'<div id="after"></div>';
-  say(st.asked===0?'Think it through, then pick an answer.':(qq.q.startsWith('Memory')?'No peeking! What do you remember?':'Your answer, shipmate?'));
+  st.answered=false;st.cur=qq;st.memQ=/^Memory/.test(qq.q);
+  document.getElementById('panel').innerHTML=`<div class="qcount">Question ${st.asked+1} of ${qTotal()} · ${st.level==='hard'?'Captain':'Deck hand'}</div><div class="qtext">${fmt(qq.q)}</div>`+
+    qq.opts.map((o,k)=>`<button class="opt" onclick="answer(${k})">${fmt(o)}</button>`).join('')+'<div id="after"></div>';
+  say(st.asked===0?'Think it through, then pick an answer.':(qq.q.startsWith('Memory')?'No peeking! What do you remember?':'Your answer, '+(playerName()||'shipmate')+'?'));
+  if(readQs)speak(qq.q+' '+qq.opts.map((o,k)=>(k?', ':'')+o).join(''));
 }
 function step(){
   const it=DEAL.script[st.i];
@@ -488,6 +779,7 @@ function step(){
   if(it.bids){it.bids.forEach(([s,c])=>st.calls.push(c));st.newCalls=it.bids.length;}
   if(it.show)it.show.forEach(s=>st.shown[s]=true);
   if(it.play){
+    it.play.forEach((_,i)=>setTimeout(()=>sfx('card'),i*500+250));
     if(st.trick.length===4)st.trick=[];
     it.play.forEach(([seat,c])=>{st.hands[seat]=st.hands[seat].filter(x=>x!==c);st.trick.push([seat,c]);st.played.push({s:seat,c,t:st.tricksDone+1});});
   }
@@ -495,7 +787,7 @@ function step(){
   else if(it.auto)showQuestion(autoQ(it.auto));
   else if(it.end)finish(it);
   else{
-    panel.innerHTML=`<div class="say">${it.say||''}</div><div class="row"><button class="btn" id="nextBtn" onclick="next()">Next ▶</button></div>`;
+    panel.innerHTML=`<div class="say">${fmt(it.say||'')}</div><div class="row"><button class="btn" id="nextBtn" onclick="next()">Next ▶</button></div>`;
     say(pick(PARROT.next));
   }
   drawTable();drawAuction();drawBoard();
@@ -504,7 +796,8 @@ function step(){
 function finish(it){
   st.trick=[];
   const QT=qTotal(),perfect=st.right===QT;
-  if(perfect&&st.pos<SIZE){const f=st.pos;st.pos=SIZE;moveBoat(f,SIZE,'up').then(()=>burst(SIZE,'🎉'));}
+  if(perfect&&st.pos<SIZE){const f=st.pos;st.pos=SIZE;moveBoat(f,SIZE,'up').then(()=>{burst(SIZE,'🎉');showPostcard(SIZE);});}
+  else if(st.pos>=SIZE&&!st.visited[SIZE])setTimeout(()=>showPostcard(SIZE),600);
   else if(st.pos>=SIZE)burst(SIZE,'🎉');
   const best=+(localStorage.getItem(bestKey())||0);
   let msg='';
@@ -515,12 +808,14 @@ function finish(it){
     localStorage.setItem('bas-bg-days',JSON.stringify(r));
     const k=streak();daily=isMember()?`<br>🔥 Daily streak: <b>${k} day${k===1?'':'s'}</b>. A new voyage sets sail tomorrow.`:'<br>A new voyage sets sail tomorrow.';
   }
-  document.getElementById('panel').innerHTML=`<div class="say">${it.say}</div><div class="why">You answered <b>${st.right} of ${QT}</b> correctly and reached square <b>${st.pos}</b> of ${SIZE}.${msg}<br>${st.pos>=SIZE?'⚓ You made it to port. Splendid seamanship!':'Get every answer right to sail into port.'}${daily}</div>${isMember()?'':joinLine()}<div class="row"><button class="btn ghost" onclick="chooseLevel()">Home</button><button class="btn" onclick="restart()">Play again</button></div>`;
-  say(st.pos>=SIZE?'Squawk! Into port! What a crew!':'Squawk! Good voyage. Same time tomorrow?');
+  document.getElementById('panel').innerHTML=`<div class="say">${fmt(it.say)}</div><div class="why">You answered <b>${st.right} of ${QT}</b> correctly, sailed <b>${st.pos} miles</b> of ${SIZE} and collected <b>${Object.keys(st.visited).length} postcard${Object.keys(st.visited).length===1?'':'s'}</b>.${msg}<br>${st.pos>=SIZE?'⚓ Home port! Splendid seamanship!':'Get every answer right to sail all the way home.'}${daily}</div><div class="why" style="background:#e8f4ff">🛳️ <b>Fancy the real thing?</b> Ambassador and Fred Olsen sail routes like today's, and some sailings have bridge on board.<br><a href="https://bridgescorer.com/book-a-cruise/?utm_source=braingym&utm_medium=app&utm_campaign=${encodeURIComponent(ROUTE.name)}" target="_blank" rel="noopener" style="font-weight:800;color:#0a5a9a">See this month's bridge cruise deals →</a></div>${isMember()?'':joinLine()}<div class="row"><button class="btn ghost" onclick="chooseLevel()">Home</button><button class="btn" onclick="restart()">Play again</button></div>`;
+  const nm2=playerName()||'shipmate';
+  if(st.pos>=SIZE){say('Squawk! Into port! What a crew, '+nm2+'!',false,true);sfx('fanfare');confetti(60);marquee('⚓ INTO PORT! ⚓','big');}
+  else{const l=st.right>=QT-2?'So close to port, '+nm2+'! Same time tomorrow?':st.right>=QT/2?'Good voyage, '+nm2+'. Your brain has had a workout!':'Ha ha! Stormy seas today. Try again tomorrow, '+nm2+'!';say(l,false,true);}
   drawBoard();
 }
 function next(){
-  if(st.trick.length===4)st.trick=[];st.newPlay=0;
+  if(st.trick.length===4)st.trick=[];st.newPlay=0;st.memQ=false;
   st.i++;step();if(MODE==='top')window.scrollTo({top:document.getElementById('table').offsetTop-80,behavior:'smooth'});
 }
 async function answer(k){
@@ -532,16 +827,25 @@ async function answer(k){
   btns[it.a].classList.add('right');
   const ok=k===it.a;
   if(!ok)btns[k].classList.add('wrong');
-  document.getElementById('after').innerHTML=`<div class="why">${ok?'✅ <b>Right!</b> ':'❌ <b>Not quite.</b> '}${it.why}</div><div class="row"><button class="btn" onclick="next()">Next ▶</button></div>`;
+  drawTable();
+  document.getElementById('after').innerHTML=`<div class="why">${ok?'✅ <b>Right!</b> ':'❌ <b>Not quite.</b> '}${fmt(it.why)}</div><div class="row"><button class="btn" onclick="next()">Next ▶</button></div>`;
   const from=st.pos;
   if(ok){
-    st.right++;st.pos=Math.min(SIZE,st.pos+1);say(pick(PARROT.right));
+    st.right++;st.run=(st.run||0)+1;st.pos=Math.min(SIZE,st.pos+1);
+    const nm=(playerName()||'shipmate').toUpperCase();
+    let line=pick(PARROT.right),big=pickRaw(['WELL DONE, '+nm+'!','SPOT ON!','BRILLIANT!','CORRECT!','SUPERB, '+nm+'!']),kind='good';
+    if(st.run===3){line=pick(PARROT.run3);big='HAT-TRICK!';kind='big';}
+    else if(st.run===5){line=pick(PARROT.run5);big='FIVE IN A ROW!';kind='big';}
+    else if(st.run===8){line=pick(PARROT.run8);big='EIGHT IN A ROW!!';kind='big';}
+    say(line,false,true);marquee('⭐ '+big+' ⭐',kind);sfx(kind==='big'?'run':'right');
     drawBoard();await moveBoat(from,st.pos,'up');
-    if(LADDERS[st.pos]){const a=st.pos;st.pos=LADDERS[a];say(pick(PARROT.ladder));drawBoard();await moveBoat(a,st.pos,'ladder');}
+    if(LADDERS[st.pos]){const a=st.pos;st.pos=LADDERS[a];say(pick(PARROT.ladder),false,true);sfx('ladder');marquee('💨 FAIR WINDS! 💨','big');drawBoard();await moveBoat(a,st.pos,'ladder');}
   }else{
-    st.pos=Math.max(1,st.pos-SLIDE);say(pick(PARROT.wrong),true);
+    st.run=0;st.pos=Math.max(1,st.pos-SLIDE);say(pick(PARROT.wrong),true,true);
+    marquee(pickRaw(['OH DEAR, OH DEAR!','NEARLY RIGHT!','SO CLOSE!','OOPS!','⛈️ STORM AHEAD! ⛈️']),'bad');sfx('wrong');setTimeout(()=>sfx('serpent'),1100);
     drawBoard();if(st.pos!==from)await moveBoat(from,st.pos,'slide');
   }
+  await checkPorts();
 }
 let pickIdx=null;
 /* ---- members: streak and past voyages (code from the Bridge at Sea welcome email) ---- */
@@ -569,30 +873,35 @@ const joinLine=()=>`<div class="why">🔒 <b>Members</b> keep their 🔥 daily s
 function chooseLevel(idx){
   const ti=todayIdx();
   if(idx===undefined||idx===null||!isMember())idx=ti;
-  pickIdx=idx;DEAL=VOY[idx];
+  pickIdx=idx;DEAL=VOY[idx];ROUTE=routeFor(DEAL);
   st=fresh();buildBoard();drawTable();drawAuction();drawBoard();
   const isToday=idx===ti,r=records()[dayStr(dayNum())],k=streak();
   document.getElementById('dealTitle').textContent=DEAL.title+(isToday?" · Today's voyage":' · Practice');
-  say(isToday?'Ahoy! Here is today\'s voyage, shipmate.':'Practice voyage. Pick your level!');
+  say(isToday?'Ahoy, '+(playerName()||'shipmate')+'! Here is today\'s voyage.':'Practice voyage. Pick your level!');
   const dt=new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});
-  let top=isToday?`<div class="say"><b>${dt}</b><br>Today: <b>${DEAL.title.replace(/^Voyage \d+: /,'')}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span></div>`
-                 :`<div class="say">Practice: <b>${DEAL.title}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span><br><span style="color:#9fb6d6">Practice voyages don't count towards your daily streak.</span></div>`;
+  const nameBox=`<div class="namebox">What shall the Captain call you? <input id="pname" maxlength="20" placeholder="Your first name" value="${playerName().replace(/"/g,'')}" onchange="setName(this.value)" oninput="setName(this.value)"></div>`;
+  let top=nameBox+(isToday?`<div class="say"><b>${dt}</b><br>Today: <b>${DEAL.title.replace(/^Voyage \d+: /,'')}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span></div>`
+                 :`<div class="say">Practice: <b>${DEAL.title}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span><br><span style="color:#9fb6d6">Practice voyages don't count towards your daily streak.</span></div>`);
   if(k&&isMember())top+=`<div class="say">🔥 Daily streak: <b>${k} day${k===1?'':'s'}</b></div>`;
-  if(isToday&&r)top+=`<div class="why">Today's score is in: <b>${r.right} of ${r.total}</b>, square ${r.pos}. Play again for practice, or come back tomorrow for a new voyage.</div>`;
+  if(isToday&&r)top+=`<div class="why">Today's score is in: <b>${r.right} of ${r.total}</b>, mile ${r.pos}. Play again for practice, or come back tomorrow for a new voyage.</div>`;
   const be=localStorage.getItem('bas-bg-best-'+DEAL.id+'-easy'),bh=localStorage.getItem('bas-bg-best-'+DEAL.id+'-hard');
   const opts=VOY.map((v,i)=>`<option value="${i}" ${i===idx?'selected':''}>${v.title}${i===ti?' (today)':''}</option>`).join('');
   document.getElementById('panel').innerHTML=top+`<div class="qtext">Choose your level</div><div class="levels">
-   <button class="lvl" onclick="go('easy')"><b>⚓ Deck hand</b><span>The basics: what each bid means, the lead, counting trumps and memory tests.</span><small>${be?'Your best: square '+be+' of 30':''}</small></button>
-   <button class="lvl" onclick="go('hard')"><b>🧭 Captain</b><span>Harder: which hands are ruled out, exact counts, odds and tougher memory tests.</span><small>${bh?'Your best: square '+bh+' of 30':''}</small></button></div>
+   <button class="lvl" onclick="go('easy')"><b>⚓ Deck hand</b><span>The basics: what each bid means, the lead, counting trumps and memory tests.</span><small>${be?'Your best: mile '+be+' of 30':''}</small></button>
+   <button class="lvl" onclick="go('hard')"><b>🧭 Captain</b><span>Harder: which hands are ruled out, exact counts, odds and tougher memory tests.</span><small>${bh?'Your best: mile '+bh+' of 30':''}</small></button></div>
+   <div class="toggles"><label><input type="checkbox" ${soundOn?'checked':''} onchange="if(this.checked!==soundOn)toggleSound()"> Sound and the Captain's voice</label><label><input type="checkbox" ${readQs?'checked':''} onchange="setReadQs(this.checked)"> Read the questions aloud</label></div>
    `+(isMember()?`<div style="margin-top:14px;font-size:15px;color:#dbe4ee">Practise another voyage:<br><select id="vsel" onchange="chooseLevel(+this.value)" style="margin-top:6px;width:100%;font-size:16px;padding:9px;border-radius:8px">${opts}</select></div>`:`<div style="margin-top:12px">${joinLine()}</div>`);
 }
+function setSail(){sfx('horn');speak('Anchors aweigh! Let us set sail!');step();}
 function go(level){
-  st=fresh();st.level=level;
+  st=fresh();st.level=level;st.run=0;ROUTE=routeFor(DEAL);
+  if(soundOn){sfx('right');setTimeout(()=>speak('Ahoy, '+(playerName()||'shipmate')+'! Let us set sail!'),250);}
   st.daily=(pickIdx===todayIdx())&&!records()[dayStr(dayNum())];
-  buildBoard();step();
+  buildBoard();drawBoard();document.getElementById('panel').innerHTML=introHtml();say('All aboard, '+(playerName()||'shipmate')+'! Read how it works, then set sail.');
 }
 function restart(){go(st.level);}
 
+document.getElementById('sndBtn').textContent=soundOn?'🔊':'🔇';
 chooseLevel();
 fetch('voyages.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.voyages&&d.voyages.length){VOY=d.voyages;chooseLevel();}}).catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
