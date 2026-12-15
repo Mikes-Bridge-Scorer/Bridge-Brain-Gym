@@ -154,7 +154,7 @@ body{font-size:20px}
 /* bidding cards in front of each player (like DigiBid) */
 .bids{display:flex;justify-content:center;margin:5px 0 2px;min-height:0}
 .bidc{width:42px;height:52px;border-radius:7px;background:#fff;color:#111;font-weight:800;font-size:19px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;box-shadow:1px 2px 3px #0006;border:1px solid #999;flex:none}
-.bidc+.bidc{margin-left:-14px}
+.bidc+.bidc{margin-left:-4px}
 .bidc .su{font-size:24px;margin-top:2px}
 .bidc.pass{background:#2e7d32;color:#fff;font-size:13px;letter-spacing:.5px}
 .bidc.dbl{background:#c62828;color:#fff;font-size:22px}
@@ -211,6 +211,16 @@ body{font-size:20px}
   -webkit-text-stroke:2px #0a1628;paint-order:stroke fill;text-shadow:3px 4px 0 #0a1628}
 .ticker span.good{color:#f5d76e}.ticker span.bad{color:#ff8a80}.ticker span.big{color:#8ef0a4}
 .marq{display:none}
+.panel:empty{display:none}
+.opts{display:grid;gap:8px;margin-bottom:8px}
+.opts .opt{margin:0}
+.opts.short .opt{text-align:center;padding:12px 8px}
+.barrow{display:flex;align-items:center;gap:12px}
+.barleft{flex:1;min-width:0}
+.bartext{color:#111;font-size:19px;line-height:1.45;padding:4px 4px 2px}
+.bartext .su:not(.r){color:#111}
+#auction .btn{flex:none;padding:13px 22px;font-size:19px}
+#auction{padding:8px 10px}
 </style>
 <link rel="stylesheet" href="cards.css">
 </head>
@@ -572,12 +582,18 @@ function contractText(){
   let decl=side;for(let k=0;k<st.calls.length;k++){const s2=callSeat(k);if(pair.includes(s2)&&st.calls[k].slice(1)===den&&/^[1-7]/.test(st.calls[k])){decl=s2;break;}}
   return `<b>Contract: ${fmt(c)} by ${NAME[decl].replace(' (partner)','').replace(' (you)','')}</b><br><span style="color:#555">Bidding: `+st.calls.map((x,k)=>callSeat(k)+' '+fmt(x)).join(' · ')+'</span>';
 }
+function renderBar(){
+  const a=document.getElementById('auction');if(!a||!st)return;
+  const con=(st.played.length&&st.calls.length)?`<div class="contract">${contractText()}</div>`:'';
+  const txt=st.barText?`<div class="bartext">${st.barText}</div>`:'';
+  if(!con&&!txt&&!st.barNext){a.style.display='none';return;}
+  a.style.display='';
+  a.innerHTML=`<div class="barrow"><div class="barleft">${txt}${con}</div>${st.barNext?'<button class="btn" id="nextBtn" onclick="next()">Next ▶</button>':''}</div>`;
+}
 function drawAuction(){
   const a=document.getElementById('auction');
   // during the bidding the cards sit in front of each player; once play starts, a short reminder of the contract
-  if(!st.played.length||!st.calls.length){a.style.display='none';return;}
-  a.style.display='';a.innerHTML=`<div class="contract">${contractText()}</div>`;
-  return;
+  renderBar();return;
   const order=['W','N','E','S'];
   let rows=[],cur=[];
   const pad=order.indexOf(DEAL.dealer||'W');for(let j=0;j<pad;j++)cur.push(null);
@@ -798,10 +814,17 @@ function autoQ(kind){
     why:`<b>${NAME[p.s]}</b> played it at trick ${p.t}.`};
 }
 
+// short answers sit side by side (4 across for numbers, 2 across for short phrases) so the page needs less scrolling
+function optsHtml(opts){
+  const len=Math.max(...opts.map(o=>String(o).replace(/<[^>]+>/g,'').length));
+  const cols=len<=6?Math.min(opts.length,4):len<=28?2:1;
+  return `<div class="opts${cols>1?' short':''}" style="grid-template-columns:repeat(${cols},1fr)">`+
+    opts.map((o,k)=>`<button class="opt" onclick="answer(${k})">${fmt(o)}</button>`).join('')+'</div>';
+}
 function showQuestion(qq){
-  st.answered=false;st.cur=qq;st.memQ=/^Memory/.test(qq.q);
+  st.answered=false;st.cur=qq;st.memQ=/^Memory/.test(qq.q);st.barText='';st.barNext=false;renderBar();
   document.getElementById('panel').innerHTML=`<div class="qcount">Question ${st.asked+1} of ${qTotal()} · ${st.level==='hard'?'Captain':'Deck hand'}</div><div class="qtext">${fmt(qq.q)}</div>`+
-    qq.opts.map((o,k)=>`<button class="opt" onclick="answer(${k})">${fmt(o)}</button>`).join('')+'<div id="after"></div>';
+    optsHtml(qq.opts)+'<div id="after"></div>';
   say(st.asked===0?'Think it through, then pick an answer.':(qq.q.startsWith('Memory')?'No peeking! What do you remember?':'Your answer, '+(playerName()||'shipmate')+'?'));
   if(false)speak(qq.q+' '+qq.opts.map((o,k)=>(k?', ':'')+o).join(''));
 }
@@ -820,13 +843,14 @@ function step(){
   else if(it.auto)showQuestion(autoQ(it.auto));
   else if(it.end)finish(it);
   else{
-    panel.innerHTML=`<div class="say">${fmt(it.say||'')}</div><div class="row"><button class="btn" id="nextBtn" onclick="next()">Next ▶</button></div>`;
+    st.barText=fmt(it.say||'');st.barNext=true;panel.innerHTML='';
     say(pick(PARROT.next));
   }
   drawTable();drawAuction();drawBoard();
   if(it.trick){st.won[(it.trick==='N'||it.trick==='S')?'NS':'EW']++;st.tricksDone++;drawTable();}
 }
 function finish(it){
+  st.barText='';st.barNext=false;
   st.trick=[];
   const QT=qTotal(),perfect=st.right===QT;
   if(perfect&&st.pos<SIZE){const f=st.pos;st.pos=SIZE;moveBoat(f,SIZE,'up').then(()=>{burst(SIZE,'🎉');showPostcard(SIZE);});}
@@ -843,11 +867,12 @@ function finish(it){
   }
   document.getElementById('panel').innerHTML=`<div class="say">${fmt(it.say)}</div><div class="why">You answered <b>${st.right} of ${QT}</b> correctly, sailed <b>${st.pos} miles</b> of ${SIZE} and collected <b>${Object.keys(st.visited).length} postcard${Object.keys(st.visited).length===1?'':'s'}</b>.${msg}<br>${st.pos>=SIZE?'⚓ Home port! Splendid seamanship!':'Get every answer right to sail all the way home.'}${daily}</div><div class="why" style="background:#e8f4ff">🛳️ <b>Fancy the real thing?</b> Ambassador and Fred Olsen sail routes like today's, and some sailings have bridge on board.<br><a href="https://bridgescorer.com/book-a-cruise/?utm_source=braingym&utm_medium=app&utm_campaign=${encodeURIComponent(ROUTE.name)}" target="_blank" rel="noopener" style="font-weight:800;color:#0a5a9a">See this month's bridge cruise deals →</a></div>${isMember()?'':joinLine()}<div class="row"><button class="btn ghost" onclick="chooseLevel()">Home</button><button class="btn" onclick="restart()">Play again</button></div>`;
   const nm2=playerName()||'shipmate';
-  if(st.pos>=SIZE){say('Squawk! Into port! What a crew, '+nm2+'!',false,true);sfx('fanfare');confetti(60);marquee('⚓ INTO PORT! ⚓','big');}
-  else{const l=st.right>=QT-2?'So close to port, '+nm2+'! Same time tomorrow?':st.right>=QT/2?'Good voyage, '+nm2+'. Your brain has had a workout!':'Ha ha! Stormy seas today. Try again tomorrow, '+nm2+'!';say(l,false,true);}
+  if(st.pos>=SIZE){sfx('fanfare');confetti(60);ticker('⚓ HOME PORT','big');}
+
   drawBoard();
 }
 function next(){
+  st.barText='';st.barNext=false;
   if(st.trick.length===4)st.trick=[];st.newPlay=0;st.memQ=false;
   st.i++;step();if(MODE==='top')window.scrollTo({top:document.getElementById('table').offsetTop-80,behavior:'smooth'});
 }
@@ -861,7 +886,8 @@ async function answer(k){
   const ok=k===it.a;
   if(!ok)btns[k].classList.add('wrong');
   drawTable();
-  document.getElementById('after').innerHTML=`<div class="why">${ok?'✅ <b>Right!</b> ':'❌ <b>Not quite.</b> '}${fmt(it.why)}</div><div class="row"><button class="btn" onclick="next()">Next ▶</button></div>`;
+  document.getElementById('after').innerHTML=`<div class="why">${ok?'✅ <b>Correct.</b> ':'❌ <b>Wrong.</b> '}${fmt(it.why)}</div>`;
+  st.barNext=true;renderBar();
   const from=st.pos;
   if(ok){
     st.right++;st.run=(st.run||0)+1;st.pos=Math.min(SIZE,st.pos+1);
@@ -870,12 +896,12 @@ async function answer(k){
     if(st.run===3){line=pick(PARROT.run3);big='HAT-TRICK!';kind='big';}
     else if(st.run===5){line=pick(PARROT.run5);big='FIVE IN A ROW!';kind='big';}
     else if(st.run===8){line=pick(PARROT.run8);big='EIGHT IN A ROW!!';kind='big';}
-    say(line,false,true);marquee('⭐ '+big+' ⭐',kind);sfx(kind==='big'?'run':'right');
+    ticker('✔ CORRECT','good');sfx('right');
     drawBoard();await moveBoat(from,st.pos,'up');
-    if(LADDERS[st.pos]){const a=st.pos;st.pos=LADDERS[a];say(pick(PARROT.ladder),false,true);sfx('ladder');marquee('💨 FAIR WINDS! 💨','big');drawBoard();await moveBoat(a,st.pos,'ladder');}
+    if(LADDERS[st.pos]){const a=st.pos;st.pos=LADDERS[a];sfx('ladder');setTimeout(()=>ticker('💨 FAIR WINDS','big'),900);drawBoard();await moveBoat(a,st.pos,'ladder');}
   }else{
-    st.run=0;st.pos=Math.max(1,st.pos-SLIDE);say(pick(PARROT.wrong),true,true);
-    marquee(pickRaw(['OH DEAR, OH DEAR!','NEARLY RIGHT!','SO CLOSE!','OOPS!','⛈️ STORM AHEAD! ⛈️']),'bad');sfx('wrong');setTimeout(()=>sfx('serpent'),1100);
+    st.run=0;st.pos=Math.max(1,st.pos-SLIDE);
+    ticker('✘ WRONG','bad');sfx('wrong');setTimeout(()=>sfx('serpent'),1100);
     drawBoard();if(st.pos!==from)await moveBoat(from,st.pos,'slide');
   }
   await checkPorts();
@@ -930,7 +956,7 @@ function go(level){
   st=fresh();st.level=level;st.run=0;ROUTE=routeFor(DEAL);
   if(soundOn){sfx('right');setTimeout(()=>speak('Ahoy, '+(playerName()||'shipmate')+'! Let us set sail!'),250);}
   st.daily=(pickIdx===todayIdx())&&!records()[dayStr(dayNum())];
-  buildBoard();drawBoard();document.getElementById('panel').innerHTML=introHtml();say('All aboard, '+(playerName()||'shipmate')+'! Read how it works, then set sail.',false,true);
+  buildBoard();drawBoard();document.getElementById('panel').innerHTML=introHtml();
 }
 function restart(){go(st.level);}
 
