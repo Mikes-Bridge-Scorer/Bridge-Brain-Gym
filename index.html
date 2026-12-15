@@ -190,7 +190,29 @@ body{font-size:20px}
 .pc-fact{font-size:18px;line-height:1.5;margin:12px 2px 8px}
 .pc-quip{font-size:18px;font-style:italic;color:#2e5a2e;margin:0 2px 14px}
 .pc-card .btn{width:100%}
+/* 15 Dec: the Challenges' playing cards */
+.pc{--w:54px}.card .pc{--w:58px}
+.pc.dcard{width:var(--w);height:calc(var(--w)/.7);background-color:transparent;background-size:100% 100%;background-repeat:no-repeat;border:0;border-radius:calc(var(--w)*.07);box-shadow:none;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.pc.dcard .ix{display:flex;flex-direction:column;align-items:center;position:absolute;left:0;top:0;width:33%;padding:6% 0 5%;background:#fff;
+  border-top-left-radius:calc(var(--w)*.07);border-bottom-right-radius:calc(var(--w)*.07);font:700 calc(var(--w)*.27)/1 Arial,Helvetica,sans-serif;color:#151515;letter-spacing:-.07em;text-align:center}
+.pc.dcard .ix.ten{font-size:calc(var(--w)*.22)}
+.pc.dcard .ix b{font-size:calc(var(--w)*.25);line-height:1;margin-top:3%;letter-spacing:0;font-weight:400}
+.pc.dcard .ix.r{color:#c1272d}
+.card .pc.dcard{width:var(--w);height:calc(var(--w)/.7)}
+.c-W,.c-E{margin-top:-42px}.c-N,.c-S{margin-left:-29px}
+.fanb .bk{border-radius:6px;border:2px solid #f6efdc;background:radial-gradient(circle at 50% 50%,rgba(214,173,85,.45) 0 16%,transparent 17%),repeating-linear-gradient(45deg,#7d1f2b 0 5px,#6a1824 5px 10px);box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.centre{min-height:205px}
+@media (max-width:600px){.pc{--w:36px}.card .pc{--w:44px}.c-W,.c-E{margin-top:-31px}.c-N,.c-S{margin-left:-22px}.centre{min-height:165px}}
+/* the parrot's words now run across the middle of the table */
+.parrot{display:none}
+.table{position:relative;overflow:hidden}
+.ticker{position:absolute;left:0;top:44%;width:100%;height:90px;pointer-events:none;z-index:40;overflow:hidden}
+.ticker span{position:absolute;left:100%;top:0;white-space:nowrap;font-family:Georgia,'Playfair Display',serif;font-weight:900;font-size:clamp(30px,5.5vw,58px);letter-spacing:1px;
+  -webkit-text-stroke:2px #0a1628;paint-order:stroke fill;text-shadow:3px 4px 0 #0a1628}
+.ticker span.good{color:#f5d76e}.ticker span.bad{color:#ff8a80}.ticker span.big{color:#8ef0a4}
+.marq{display:none}
 </style>
+<link rel="stylesheet" href="cards.css">
 </head>
 <body>
 <div class="marq" id="marq"></div>
@@ -209,6 +231,7 @@ body{font-size:20px}
     <div class="main">
       <div class="parrot"><div class="p" id="parrot">🦜</div><div class="bubble" id="bubble"></div></div>
       <div class="table" id="table">
+        <div class="ticker" id="ticker"></div>
         <div class="seat N" id="seatN"></div>
         <div class="seat W" id="seatW"></div>
         <div class="centre" id="centre"></div>
@@ -330,6 +353,7 @@ let voice=null;
 function pickVoice(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();voice=v.find(x=>/en-GB/i.test(x.lang)&&/male|daniel|george|arthur/i.test(x.name))||v.find(x=>/en-GB/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null;}
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
 function speak(t,queue){
+  return;   // 15 Dec: no voice, just sound effects
   if(!soundOn||!('speechSynthesis' in window))return;
   const clean=String(t).replace(/<[^>]+>/g,'').replace(/♠\uFE0E?/g,' spades ').replace(/♥\uFE0E?/g,' hearts ').replace(/♦\uFE0E?/g,' diamonds ').replace(/♣\uFE0E?/g,' clubs ')
     .replace(/\bNT\b/g,'no trumps').replace(/SQUAWK|Squawk/g,'Squawwk').replace(/…/g,'.');
@@ -337,6 +361,7 @@ function speak(t,queue){
   const u=new SpeechSynthesisUtterance(clean);if(voice)u.voice=voice;u.lang='en-GB';u.rate=1.0;u.pitch=1.35;speechSynthesis.speak(u);
 }
 function marquee(text,kind){
+  ticker(text+'   🦜 '+lastLine,kind);return;
   const m=document.getElementById('marq');if(!m)return;
   m.innerHTML='';
   const sp=document.createElement('span');sp.className=kind||'good';sp.textContent=text;m.appendChild(sp);
@@ -485,7 +510,7 @@ function drawBoard(){
   document.getElementById('best').textContent=best?best:'–';
 }
 
-const face=c=>`<div class="pc ${isRed(c[0])?'red':''}"><span class="ix">${rk(c[1])}<i>${SYM[c[0]]}</i></span><span class="pip">${SYM[c[0]]}</span></div>`;
+const face=c=>`<div class="pc dcard cf-${c}"><span class="ix${isRed(c[0])?' r':''}${c[1]==='T'?' ten':''}">${rk(c[1])}<b>${SYM[c[0]]}</b></span></div>`;
 function handHtml(seat){
   const cards=st.hands[seat];
   if(!st.shown[seat]){
@@ -495,7 +520,7 @@ function handHtml(seat){
     return `<div class="fanb">`+Array.from({length:n0},(_,i)=>`<div class="bk" style="${i?'margin-left:'+(st0-cb).toFixed(1)+'px':''}"></div>`).join('')+`<span class="cnt">${n0}</span></div>`;
   }
   // fanned cards, suits alternating in colour; plain text if the space is too narrow
-  const tw=(document.getElementById('table').clientWidth||600)-20,w=(seat==='N'||seat==='S')?Math.min(tw,620):tw/3.2-8,cw=innerWidth<=600?36:44,n=cards.length;
+  const tw=(document.getElementById('table').clientWidth||600)-20,w=(seat==='N'||seat==='S')?Math.min(tw,620):tw/3.2-8,cw=innerWidth<=600?36:54,n=cards.length;
   const stepW=n>1?Math.min(cw*0.62,(w-cw)/(n-1)):cw;
   if(stepW>=14||n<=1){
     const order='SHCD',R='AKQJT98765432';
@@ -573,9 +598,17 @@ function drawAuction(){
   }
   document.getElementById('auction').innerHTML=h+'</table>';
 }
+let lastLine='';
+function ticker(text,kind){
+  const t=document.getElementById('ticker'),tb=document.getElementById('table');if(!t||!tb)return;
+  t.innerHTML='';const sp=document.createElement('span');sp.className=kind||'good';sp.textContent=text;t.appendChild(sp);
+  const dist=tb.clientWidth+sp.offsetWidth+20,ms=Math.max(4000,dist/300*1000);
+  if(sp.animate)sp.animate([{transform:'translateX(0)'},{transform:`translateX(${-dist}px)`}],{duration:ms,easing:'linear',fill:'forwards'});
+}
+// the Captain's remarks scroll across the table; everyday prompts are not shown
 function say(t,shake,talk){
-  const b=document.getElementById('bubble');b.textContent=t;if(talk)speak(t);
-  const p=document.getElementById('parrot');p.classList.remove('shake');void p.offsetWidth;if(shake)p.classList.add('shake');
+  const b=document.getElementById('bubble');if(b)b.textContent=t;
+  if(talk){lastLine=t;ticker('🦜 '+t,shake?'bad':'good');}
 }
 function drawAll(){drawBoard();drawTable();drawAuction();}
 
@@ -770,7 +803,7 @@ function showQuestion(qq){
   document.getElementById('panel').innerHTML=`<div class="qcount">Question ${st.asked+1} of ${qTotal()} · ${st.level==='hard'?'Captain':'Deck hand'}</div><div class="qtext">${fmt(qq.q)}</div>`+
     qq.opts.map((o,k)=>`<button class="opt" onclick="answer(${k})">${fmt(o)}</button>`).join('')+'<div id="after"></div>';
   say(st.asked===0?'Think it through, then pick an answer.':(qq.q.startsWith('Memory')?'No peeking! What do you remember?':'Your answer, '+(playerName()||'shipmate')+'?'));
-  if(readQs)speak(qq.q+' '+qq.opts.map((o,k)=>(k?', ':'')+o).join(''));
+  if(false)speak(qq.q+' '+qq.opts.map((o,k)=>(k?', ':'')+o).join(''));
 }
 function step(){
   const it=DEAL.script[st.i];
@@ -889,7 +922,7 @@ function chooseLevel(idx){
   document.getElementById('panel').innerHTML=top+`<div class="qtext">Choose your level</div><div class="levels">
    <button class="lvl" onclick="go('easy')"><b>⚓ Deck hand</b><span>The basics: what each bid means, the lead, counting trumps and memory tests.</span><small>${be?'Your best: mile '+be+' of 30':''}</small></button>
    <button class="lvl" onclick="go('hard')"><b>🧭 Captain</b><span>Harder: which hands are ruled out, exact counts, odds and tougher memory tests.</span><small>${bh?'Your best: mile '+bh+' of 30':''}</small></button></div>
-   <div class="toggles"><label><input type="checkbox" ${soundOn?'checked':''} onchange="if(this.checked!==soundOn)toggleSound()"> Sound and the Captain's voice</label><label><input type="checkbox" ${readQs?'checked':''} onchange="setReadQs(this.checked)"> Read the questions aloud</label></div>
+   <div class="toggles"><label><input type="checkbox" ${soundOn?'checked':''} onchange="if(this.checked!==soundOn)toggleSound()"> Sound effects</label></div>
    `+(isMember()?`<div style="margin-top:14px;font-size:15px;color:#dbe4ee">Practise another voyage:<br><select id="vsel" onchange="chooseLevel(+this.value)" style="margin-top:6px;width:100%;font-size:16px;padding:9px;border-radius:8px">${opts}</select></div>`:`<div style="margin-top:12px">${joinLine()}</div>`);
 }
 function setSail(){sfx('horn');speak('Anchors aweigh! Let us set sail!');step();}
@@ -897,7 +930,7 @@ function go(level){
   st=fresh();st.level=level;st.run=0;ROUTE=routeFor(DEAL);
   if(soundOn){sfx('right');setTimeout(()=>speak('Ahoy, '+(playerName()||'shipmate')+'! Let us set sail!'),250);}
   st.daily=(pickIdx===todayIdx())&&!records()[dayStr(dayNum())];
-  buildBoard();drawBoard();document.getElementById('panel').innerHTML=introHtml();say('All aboard, '+(playerName()||'shipmate')+'! Read how it works, then set sail.');
+  buildBoard();drawBoard();document.getElementById('panel').innerHTML=introHtml();say('All aboard, '+(playerName()||'shipmate')+'! Read how it works, then set sail.',false,true);
 }
 function restart(){go(st.level);}
 
