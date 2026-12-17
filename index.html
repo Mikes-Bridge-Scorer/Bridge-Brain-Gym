@@ -874,6 +874,7 @@ function step(){
 }
 function finish(it){
   st.barText='';st.barNext=false;
+  setTimeout(joinPopup,2500);
   st.trick=[];
   const QT=qTotal(),perfect=st.right===QT;
   if(perfect&&st.pos<SIZE){const f=st.pos;st.pos=SIZE;moveBoat(f,SIZE,'up').then(()=>{burst(SIZE,'🎉');showPostcard(SIZE);});}
@@ -951,7 +952,24 @@ function tryUnlock(){
   try{localStorage.setItem('bas-bg-member','1');localStorage.setItem('bas-bg-member-email',e);}catch(x){}
   say('Squawk! Welcome aboard, member!');chooseLevel(pickIdx);
 }
-const joinLine=()=>`<div class="why">🔒 <b>Members</b> keep their 🔥 daily streak and can practise every past voyage. <a href="${JOIN_URL}" target="_blank" rel="noopener">Join free</a> · <a href="#" onclick="unlockBox();return false">Members: unlock</a></div>`;
+const joinLine=()=>`<div class="why">🔥 <b>Keep your daily streak and replay past voyages.</b> Today's voyage is free for everyone; members also get their streak and every past voyage.<div class="row" style="justify-content:flex-start;margin-top:8px"><a class="btn" style="text-decoration:none;font-size:16px;padding:9px 16px" href="${JOIN_URL}" target="_blank" rel="noopener">Join free</a><button class="btn ghost" style="font-size:16px;padding:9px 16px;color:#0a1628;border-color:#0a1628" onclick="unlockBox()">I'm a member: enter my code</button></div><div style="font-size:15px;margin-top:6px;color:#555">The code is in your Bridge at Sea welcome email.</div></div>`;
+function joinPopup(){
+  if(isMember())return;
+  const today=dayStr(dayNum());try{if(localStorage.getItem('bas-bg-joinask')===today)return;}catch(e){}
+  const pc=document.getElementById('pcOv');if(pc&&pc.classList.contains('on')){setTimeout(joinPopup,800);return;}
+  const k=streak(),ov=document.getElementById('pcOv');
+  ov.innerHTML=`<div class="pc-card"><div class="pc-head">🔥 Keep your streak going</div>
+    <div class="pc-fact" style="margin-top:4px">${k>1?'You have played <b>'+k+' days in a row</b>. ':'Well sailed! '}Bridge at Sea members can see their <b>daily streak</b> and <b>replay all the past voyages</b>.</div>
+    <div class="pc-fact">Joining is <b>free</b>, and your welcome email has the members' code.</div>
+    <div style="display:grid;gap:8px;margin-top:10px">
+      <a class="btn" style="text-align:center;text-decoration:none" href="${JOIN_URL}" target="_blank" rel="noopener">Join free</a>
+      <button class="btn ghost" style="color:#0a1628;border-color:#0a1628" id="jpCode">I'm a member: enter my code</button>
+      <button class="btn ghost" style="color:#555;border-color:#bbb" id="jpLater">Not now</button></div></div>`;
+  ov.classList.add('on');
+  const close=()=>{ov.classList.remove('on');try{localStorage.setItem('bas-bg-joinask',today);}catch(e){}};
+  document.getElementById('jpLater').onclick=close;
+  document.getElementById('jpCode').onclick=()=>{close();unlockBox();};
+}
 function chooseLevel(idx){
   const ti=todayIdx();
   if(idx===undefined||idx===null||!isMember())idx=ti;
@@ -965,6 +983,7 @@ function chooseLevel(idx){
   let top=nameBox+(isToday?`<div class="say"><b>${dt}</b><br>Today: <b>${DEAL.title.replace(/^Voyage \d+: /,'')}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span></div>`
                  :`<div class="say">Practice: <b>${DEAL.title}</b> <span style="color:#9fb6d6">(${DEAL.theme})</span><br><span style="color:#9fb6d6">Practice voyages don't count towards your daily streak.</span></div>`);
   if(k&&isMember())top+=`<div class="say">🔥 Daily streak: <b>${k} day${k===1?'':'s'}</b></div>`;
+  if(!isMember())top+=joinLine();
   if(isToday&&r)top+=`<div class="why">Today's score is in: <b>${r.right} of ${r.total}</b>, mile ${r.pos}. Play again for practice, or come back tomorrow for a new voyage.</div>`;
   const be=localStorage.getItem('bas-bg-best-'+DEAL.id+'-easy'),bh=localStorage.getItem('bas-bg-best-'+DEAL.id+'-hard');
   const opts=VOY.map((v,i)=>`<option value="${i}" ${i===idx?'selected':''}>${v.title}${i===ti?' (today)':''}</option>`).join('');
@@ -972,7 +991,7 @@ function chooseLevel(idx){
    <button class="lvl" onclick="go('easy')"><b>⚓ Deck hand</b><span>The basics: what each bid means, the lead, counting trumps and memory tests.</span><small>${be?'Your best: mile '+be+' of 30':''}</small></button>
    <button class="lvl" onclick="go('hard')"><b>🧭 Captain</b><span>Harder: which hands are ruled out, exact counts, odds and tougher memory tests.</span><small>${bh?'Your best: mile '+bh+' of 30':''}</small></button></div>
    <div class="toggles"><label><input type="checkbox" ${soundOn?'checked':''} onchange="if(this.checked!==soundOn)toggleSound()"> Sound effects</label></div>
-   `+(isMember()?`<div style="margin-top:14px;font-size:15px;color:#dbe4ee">Practise another voyage:<br><select id="vsel" onchange="chooseLevel(+this.value)" style="margin-top:6px;width:100%;font-size:16px;padding:9px;border-radius:8px">${opts}</select></div>`:`<div style="margin-top:12px">${joinLine()}</div>`);
+   `+(isMember()?`<div style="margin-top:14px;font-size:15px;color:#dbe4ee">Practise another voyage:<br><select id="vsel" onchange="chooseLevel(+this.value)" style="margin-top:6px;width:100%;font-size:16px;padding:9px;border-radius:8px">${opts}</select></div>`:'');
 }
 function setSail(){sfx('horn');speak('Anchors aweigh! Let us set sail!');step();}
 function go(level){
@@ -984,6 +1003,7 @@ function go(level){
 function restart(){go(st.level);}
 
 document.getElementById('sndBtn').textContent=soundOn?'🔊':'🔇';
+try{const q=new URLSearchParams(location.search);if(q.get('member')==='1'){localStorage.setItem('bas-bg-member','1');history.replaceState(null,'',location.pathname);}}catch(e){}
 chooseLevel();
 fetch('voyages.json',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.voyages&&d.voyages.length){VOY=d.voyages;chooseLevel();}}).catch(()=>{});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});

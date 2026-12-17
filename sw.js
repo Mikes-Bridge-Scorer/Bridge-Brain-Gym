@@ -4,7 +4,7 @@
    reply; otherwise the saved copy is used straight away (a late reply still updates the saved copy for
    next time). A login page or redirect is never saved: pages must carry the app's mark,
    data must be real JSON, pictures must be pictures. Pictures and icons are cache-first. */
-const VERSION='bg-2026-12-17b';
+const VERSION='bg-2026-12-17c';
 const WAIT_MS=3500;
 const FILES=["./", "./index.html", "./voyages.json", "./cards.css", "./manifest.json", "./icon-192.png", "./icon-512.png"];
 self.addEventListener('install',e=>{
