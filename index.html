@@ -417,21 +417,21 @@ const isRed=s=>s==='H'||s==='D';
 let MODE='top';
 const SIDEQ=window.matchMedia('(min-width:820px)');
 const P={
-  T:{w:1000/6,h:104,W:1000,H:528,pad:3,num:24,numX:10,numY:30,boat:64,boatY:22,serp:64,sdx:50,sdy:30,burst:80,anchor:50,rail:16,railW:8,rungW:6},
+  T:{w:20,h:20,W:600,H:190,pad:3,num:14,numX:0,numY:0,boat:40,boatY:-6,serp:36,sdx:0,sdy:-30,burst:56,anchor:26,rail:8,railW:4,rungW:3},
   L:{w:120,h:60,W:120,H:900,pad:3,num:22,numX:9,numY:24,boat:44,boatY:16,serp:42,sdx:30,sdy:18,burst:56,anchor:34,rail:12,railW:6,rungW:5}
 };
 P.R=P.L;
 function cell(n){
-  if(MODE==='top'){
-    const row=Math.floor((n-1)/COLS), k=(n-1)%COLS, col=row%2===0?k:COLS-1-k, p=P.T;
-    return {key:'T',x:col*p.w+p.w/2, y:(ROWS-1-row)*p.h+p.h/2+4};
+  if(MODE==='top'){   // phones: the route is a wavy sea lane across the top
+    const t=(n-1)/(SIZE-1);
+    return {key:'T',x:26+t*548,y:96+26*Math.sin(t*Math.PI*2.5)};
   }
   const p=P.L;
   if(n<=15)return {key:'L',x:p.W/2,y:p.H-((n-1)*p.h+p.h/2)};   // up the left side
   return {key:'R',x:p.W/2,y:(n-16)*p.h+p.h/2};                   // then down the right side
 }
 function ladderSvg(a,b){
-  const p=cell(a),q=cell(b),z=P[p.key],mx=(p.x+q.x)/2+(p.key==='T'?0:z.w*0.42),my=(p.y+q.y)/2;
+  const p=cell(a),q=cell(b),z=P[p.key],mx=(p.x+q.x)/2+(p.key==='T'?0:z.w*0.42),my=p.key==='T'?Math.min(p.y,q.y)-70:(p.y+q.y)/2;
   return `<path d="M${p.x} ${p.y} Q${mx} ${my} ${q.x} ${q.y}" stroke="#bfe6ff" stroke-width="${z.railW}" stroke-dasharray="${z.railW*2} ${z.railW*1.5}" fill="none" opacity=".9" stroke-linecap="round"/>`+
     `<circle cx="${q.x}" cy="${q.y}" r="${z.railW*1.6}" fill="#bfe6ff"/>`;
 }
@@ -443,9 +443,30 @@ function oldLadderSvg(a,b){
   for(let t=step;t<0.97;t+=step){const x=p.x+dx*t,y=p.y+dy*t;h+=`<line x1="${x+nx}" y1="${y+ny}" x2="${x-nx}" y2="${y-ny}" stroke="#d9b27c" stroke-width="${z.rungW}"/>`;}
   return h;
 }
+function routeStrip(nums){
+  // the phone route: a dotted sea lane, little mile dots, and named ports
+  const z=P.T,pts=nums.map(n=>cell(n));
+  let h=`<path d="M${pts.map(c=>c.x.toFixed(1)+' '+c.y.toFixed(1)).join(' L')}" fill="none" stroke="#5f86b8" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>`;
+  nums.forEach((n,i)=>{
+    const c=pts[i],pp=PORT_AT.includes(n)?portAt(n):null,passed=st&&st.pos>=n,been=st&&st.visited&&st.visited[n];
+    if(pp){
+      const k=PORT_AT.indexOf(n),below=k%2===0,home=n===SIZE;
+      const nm=pp.n==='Isles of Scilly'?'Scilly':pp.n;
+      h+=`<circle cx="${c.x}" cy="${c.y}" r="12" fill="${home?'#c8aa5a':been?'#2f9a6a':'#1f6b74'}" stroke="#fff" stroke-width="2"/>`+
+         `<text x="${home?c.x+14:c.x}" y="${below?c.y+34:c.y-22}" font-size="${home?15:17}" font-weight="800" text-anchor="${home?'end':'middle'}" fill="#fff">${nm}</text>`+
+         `<text x="${c.x}" y="${c.y+5}" font-size="13" text-anchor="middle">${home?'⚓':been?'📮':'🛳️'}</text>`;
+    }else{
+      h+=`<circle cx="${c.x}" cy="${c.y}" r="${n===1?7:4}" fill="${passed?'#cfe3ff':'#3f6496'}"/>`;
+      if(LADDERS[n])h+=`<text x="${c.x-14}" y="${c.y-10}" font-size="18" text-anchor="middle">💨</text>`;
+    }
+  });
+  h+=`<text x="${pts[0].x}" y="${pts[0].y+30}" font-size="14" font-weight="700" text-anchor="middle" fill="#9fb6d6">Start</text>`;
+  return h;
+}
 function svgFor(key,nums){
   const z=P[key];let sq='';
-  for(const n of nums){
+  if(key==='T')sq='<g id="routeT">'+routeStrip(nums)+'</g>';
+  else for(const n of nums){
     const c=cell(n),port=n===SIZE,pp=PORT_AT.includes(n)?portAt(n):null,lad=LADDERS[n],top=Object.values(LADDERS).includes(n);
     const been=st&&st.visited&&st.visited[n];
     const fill=port?'#c8aa5a':pp?(been?'#2f7a5a':'#1f6b74'):lad?'#2a5f86':(n%2?'#1f3a63':'#244470');
@@ -514,6 +535,7 @@ async function moveBoat(from,to,kind){
 }
 function drawBoard(){
   document.getElementById('pos').textContent=st.pos;
+  const rt=document.getElementById('routeT');if(rt&&MODE==='top')rt.innerHTML=routeStrip([...Array(SIZE)].map((_,i)=>i+1));
   document.getElementById('ports').textContent=Object.keys(st.visited||{}).length;
   document.getElementById('rname').textContent=ROUTE.emoji+' '+ROUTE.name;
   const best=localStorage.getItem(bestKey());
