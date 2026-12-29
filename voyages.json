@@ -1,14 +1,14 @@
 {
- "rev": "2026-12-14",
+ "rev": "2026-12-27",
  "voyages": [
   {
    "title": "Voyage 1: West opens 1♣",
    "dealer": "W",
    "hands": {
     "N": "974.A863.K862.98",
-    "E": "52.T975.AQT97.43",
+    "E": "K2.T975.AT974.43",
     "S": "AQJT86.K4.53.A72",
-    "W": "K3.QJ2.J4.KQJT65"
+    "W": "53.QJ2.QJ.KQJT65"
    },
    "script": [
     {
@@ -249,7 +249,7 @@
       "a": 1,
       "why": "40 − 14 − 7 = 19 for East-West. West has at least 12, so East has <b>at most 7</b>. Declarers who do this sum find kings much more often!"
      },
-     "q": "There are 40 points in the pack. Suppose West has 13, East 6 and North 7. How many does South have?",
+     "q": "There are 40 points in the pack. Suppose West has 12, East 7 and North 7. How many does South have?",
      "opts": [
       "10",
       "12",
@@ -257,7 +257,7 @@
       "16"
      ],
      "a": 2,
-     "why": "13 + 6 + 7 = 26. 40 − 26 = <b>14</b>. Adding up what the bidding has told you is one of the best habits in bridge."
+     "why": "12 + 7 + 7 = 26. 40 − 26 = <b>14</b>. Adding up what the bidding has told you is one of the best habits in bridge."
     },
     {
      "show": [
@@ -344,24 +344,24 @@
     },
     {
      "hard": {
-      "q": "You plan to finesse the ♠Q. Who holds the ♠K, and how sure can you be?",
+      "q": "West opened and East has shown at most 7 points. Does that mean the spade finesse is bound to lose?",
       "opts": [
-       "West: about 50%, the same as always",
-       "West: very likely, because East has shown at most about 7 points",
-       "East: very likely, because East is short in clubs",
-       "You can't tell until you try"
+       "Yes: West is sure to hold the ♠K",
+       "No: East's 7 points can easily include the ♠K",
+       "Yes: East would have bid spades with the king",
+       "It makes no difference who has it"
       ],
       "a": 1,
-      "why": "East-West have 19 points and West has at least 12. East has already shown diamonds, so the <b>♠K is very likely with West</b>."
+      "why": "West's lead of the ♣K from K-Q-J has already used up 6 of his points, so the ♠K is <b>no more likely to be with West than with East</b>. And if West does hold it, you can't stop him making it unless it is a singleton. So <b>take the finesse</b>. (An expert leads dummy's ♠9, playing low from hand if East plays low, so that dummy keeps the lead and the finesse can be repeated.)"
      },
-     "q": "You want to lead a spade from dummy and play the queen (a finesse). It wins if the ♠K is on your left. Who probably holds the ♠K?",
+     "q": "You lead a spade from dummy and, if East plays low, put in the queen (a finesse). Which defender must hold the ♠K for the queen to win?",
      "opts": [
-      "East",
-      "West",
-      "You cannot tell"
+      "East, on your right",
+      "West, on your left",
+      "It doesn't matter"
      ],
-     "a": 1,
-     "why": "West <b>opened the bidding</b> and East showed only about 6 points. The missing high cards are much more likely to be with <b>West</b>."
+     "a": 0,
+     "why": "The queen wins only if the king sits <b>in front of</b> your A-Q, with <b>East</b>. If West has it, he plays after you and simply wins your queen with his king."
     },
     {
      "hard": {
@@ -383,7 +383,7 @@
       "Always"
      ],
      "a": 1,
-     "why": "The king is equally likely to be with either opponent, so <b>about 50%</b>. The bidding has made it much better than that here!"
+     "why": "The king is equally likely to be with either opponent, so <b>about 50%</b>. Here the bidding hardly helps: East's 7 points leave plenty of room for the ♠K."
     },
     {
      "play": [
@@ -437,7 +437,7 @@
       ],
       [
        "W",
-       "SK"
+       "S5"
       ],
       [
        "N",
@@ -445,11 +445,11 @@
       ],
       [
        "E",
-       "S5"
+       "SK"
       ]
      ],
      "trick": "S",
-     "say": "You cash the <b>♠A</b>, and down comes West's <b>♠K</b>!"
+     "say": "You cash the <b>♠A</b>, and down comes East's <b>♠K</b>!"
     },
     {
      "hard": {
@@ -608,15 +608,15 @@
     },
     {
      "hard": {
-      "q": "Last one before the reveal. East held 6 points. Which cards were they?",
+      "q": "Last one before the reveal. East held 7 points. Which cards were they?",
       "opts": [
+       "♠K and ♦A",
        "♦A and ♦Q",
-       "♦A and ♥Q",
        "♠K and ♦Q",
        "♦A, ♦J and ♣J"
       ],
       "a": 0,
-      "why": "West played the ♠K and ♥Q, and led from ♣K Q J. East's 6 were the <b>♦A and ♦Q</b>, behind dummy's ♦K."
+      "why": "East dropped the <b>♠K</b> under your ace. West led from ♣K Q J and played the ♥Q, so East's other 4 points were the <b>♦A</b>, sitting over dummy's ♦K."
      },
      "q": "Last one before the big reveal. How many points do you think East held?",
      "opts": [
@@ -626,7 +626,7 @@
       "9–11"
      ],
      "a": 2,
-     "why": "East responded 1♦ (6+) and then passed. With West 13, North 7 and South 14, East had <b>6</b>."
+     "why": "East responded 1♦ (6+) and then passed. With West 12, North 7 and South 14, East had <b>7</b>."
     },
     {
      "show": [
@@ -634,7 +634,7 @@
       "E"
      ],
      "end": true,
-     "say": "<b>The big reveal!</b> All four hands are face up. West had the ♠K, as the bidding said, and East held the ♥10 the whole time."
+     "say": "<b>The big reveal!</b> All four hands are face up. East had the ♠K, so the finesse was the winning play, and East held the ♥10 the whole time."
     }
    ],
    "id": 1,
@@ -4657,12 +4657,12 @@
      "q": "Partner replied 2♦. What does that usually mean?",
      "opts": [
       "Partner has diamonds",
-      "A negative: a weak hand, usually 0–7 points",
+      "A waiting bid: \"tell me more about your hand\"",
       "Partner has 20 points",
       "Partner wants to play in 2♦"
      ],
      "a": 1,
-     "why": "2♦ is the <b>negative or waiting</b> reply, usually <b>0–7 points</b>."
+     "why": "2♦ is the <b>waiting</b> reply: it says nothing about diamonds and asks you to <b>describe your hand</b>. In traditional Acol it also shows a weak hand (0–7 points); many clubs today use it for any hand without a good suit to show."
     },
     {
      "bids": [
