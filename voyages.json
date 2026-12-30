@@ -352,7 +352,7 @@
        "It makes no difference who has it"
       ],
       "a": 1,
-      "why": "Two cards matter: the ♠K and the ♦A. If they are in opposite hands, <b>both</b> the finesse and laying down the ♠A will make. So the choice comes down to two layouts: East with <b>both</b> (only the finesse works) or West with a <b>singleton</b> ♠K (only the ace works). East bid diamonds, so he very likely has the ♦A, and with at most 7 points he needs only 2–3 more to respond: the ♠K fits exactly. So <b>take the finesse</b>. Experts lead dummy's ♠9 and, if East plays low, drop the ♠8 under it, not the 6, so dummy keeps the lead and can run the ♠7 next in case East has K x x x."
+      "why": "Two cards matter: the ♠K and the ♦A. If they are in opposite hands, <b>both</b> the finesse and laying down the ♠A will make. So what matters is the layouts where only one line works. The ace wins only if West has a <b>singleton</b> ♠K. The finesse wins if East has <b>♠K x</b> and the ♦A, and also if East has the ♠K with small ones while West has the ♦A (a diamond trick then makes up for the club ruff). If East has <b>♠K x x and the ♦A</b>, nothing works: three rounds of trumps use up dummy's spades, so there is no club ruff. Over 600 deals that fit the bidding, the finesse makes about 56% and the ace about 52%. So <b>take the finesse</b>, but it is close. Experts lead dummy's ♠9 and, if East plays low, drop the ♠8 under it, not the 6, so dummy keeps the lead and can run the ♠7 next in case East has K x x x."
      },
      "q": "You lead a spade from dummy and, if East plays low, put in the queen (a finesse). Which defender must hold the ♠K for the queen to win?",
      "opts": [
