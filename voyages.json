@@ -352,7 +352,7 @@
        "It makes no difference who has it"
       ],
       "a": 1,
-      "why": "West's lead of the ♣K from K-Q-J has already used up 6 of his points, so the ♠K is <b>no more likely to be with West than with East</b>. And if West does hold it, you can't stop him making it unless it is a singleton. So <b>take the finesse</b>. (An expert leads dummy's ♠9, playing low from hand if East plays low, so that dummy keeps the lead and the finesse can be repeated.)"
+      "why": "Two cards matter: the ♠K and the ♦A. If they are in opposite hands, <b>both</b> the finesse and laying down the ♠A will make. So the choice comes down to two layouts: East with <b>both</b> (only the finesse works) or West with a <b>singleton</b> ♠K (only the ace works). East bid diamonds, so he very likely has the ♦A, and with at most 7 points he needs only 2–3 more to respond: the ♠K fits exactly. So <b>take the finesse</b>. Experts lead dummy's ♠9 and, if East plays low, drop the ♠8 under it, not the 6, so dummy keeps the lead and can run the ♠7 next in case East has K x x x."
      },
      "q": "You lead a spade from dummy and, if East plays low, put in the queen (a finesse). Which defender must hold the ♠K for the queen to win?",
      "opts": [
